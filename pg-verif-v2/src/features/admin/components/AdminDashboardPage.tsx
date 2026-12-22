@@ -1,18 +1,14 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
 import {
-  ShieldCheck,
   Users,
   Building,
   ShieldAlert,
-  Clock,
-  CheckCircle2,
   ArrowRight,
   RefreshCw,
   AlertCircle,
-  UserCheck,
 } from 'lucide-react';
-import { Button, Skeleton, Badge } from '@/components/ui';
+import { Button, Skeleton } from '@/components/ui';
 import { useAuth } from '@/features/auth';
 import { useAdminDashboardStats } from '../useAdmin';
 
@@ -20,21 +16,22 @@ export const AdminDashboardPage: React.FC = () => {
   const { user, profile } = useAuth();
   const { data: stats, isLoading, isError, error, refetch } = useAdminDashboardStats();
 
-  const adminName = profile?.fullName || user?.displayName || 'System Administrator';
+  const adminName = profile?.fullName || user?.displayName || 'Administrator';
 
   if (isLoading) {
     return (
-      <div className="mx-auto max-w-7xl px-4 py-8 sm:px-6 lg:px-8 space-y-6">
-        <Skeleton className="h-10 w-64 rounded-xl" />
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-          <Skeleton className="h-32 rounded-2xl" />
-          <Skeleton className="h-32 rounded-2xl" />
-          <Skeleton className="h-32 rounded-2xl" />
-          <Skeleton className="h-32 rounded-2xl" />
+      <div className="mx-auto max-w-7xl space-y-6 px-4 py-8 sm:px-6 lg:px-8">
+        <Skeleton className="h-10 w-64 rounded-lg" />
+        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
+          <Skeleton className="h-28 rounded-lg" />
+          <Skeleton className="h-28 rounded-lg" />
+          <Skeleton className="h-28 rounded-lg" />
+          <Skeleton className="h-28 rounded-lg" />
         </div>
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-          <Skeleton className="h-64 rounded-2xl" />
-          <Skeleton className="h-64 rounded-2xl" />
+        <div className="grid grid-cols-1 gap-6 md:grid-cols-3">
+          <Skeleton className="h-52 rounded-lg" />
+          <Skeleton className="h-52 rounded-lg" />
+          <Skeleton className="h-52 rounded-lg" />
         </div>
       </div>
     );
@@ -43,10 +40,10 @@ export const AdminDashboardPage: React.FC = () => {
   if (isError || !stats) {
     return (
       <div className="mx-auto max-w-md px-4 py-16 text-center">
-        <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-2xl bg-rose-50 text-rose-600">
-          <AlertCircle className="h-6 w-6" />
+        <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-lg border border-rose-200 bg-rose-50 text-rose-600">
+          <AlertCircle className="h-6 w-6" aria-hidden="true" />
         </div>
-        <h2 className="mt-4 text-lg font-bold text-slate-900">
+        <h2 className="mt-4 text-lg font-semibold text-slate-900">
           Failed to load platform statistics
         </h2>
         <p className="mt-1 text-xs text-slate-500">
@@ -54,7 +51,7 @@ export const AdminDashboardPage: React.FC = () => {
         </p>
         <div className="mt-6">
           <Button variant="outline" size="sm" onClick={() => refetch()} className="gap-2">
-            <RefreshCw className="h-3.5 w-3.5" />
+            <RefreshCw className="h-3.5 w-3.5" aria-hidden="true" />
             <span>Retry</span>
           </Button>
         </div>
@@ -65,231 +62,175 @@ export const AdminDashboardPage: React.FC = () => {
   const allAccountsCount = stats.totalUsers + stats.totalOwners + stats.totalAdmins;
 
   return (
-    <div className="mx-auto max-w-7xl px-4 py-8 sm:px-6 lg:px-8 space-y-8">
-      {/* Header Banner */}
-      <div className="rounded-2xl border border-slate-200 bg-white p-6 sm:p-8 shadow-xs">
-        <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
-          <div className="flex items-center gap-4">
-            <span className="flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl bg-purple-50 text-purple-600 border border-purple-100">
-              <ShieldCheck className="h-8 w-8" />
-            </span>
-            <div>
-              <div className="flex flex-wrap items-center gap-2">
-                <h1 className="text-2xl font-bold tracking-tight text-slate-900 sm:text-3xl">
-                  Platform Administration
-                </h1>
-                <Badge variant="default" size="sm">
-                  Super Admin
-                </Badge>
-              </div>
-              <p className="mt-1 text-xs sm:text-sm text-slate-500">
-                Logged in as <span className="font-semibold text-slate-700">{adminName}</span>. Global platform oversight, metrics, and permissions management.
-              </p>
-            </div>
-          </div>
-
-          <div className="flex flex-wrap items-center gap-2">
-            <Link to="/admin/pgs">
-              <Button variant="primary" size="sm" className="gap-1.5 text-xs bg-purple-600 hover:bg-purple-700">
-                <Building className="h-3.5 w-3.5" />
-                <span>Moderate PGs</span>
-              </Button>
-            </Link>
-            <Link to="/admin/users">
-              <Button variant="outline" size="sm" className="gap-1.5 text-xs">
-                <Users className="h-3.5 w-3.5" />
-                <span>Manage Users</span>
-              </Button>
-            </Link>
-            <Link to="/admin/complaints">
-              <Button variant="outline" size="sm" className="gap-1.5 text-xs">
-                <ShieldAlert className="h-3.5 w-3.5" />
-                <span>Resolve Complaints</span>
-              </Button>
-            </Link>
-          </div>
+    <div className="mx-auto max-w-7xl space-y-10 px-4 py-8 sm:px-6 lg:px-8">
+      <header className="flex flex-col gap-4 border-b border-slate-200 pb-6 sm:flex-row sm:items-end sm:justify-between">
+        <div>
+          <p className="text-xs font-semibold uppercase tracking-[0.12em] text-[var(--color-seal)]">
+            ADMINISTRATION
+          </p>
+          <h1 className="mt-1.5 text-balance text-2xl font-semibold tracking-tight text-slate-950 sm:text-3xl">
+            Platform Oversight
+          </h1>
+          <p className="mt-1.5 text-xs text-slate-600 sm:text-sm">
+            Signed in as <span className="font-medium text-slate-900">{adminName}</span>
+          </p>
         </div>
-      </div>
 
+        <div className="flex flex-wrap items-center gap-2">
+          <Link to="/admin/pgs">
+            <Button variant="primary" size="sm" className="gap-1.5 text-xs">
+              <Building className="h-3.5 w-3.5" aria-hidden="true" />
+              <span>Moderate PGs</span>
+            </Button>
+          </Link>
+          <Link to="/admin/users">
+            <Button variant="outline" size="sm" className="gap-1.5 text-xs">
+              <Users className="h-3.5 w-3.5" aria-hidden="true" />
+              <span>Manage Users</span>
+            </Button>
+          </Link>
+          <Link to="/admin/complaints">
+            <Button variant="outline" size="sm" className="gap-1.5 text-xs">
+              <ShieldAlert className="h-3.5 w-3.5" aria-hidden="true" />
+              <span>Resolve Complaints</span>
+            </Button>
+          </Link>
+        </div>
+      </header>
 
-      {/* Aggregate Platform Metrics Grid */}
-      <div>
-        <h2 className="text-sm font-bold uppercase tracking-wider text-slate-500 mb-3">
-          Platform Summary Statistics
+      {/* Number-led metrics */}
+      <section aria-label="Platform summary statistics">
+        <h2 className="mb-3 text-xs font-semibold uppercase tracking-wider text-slate-500">
+          Platform Summary
         </h2>
 
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-          {/* Total Accounts */}
-          <div className="rounded-2xl border border-slate-200 bg-white p-5 shadow-xs">
-            <div className="flex items-center justify-between">
-              <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-indigo-50 text-indigo-600">
-                <Users className="h-4.5 w-4.5" />
-              </span>
-              <span className="text-[11px] font-semibold text-slate-400">Total Accounts</span>
-            </div>
-            <p className="mt-3 text-3xl font-extrabold text-slate-900">{allAccountsCount}</p>
-            <div className="mt-2 flex items-center justify-between text-[11px] text-slate-500 border-t border-slate-100 pt-2">
-              <span>{stats.totalUsers} Users</span>
-              <span>•</span>
-              <span>{stats.totalOwners} Owners</span>
-              <span>•</span>
-              <span>{stats.totalAdmins} Admins</span>
-            </div>
+        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
+          <div className="rounded-lg border border-slate-200 bg-white p-5">
+            <p className="text-xs font-medium text-slate-500">Total Accounts</p>
+            <p className="mt-2 font-mono text-3xl font-semibold text-slate-950 tabular-nums">
+              {allAccountsCount}
+            </p>
+            <p className="mt-3 border-t border-slate-100 pt-2 text-[11px] text-slate-500">
+              {stats.totalUsers} Users · {stats.totalOwners} Owners · {stats.totalAdmins} Admins
+            </p>
           </div>
 
-          {/* Properties Overview */}
-          <div className="rounded-2xl border border-slate-200 bg-white p-5 shadow-xs">
-            <div className="flex items-center justify-between">
-              <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-blue-50 text-blue-600">
-                <Building className="h-4.5 w-4.5" />
-              </span>
-              <span className="text-[11px] font-semibold text-slate-400">Total Accommodations</span>
-            </div>
-            <p className="mt-3 text-3xl font-extrabold text-slate-900">{stats.totalPGs}</p>
-            <div className="mt-2 flex items-center justify-between text-[11px] text-slate-500 border-t border-slate-100 pt-2">
-              <span className="text-emerald-700 font-medium flex items-center gap-1">
-                <CheckCircle2 className="h-3 w-3" />
-                {stats.verifiedPGs} Verified
-              </span>
-              <span>•</span>
-              <span className="text-amber-700 font-medium flex items-center gap-1">
-                <Clock className="h-3 w-3" />
-                {stats.pendingPGs} Pending
-              </span>
-            </div>
+          <div className="rounded-lg border border-slate-200 bg-white p-5">
+            <p className="text-xs font-medium text-slate-500">Accommodations</p>
+            <p className="mt-2 font-mono text-3xl font-semibold text-slate-950 tabular-nums">
+              {stats.totalPGs}
+            </p>
+            <p className="mt-3 border-t border-slate-100 pt-2 text-[11px] text-slate-500">
+              <span className="font-medium text-emerald-700">{stats.verifiedPGs} Verified</span> ·{' '}
+              <span className="font-medium text-amber-700">{stats.pendingPGs} Pending</span>
+            </p>
           </div>
 
-          {/* Complaints Overview */}
-          <div className="rounded-2xl border border-slate-200 bg-white p-5 shadow-xs">
-            <div className="flex items-center justify-between">
-              <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-rose-50 text-rose-600">
-                <ShieldAlert className="h-4.5 w-4.5" />
-              </span>
-              <span className="text-[11px] font-semibold text-slate-400">Tenant Tickets</span>
-            </div>
-            <p className="mt-3 text-3xl font-extrabold text-slate-900">{stats.totalComplaints}</p>
-            <div className="mt-2 flex items-center justify-between text-[11px] text-slate-500 border-t border-slate-100 pt-2">
-              <span className="text-rose-700 font-medium flex items-center gap-1">
-                <Clock className="h-3 w-3" />
-                {stats.activeComplaints} Active Disputes
-              </span>
-              <span>•</span>
-              <span className="text-emerald-700 font-medium">
-                {stats.totalComplaints - stats.activeComplaints} Closed
-              </span>
-            </div>
+          <div className="rounded-lg border border-slate-200 bg-white p-5">
+            <p className="text-xs font-medium text-slate-500">Tenant Tickets</p>
+            <p className="mt-2 font-mono text-3xl font-semibold text-slate-950 tabular-nums">
+              {stats.totalComplaints}
+            </p>
+            <p className="mt-3 border-t border-slate-100 pt-2 text-[11px] text-slate-500">
+              <span className="font-medium text-rose-700">{stats.activeComplaints} Active</span> ·{' '}
+              <span>{stats.totalComplaints - stats.activeComplaints} Closed</span>
+            </p>
           </div>
 
-          {/* Pending Verifications Attention */}
-          <div className="rounded-2xl border border-amber-200 bg-amber-50/50 p-5 shadow-xs">
-            <div className="flex items-center justify-between">
-              <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-amber-100 text-amber-700">
-                <Clock className="h-4.5 w-4.5" />
-              </span>
-              <Badge variant="warning" size="sm">
-                Action Required
-              </Badge>
-            </div>
-            <p className="mt-3 text-3xl font-extrabold text-amber-900">{stats.pendingPGs}</p>
-            <p className="mt-2 text-[11px] text-amber-800 border-t border-amber-200/60 pt-2">
+          <div className="rounded-lg border border-amber-200 bg-amber-50/40 p-5">
+            <p className="text-xs font-medium text-amber-900">Moderation Queue</p>
+            <p className="mt-2 font-mono text-3xl font-semibold text-amber-950 tabular-nums">
+              {stats.pendingPGs}
+            </p>
+            <p className="mt-3 border-t border-amber-200/60 pt-2 text-[11px] text-amber-800">
               {stats.pendingPGs === 0
-                ? 'All property submissions are up to date'
-                : `${stats.pendingPGs} PG listings awaiting moderation`}
+                ? 'All submissions reviewed'
+                : `${stats.pendingPGs} listings awaiting review`}
             </p>
           </div>
         </div>
-      </div>
+      </section>
 
-      {/* Module Navigation Cards */}
-      <div>
-        <h2 className="text-sm font-bold uppercase tracking-wider text-slate-500 mb-3">
-          Administrative Modules
+      {/* Administrative Modules */}
+      <section aria-label="Administrative modules">
+        <h2 className="mb-3 text-xs font-semibold uppercase tracking-wider text-slate-500">
+          Modules
         </h2>
 
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-          {/* PG Moderation & Verification */}
+        <div className="grid grid-cols-1 gap-5 md:grid-cols-3">
           <Link
             to="/admin/pgs"
-            className="group rounded-2xl border border-slate-200 bg-white p-6 shadow-xs hover:border-purple-300 hover:shadow-md transition-all flex flex-col justify-between"
+            className="group flex flex-col justify-between rounded-lg border border-slate-200 bg-white p-6 transition-colors hover:border-indigo-300"
           >
             <div>
               <div className="flex items-center justify-between">
-                <span className="flex h-12 w-12 items-center justify-center rounded-2xl bg-purple-50 text-purple-600 group-hover:bg-purple-600 group-hover:text-white transition-colors">
-                  <Building className="h-6 w-6" />
-                </span>
-                <span className="text-xs font-semibold text-amber-800 bg-amber-50 px-2.5 py-1 rounded-full border border-amber-200">
-                  {stats.pendingPGs} Pending
+                <Building className="h-5 w-5 text-indigo-600" aria-hidden="true" />
+                <span className="font-mono text-xs font-medium text-amber-800">
+                  {stats.pendingPGs} pending
                 </span>
               </div>
-              <h3 className="mt-4 text-lg font-bold text-slate-900 group-hover:text-purple-600 transition-colors">
-                PG Moderation & Verification
+              <h3 className="mt-4 text-base font-semibold text-slate-900 group-hover:text-indigo-600">
+                PG Moderation
               </h3>
-              <p className="mt-1 text-xs text-slate-500 leading-relaxed">
-                Review submitted property details, inspect amenities and room pricing, and approve or reject listings for live exploration.
+              <p className="mt-1.5 text-pretty text-xs leading-relaxed text-slate-600">
+                Inspect submitted amenities and pricing, and approve or reject listings.
               </p>
             </div>
-            <div className="mt-5 pt-3 border-t border-slate-100 flex items-center justify-between text-xs font-medium text-slate-600 group-hover:text-purple-600">
+            <div className="mt-6 flex items-center justify-between border-t border-slate-100 pt-3 text-xs font-medium text-slate-700 group-hover:text-indigo-600">
               <span>Open Moderation Queue</span>
-              <ArrowRight className="h-4 w-4 group-hover:translate-x-1 transition-transform" />
+              <ArrowRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-0.5" aria-hidden="true" />
             </div>
           </Link>
 
-          {/* User Directory & Role Assignment */}
           <Link
             to="/admin/users"
-            className="group rounded-2xl border border-slate-200 bg-white p-6 shadow-xs hover:border-purple-300 hover:shadow-md transition-all flex flex-col justify-between"
+            className="group flex flex-col justify-between rounded-lg border border-slate-200 bg-white p-6 transition-colors hover:border-indigo-300"
           >
             <div>
               <div className="flex items-center justify-between">
-                <span className="flex h-12 w-12 items-center justify-center rounded-2xl bg-purple-50 text-purple-600 group-hover:bg-purple-600 group-hover:text-white transition-colors">
-                  <UserCheck className="h-6 w-6" />
-                </span>
-                <span className="text-xs font-semibold text-slate-500 bg-slate-100 px-2.5 py-1 rounded-full">
-                  {allAccountsCount} Registered
+                <Users className="h-5 w-5 text-indigo-600" aria-hidden="true" />
+                <span className="font-mono text-xs font-medium text-slate-500">
+                  {allAccountsCount} accounts
                 </span>
               </div>
-              <h3 className="mt-4 text-lg font-bold text-slate-900 group-hover:text-purple-600 transition-colors">
-                User & Role Management
+              <h3 className="mt-4 text-base font-semibold text-slate-900 group-hover:text-indigo-600">
+                User &amp; Role Directory
               </h3>
-              <p className="mt-1 text-xs text-slate-500 leading-relaxed">
-                Inspect registered users, filter by assigned roles, and promote or demote accounts between regular User and Property Owner permissions.
+              <p className="mt-1.5 text-pretty text-xs leading-relaxed text-slate-600">
+                Filter accounts by role and manage transitions between User and Owner access.
               </p>
             </div>
-            <div className="mt-5 pt-3 border-t border-slate-100 flex items-center justify-between text-xs font-medium text-slate-600 group-hover:text-purple-600">
+            <div className="mt-6 flex items-center justify-between border-t border-slate-100 pt-3 text-xs font-medium text-slate-700 group-hover:text-indigo-600">
               <span>Open User Directory</span>
-              <ArrowRight className="h-4 w-4 group-hover:translate-x-1 transition-transform" />
+              <ArrowRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-0.5" aria-hidden="true" />
             </div>
           </Link>
 
-          {/* Complaint Resolution Center */}
           <Link
             to="/admin/complaints"
-            className="group rounded-2xl border border-slate-200 bg-white p-6 shadow-xs hover:border-purple-300 hover:shadow-md transition-all flex flex-col justify-between"
+            className="group flex flex-col justify-between rounded-lg border border-slate-200 bg-white p-6 transition-colors hover:border-indigo-300"
           >
             <div>
               <div className="flex items-center justify-between">
-                <span className="flex h-12 w-12 items-center justify-center rounded-2xl bg-rose-50 text-rose-600 group-hover:bg-rose-600 group-hover:text-white transition-colors">
-                  <ShieldAlert className="h-6 w-6" />
-                </span>
-                <span className="text-xs font-semibold text-rose-700 bg-rose-50 px-2.5 py-1 rounded-full border border-rose-200">
-                  {stats.activeComplaints} Active
+                <ShieldAlert className="h-5 w-5 text-indigo-600" aria-hidden="true" />
+                <span className="font-mono text-xs font-medium text-rose-700">
+                  {stats.activeComplaints} active
                 </span>
               </div>
-              <h3 className="mt-4 text-lg font-bold text-slate-900 group-hover:text-purple-600 transition-colors">
-                Complaints & Dispute Resolution
+              <h3 className="mt-4 text-base font-semibold text-slate-900 group-hover:text-indigo-600">
+                Dispute Resolution
               </h3>
-              <p className="mt-1 text-xs text-slate-500 leading-relaxed">
-                Oversee tenant disputes, inspect SLA deadlines, review chronological resolution timelines, and enforce administrative closures.
+              <p className="mt-1.5 text-pretty text-xs leading-relaxed text-slate-600">
+                Inspect SLA deadlines, review resolution timelines, and close resolved tickets.
               </p>
             </div>
-            <div className="mt-5 pt-3 border-t border-slate-100 flex items-center justify-between text-xs font-medium text-slate-600 group-hover:text-purple-600">
+            <div className="mt-6 flex items-center justify-between border-t border-slate-100 pt-3 text-xs font-medium text-slate-700 group-hover:text-indigo-600">
               <span>Open Resolution Center</span>
-              <ArrowRight className="h-4 w-4 group-hover:translate-x-1 transition-transform" />
+              <ArrowRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-0.5" aria-hidden="true" />
             </div>
           </Link>
         </div>
-      </div>
-
+      </section>
     </div>
   );
 };

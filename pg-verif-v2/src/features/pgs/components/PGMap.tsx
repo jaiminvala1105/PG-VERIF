@@ -169,6 +169,10 @@ export const PGMap: React.FC<PGMapProps> = ({
                     <img
                       src={pg.images[0]}
                       alt={pg.name}
+                      width={280}
+                      height={96}
+                      loading="lazy"
+                      decoding="async"
                       className="h-24 w-full rounded-lg object-cover"
                     />
                   )}

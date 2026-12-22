@@ -62,7 +62,23 @@ export const useUpdateUserRoleByAdmin = (adminId: string | undefined) => {
         newRole,
       });
     },
-    onSuccess: () => {
+    onMutate: async ({ targetUserId, newRole }) => {
+      await queryClient.cancelQueries({ queryKey: adminKeys.users() });
+      const previousUsers = queryClient.getQueryData<User[]>(adminKeys.users());
+      if (previousUsers) {
+        queryClient.setQueryData<User[]>(
+          adminKeys.users(),
+          previousUsers.map((u) => (u.uid === targetUserId ? { ...u, role: newRole } : u))
+        );
+      }
+      return { previousUsers };
+    },
+    onError: (_err, _vars, context) => {
+      if (context?.previousUsers) {
+        queryClient.setQueryData(adminKeys.users(), context.previousUsers);
+      }
+    },
+    onSettled: () => {
       queryClient.invalidateQueries({ queryKey: adminKeys.users() });
       queryClient.invalidateQueries({ queryKey: adminKeys.stats() });
     },
@@ -96,7 +112,23 @@ export const useUpdatePGStatusByAdmin = (adminId: string | undefined) => {
         newStatus,
       });
     },
-    onSuccess: (_, variables) => {
+    onMutate: async ({ pgId, newStatus }) => {
+      await queryClient.cancelQueries({ queryKey: adminKeys.pgs() });
+      const previousPGs = queryClient.getQueryData<PG[]>(adminKeys.pgs());
+      if (previousPGs) {
+        queryClient.setQueryData<PG[]>(
+          adminKeys.pgs(),
+          previousPGs.map((pg) => (pg.id === pgId ? { ...pg, status: newStatus } : pg))
+        );
+      }
+      return { previousPGs };
+    },
+    onError: (_err, _vars, context) => {
+      if (context?.previousPGs) {
+        queryClient.setQueryData(adminKeys.pgs(), context.previousPGs);
+      }
+    },
+    onSettled: (_, __, variables) => {
       queryClient.invalidateQueries({ queryKey: adminKeys.pgs() });
       queryClient.invalidateQueries({ queryKey: adminKeys.stats() });
       queryClient.invalidateQueries({ queryKey: pgKeys.all });

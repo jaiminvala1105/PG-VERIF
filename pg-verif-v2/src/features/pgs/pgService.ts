@@ -1,15 +1,14 @@
 import {
-  collection,
-  doc,
-  getDoc,
-  getDocs,
-  query,
+  documentId,
   where,
   type DocumentData,
   type QueryDocumentSnapshot,
 } from 'firebase/firestore';
-import { db } from '@/lib/firebase';
+import { fetchCollection, fetchDocById } from '@/lib/api';
 import type { PG } from './types';
+
+const COLLECTION = 'pgs';
+const FIRESTORE_IN_LIMIT = 30;
 
 const mapDocToPG = (snapshot: QueryDocumentSnapshot<DocumentData> | DocumentData, id: string): PG => {
   const data = typeof snapshot.data === 'function' ? snapshot.data() : snapshot;
@@ -50,24 +49,39 @@ const mapDocToPG = (snapshot: QueryDocumentSnapshot<DocumentData> | DocumentData
 };
 
 export const getVerifiedPGs = async (): Promise<PG[]> => {
-  const pgsRef = collection(db, 'pgs');
-  const q = query(pgsRef, where('status', '==', 'verified'));
-  const snapshot = await getDocs(q);
-
-  return snapshot.docs.map((docSnap) => mapDocToPG(docSnap, docSnap.id));
+  return fetchCollection(COLLECTION, mapDocToPG, where('status', '==', 'verified'));
 };
 
 export const getPGById = async (id: string): Promise<PG | null> => {
-  if (!id.trim()) {
-    return null;
+  return fetchDocById(COLLECTION, id, mapDocToPG);
+};
+
+/**
+ * Fetches multiple PGs by ID in batched `documentId() in [...]` queries (chunks of 30)
+ * to avoid N+1 individual reads or full-collection downloads.
+ */
+export const getPGsByIds = async (ids: string[]): Promise<PG[]> => {
+  const uniqueIds = Array.from(new Set(ids.map((id) => id.trim()).filter(Boolean)));
+  if (uniqueIds.length === 0) {
+    return [];
   }
 
-  const pgRef = doc(db, 'pgs', id);
-  const snapshot = await getDoc(pgRef);
-
-  if (!snapshot.exists()) {
-    return null;
+  const chunks: string[][] = [];
+  for (let i = 0; i < uniqueIds.length; i += FIRESTORE_IN_LIMIT) {
+    chunks.push(uniqueIds.slice(i, i + FIRESTORE_IN_LIMIT));
   }
 
-  return mapDocToPG(snapshot.data(), snapshot.id);
+  const results = await Promise.all(
+    chunks.map((chunk) =>
+      fetchCollection(
+        COLLECTION,
+        mapDocToPG,
+        where('status', '==', 'verified'),
+        where(documentId(), 'in', chunk)
+      )
+    )
+  );
+
+  const byId = new Map(results.flat().map((pg) => [pg.id, pg]));
+  return uniqueIds.map((id) => byId.get(id)).filter((pg): pg is PG => Boolean(pg));
 };

@@ -208,6 +208,9 @@ export const PGDetailPage: React.FC = () => {
           <img
             src={images[activeImageIndex] || defaultImage}
             alt={`${pg.name} photo ${activeImageIndex + 1}`}
+            width={1280}
+            height={720}
+            decoding="async"
             className="h-full w-full object-cover transition-opacity duration-300"
           />
         </div>
@@ -230,7 +233,10 @@ export const PGDetailPage: React.FC = () => {
                 <img
                   src={imgUrl}
                   alt={`Thumbnail ${idx + 1}`}
+                  width={96}
+                  height={64}
                   loading="lazy"
+                  decoding="async"
                   className="h-full w-full object-cover"
                 />
               </button>

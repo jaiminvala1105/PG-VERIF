@@ -2,6 +2,14 @@
 @import "leaflet/dist/leaflet.css";
 
 @theme {
+  --color-paper: oklch(0.985 0.006 85);
+  --color-paper-raised: oklch(0.994 0.003 85);
+  --color-ink: oklch(0.19 0.014 60);
+  --color-ink-muted: oklch(0.46 0.015 60);
+  --color-seal: oklch(0.52 0.16 32);
+  --color-seal-hover: oklch(0.46 0.16 32);
+  --color-moss: oklch(0.44 0.10 162);
+
   --color-brand-50: #eef2ff;
   --color-brand-100: #e0e7ff;
   --color-brand-200: #c7d2fe;
@@ -22,11 +30,12 @@
   --color-danger-600: #dc2626;
   --color-danger-700: #b91c1c;
 
-  --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+  --font-display: 'Fraunces', Georgia, 'Times New Roman', serif;
+  --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
 
-  --shadow-subtle: 0 1px 2px 0 rgb(0 0 0 / 0.05);
-  --shadow-card: 0 4px 6px -1px rgb(0 0 0 / 0.05), 0 2px 4px -2px rgb(0 0 0 / 0.05);
-  --shadow-elevated: 0 10px 15px -3px rgb(0 0 0 / 0.08), 0 4px 6px -4px rgb(0 0 0 / 0.04);
+  --shadow-subtle: 0 1px 2px 0 rgb(24 22 19 / 0.05);
+  --shadow-card: 0 4px 6px -1px rgb(24 22 19 / 0.05), 0 2px 4px -2px rgb(24 22 19 / 0.05);
+  --shadow-elevated: 0 10px 15px -3px rgb(24 22 19 / 0.08), 0 4px 6px -4px rgb(24 22 19 / 0.04);
 }
 
 @layer base {
@@ -40,6 +49,8 @@
 
   body {
     font-family: var(--font-sans);
+    background-color: var(--color-paper);
+    color: var(--color-ink);
     text-rendering: optimizeLegibility;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
@@ -49,4 +60,8 @@
     outline: 2px solid var(--color-brand-600);
     outline-offset: 2px;
   }
+}
+
+.font-display {
+  font-family: var(--font-display);
 }

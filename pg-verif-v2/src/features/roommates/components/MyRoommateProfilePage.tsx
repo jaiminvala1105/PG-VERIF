@@ -330,6 +330,9 @@ const RoommateProfileForm: React.FC<RoommateProfileFormProps> = ({
                     <img
                       src={previewUrl || formData.profileImage}
                       alt="Profile preview"
+                      width={80}
+                      height={80}
+                      decoding="async"
                       className="h-full w-full object-cover"
                     />
                   ) : (

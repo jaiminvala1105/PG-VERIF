@@ -24,6 +24,10 @@ const ReviewItem: React.FC<{ review: Review }> = ({ review }) => {
             <img
               src={review.userAvatar}
               alt={review.userName}
+              width={36}
+              height={36}
+              loading="lazy"
+              decoding="async"
               className="h-9 w-9 rounded-full object-cover border border-slate-200"
             />
           ) : (

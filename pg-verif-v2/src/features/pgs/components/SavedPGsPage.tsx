@@ -4,7 +4,7 @@ import { Heart, AlertTriangle, ArrowRight } from 'lucide-react';
 
 import { Button, Skeleton } from '@/components/ui';
 import { useAuth } from '@/features/auth';
-import { useVerifiedPGs } from '../usePGs';
+import { usePGsByIds } from '../usePGs';
 import { PGCard } from './PGCard';
 
 export const SavedPGsPage: React.FC = () => {
@@ -12,12 +12,10 @@ export const SavedPGsPage: React.FC = () => {
   const savedIds = profile?.savedItems || [];
   const hasSavedItems = savedIds.length > 0;
 
-  const { data: allPGs = [], isLoading: isPGsLoading, isError, error, refetch } = useVerifiedPGs({
-    enabled: isAuthenticated && hasSavedItems,
-  });
-
-  // Filter full PG documents that exist in savedItems
-  const savedPGs = hasSavedItems ? allPGs.filter((pg) => savedIds.includes(pg.id)) : [];
+  const { data: savedPGs = [], isLoading: isPGsLoading, isError, error, refetch } = usePGsByIds(
+    savedIds,
+    { enabled: isAuthenticated && hasSavedItems }
+  );
 
   const isLoading = isAuthLoading || (isAuthenticated && hasSavedItems && isPGsLoading);
 

@@ -53,6 +53,10 @@ export const OwnerPGCard: React.FC<OwnerPGCardProps> = ({ pg, onEdit }) => {
           <img
             src={pg.images?.[0] || 'https://images.unsplash.com/photo-1555854877-bab0e564b8d5?auto=format&fit=crop&w=1200&q=80'}
             alt={pg.name}
+            width={640}
+            height={176}
+            loading="lazy"
+            decoding="async"
             className="h-full w-full object-cover"
           />
           <div className="absolute top-3 left-3 flex flex-wrap gap-1.5">

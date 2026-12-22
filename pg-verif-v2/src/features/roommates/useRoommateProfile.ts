@@ -22,6 +22,7 @@ export const useAllRoommateProfiles = (): UseQueryResult<RoommateProfile[], Erro
   return useQuery({
     queryKey: roommateKeys.list(),
     queryFn: () => getAllRoommateProfiles(),
+    staleTime: 1000 * 60 * 10,
   });
 };
 
@@ -44,6 +45,25 @@ export const useUpsertRoommateProfile = (userId: string | undefined) => {
         throw new Error('You must be signed in to save your profile.');
       }
       return createOrUpdateRoommateProfile(userId, input);
+    },
+    onMutate: async (input) => {
+      if (!userId) return undefined;
+      const profileKey = roommateKeys.profile(userId);
+      await queryClient.cancelQueries({ queryKey: profileKey });
+      const previousProfile = queryClient.getQueryData<RoommateProfile | null>(profileKey);
+      if (previousProfile) {
+        queryClient.setQueryData<RoommateProfile>(profileKey, {
+          ...previousProfile,
+          ...input,
+          updatedAt: new Date().toISOString(),
+        });
+      }
+      return { previousProfile, profileKey };
+    },
+    onError: (_err, _input, context) => {
+      if (context && context.previousProfile !== undefined) {
+        queryClient.setQueryData(context.profileKey, context.previousProfile);
+      }
     },
     onSuccess: (savedProfile) => {
       if (userId) {

@@ -1,11 +1,14 @@
 import React, { useState } from 'react';
-import { Link, useNavigate } from 'react-router-dom';
+import { Link, useLocation, useNavigate } from 'react-router-dom';
 import { User as UserIcon, Mail, Lock, Eye, EyeOff, ShieldCheck, AlertCircle } from 'lucide-react';
 import { Input, Button } from '@/components/ui';
 import { signupWithEmailPassword, getAuthErrorMessage } from '@/features/auth';
+import { getSafeRedirectPath } from '@/app/routes/routingUtils';
 
 export const SignupPage: React.FC = () => {
   const navigate = useNavigate();
+  const location = useLocation();
+  const redirectPath = getSafeRedirectPath(location.state);
   const [fullName, setFullName] = useState('');
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
@@ -68,7 +71,7 @@ export const SignupPage: React.FC = () => {
         email,
         pass: password,
       });
-      navigate('/');
+      navigate(redirectPath, { replace: true });
     } catch (err: unknown) {
       setErrors({ general: getAuthErrorMessage(err) });
     } finally {

@@ -13,20 +13,15 @@ import {
 } from 'lucide-react';
 import { Button, Badge } from '@/components/ui';
 import { usePGComparison } from '../usePGComparison';
-import { useVerifiedPGs } from '../usePGs';
+import { usePGsByIds } from '../usePGs';
 import { getEffectiveMinPrice, hasAcOption, hasNonAcOption } from '../pgFilters';
 import type { OccupancyType } from '../types';
 
 export const ComparePGsPage: React.FC = () => {
   const { compareIds, removePGFromCompare, clearAllCompare } = usePGComparison();
-  const { data: allPGs = [], isLoading } = useVerifiedPGs();
+  const { data: pgs = [], isLoading } = usePGsByIds(compareIds);
   const [isGenerating, setIsGenerating] = React.useState(false);
   const [error, setError] = React.useState<string | null>(null);
-
-  // Match IDs with fresh PG data
-  const pgs = compareIds
-    .map((id) => allPGs.find((p) => p.id === id))
-    .filter((p): p is NonNullable<typeof p> => Boolean(p));
 
   const handleDownloadPDF = async () => {
     if (pgs.length === 0 || isGenerating) return;
@@ -179,6 +174,10 @@ export const ComparePGsPage: React.FC = () => {
                         <img
                           src={pg.images[0]}
                           alt={pg.name}
+                          width={320}
+                          height={112}
+                          loading="lazy"
+                          decoding="async"
                           className="h-28 w-full rounded-lg object-cover"
                         />
                       )}

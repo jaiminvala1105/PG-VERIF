@@ -58,7 +58,10 @@ export const PGCard: React.FC<PGCardProps> = ({
         <img
           src={displayImage}
           alt={pg.name}
+          width={640}
+          height={400}
           loading="lazy"
+          decoding="async"
           className="h-full w-full object-cover transition-transform duration-300 group-hover:scale-105"
         />
         <div className="absolute top-3 left-3 flex flex-wrap gap-1.5">

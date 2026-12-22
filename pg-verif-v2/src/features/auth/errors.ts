@@ -1,11 +1,9 @@
 import { FirebaseError } from 'firebase/app';
+import { getErrorMessage } from '@/lib/errors';
 
 export const getAuthErrorMessage = (error: unknown): string => {
   if (!(error instanceof FirebaseError)) {
-    if (error instanceof Error) {
-      return error.message;
-    }
-    return 'An unexpected error occurred. Please try again.';
+    return getErrorMessage(error);
   }
 
   switch (error.code) {

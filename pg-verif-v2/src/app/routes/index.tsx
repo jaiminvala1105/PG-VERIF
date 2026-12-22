@@ -85,6 +85,12 @@ const SignupPage = lazy(() =>
 const ForgotPasswordPage = lazy(() =>
   import('@/features/auth/ForgotPasswordPage').then((m) => ({ default: m.ForgotPasswordPage }))
 );
+const PrivacyPage = lazy(() =>
+  import('../pages/PrivacyPage').then((m) => ({ default: m.PrivacyPage }))
+);
+const TermsPage = lazy(() =>
+  import('../pages/TermsPage').then((m) => ({ default: m.TermsPage }))
+);
 
 export const router = createBrowserRouter([
   {
@@ -97,6 +103,8 @@ export const router = createBrowserRouter([
       { path: 'explore/:id', element: withSuspense(PGDetailPage) },
       { path: 'compare-pgs', element: withSuspense(ComparePGsPage) },
       { path: 'find-roommates', element: withSuspense(FindRoommatesPage) },
+      { path: 'privacy', element: withSuspense(PrivacyPage) },
+      { path: 'terms', element: withSuspense(TermsPage) },
       {
         path: 'saved-pgs',
         element: (

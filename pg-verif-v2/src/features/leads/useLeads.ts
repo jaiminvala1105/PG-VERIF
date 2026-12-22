@@ -39,7 +39,29 @@ export const useUpdateLeadStatusByOwner = (ownerId: string | undefined) => {
         ownerId,
       });
     },
-    onSuccess: () => {
+    onMutate: async (input) => {
+      if (!ownerId) return undefined;
+      const key = leadKeys.byOwner(ownerId);
+      await queryClient.cancelQueries({ queryKey: key });
+      const previousLeads = queryClient.getQueryData<Lead[]>(key);
+      if (previousLeads) {
+        queryClient.setQueryData<Lead[]>(
+          key,
+          previousLeads.map((lead) =>
+            lead.id === input.leadId
+              ? { ...lead, status: input.nextStatus, updatedAt: new Date().toISOString() }
+              : lead
+          )
+        );
+      }
+      return { previousLeads, key };
+    },
+    onError: (_err, _input, context) => {
+      if (context?.previousLeads) {
+        queryClient.setQueryData(context.key, context.previousLeads);
+      }
+    },
+    onSettled: () => {
       if (ownerId) {
         queryClient.invalidateQueries({ queryKey: leadKeys.byOwner(ownerId) });
       }

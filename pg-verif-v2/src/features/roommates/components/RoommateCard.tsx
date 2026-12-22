@@ -67,6 +67,10 @@ export const RoommateCard: React.FC<RoommateCardProps> = ({
               <img
                 src={candidate.profileImage}
                 alt={candidate.name}
+                width={48}
+                height={48}
+                loading="lazy"
+                decoding="async"
                 className="h-12 w-12 rounded-full object-cover border border-slate-200"
                 onError={(e) => {
                   (e.target as HTMLImageElement).style.display = 'none';

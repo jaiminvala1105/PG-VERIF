@@ -72,7 +72,28 @@ export const useUpdateComplaintStatusByOwner = () => {
   return useMutation({
     mutationFn: (input: UpdateComplaintStatusByOwnerInput) =>
       updateComplaintStatusByOwner(input),
-    onSuccess: () => {
+    onMutate: async (input) => {
+      const key = complaintKeys.byOwner(input.ownerId);
+      await queryClient.cancelQueries({ queryKey: key });
+      const previousComplaints = queryClient.getQueryData<Complaint[]>(key);
+      if (previousComplaints) {
+        queryClient.setQueryData<Complaint[]>(
+          key,
+          previousComplaints.map((c) =>
+            c.id === input.complaintId
+              ? { ...c, status: input.nextStatus, updatedAt: new Date().toISOString() }
+              : c
+          )
+        );
+      }
+      return { previousComplaints, key };
+    },
+    onError: (_err, _input, context) => {
+      if (context?.previousComplaints) {
+        queryClient.setQueryData(context.key, context.previousComplaints);
+      }
+    },
+    onSettled: () => {
       queryClient.invalidateQueries({ queryKey: complaintKeys.all });
       queryClient.invalidateQueries({ queryKey: ['admin', 'stats'] });
     },
@@ -85,7 +106,28 @@ export const useUpdateComplaintStatusByAdmin = () => {
   return useMutation({
     mutationFn: (input: UpdateComplaintStatusByAdminInput) =>
       updateComplaintStatusByAdmin(input),
-    onSuccess: () => {
+    onMutate: async (input) => {
+      const key = complaintKeys.allList();
+      await queryClient.cancelQueries({ queryKey: key });
+      const previousComplaints = queryClient.getQueryData<Complaint[]>(key);
+      if (previousComplaints) {
+        queryClient.setQueryData<Complaint[]>(
+          key,
+          previousComplaints.map((c) =>
+            c.id === input.complaintId
+              ? { ...c, status: input.nextStatus, updatedAt: new Date().toISOString() }
+              : c
+          )
+        );
+      }
+      return { previousComplaints, key };
+    },
+    onError: (_err, _input, context) => {
+      if (context?.previousComplaints) {
+        queryClient.setQueryData(context.key, context.previousComplaints);
+      }
+    },
+    onSettled: () => {
       queryClient.invalidateQueries({ queryKey: complaintKeys.all });
       queryClient.invalidateQueries({ queryKey: ['admin', 'stats'] });
     },
