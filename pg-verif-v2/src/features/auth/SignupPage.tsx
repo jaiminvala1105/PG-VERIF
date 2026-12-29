@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
-import { User as UserIcon, Mail, Lock, Eye, EyeOff, ShieldCheck, AlertCircle } from 'lucide-react';
+import { User as UserIcon, Mail, Lock, Eye, EyeOff, AlertCircle } from 'lucide-react';
 import { Input, Button } from '@/components/ui';
 import { signupWithEmailPassword, getAuthErrorMessage } from '@/features/auth';
 import { getSafeRedirectPath } from '@/app/routes/routingUtils';
@@ -80,17 +80,14 @@ export const SignupPage: React.FC = () => {
   };
 
   return (
-    <div className="flex min-h-[calc(100vh-8rem)] items-center justify-center px-4 py-12 sm:px-6 lg:px-8">
-      <div className="w-full max-w-md space-y-8 rounded-2xl border border-slate-200 bg-white p-6 shadow-sm sm:p-10">
-        <div className="text-center">
-          <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-2xl bg-indigo-50 text-indigo-600">
-            <ShieldCheck className="h-7 w-7" aria-hidden="true" />
-          </div>
-          <h1 className="mt-4 text-2xl font-bold tracking-tight text-slate-900">
+    <div className="mx-auto flex min-h-[calc(100vh-10rem)] max-w-md items-center px-4 py-12 sm:px-6 lg:px-8">
+      <div className="w-full space-y-6">
+        <div>
+          <h1 className="font-display text-2xl font-semibold tracking-tight text-[var(--color-ink)]">
             Create your account
           </h1>
-          <p className="mt-1.5 text-xs text-slate-500">
-            Join PG-VERIF to find, verify, and review PG accommodations
+          <p className="mt-1.5 text-xs text-[var(--color-ink-muted)]">
+            Join PG-VERIF to save, compare, and review verified accommodations
           </p>
         </div>
 

@@ -10,7 +10,7 @@ import {
   Phone,
 } from 'lucide-react';
 import { useAuth } from '@/features/auth';
-import { Button } from '@/components/ui';
+import { Button, PageHeader } from '@/components/ui';
 
 export const OwnerDashboardPage: React.FC = () => {
   const { user, profile, role } = useAuth();
@@ -23,16 +23,11 @@ export const OwnerDashboardPage: React.FC = () => {
 
   return (
     <div className="mx-auto max-w-7xl space-y-10 px-4 py-8 sm:px-6 lg:px-8">
-      {/* Header + quiet metadata strip */}
-      <header className="flex flex-col gap-6 border-b border-slate-200 pb-6 sm:flex-row sm:items-end sm:justify-between">
-        <div>
-          <p className="text-xs font-semibold uppercase tracking-[0.12em] text-[var(--color-seal)]">
-            {ownerRole} PORTAL
-          </p>
-          <h1 className="mt-1.5 text-balance text-2xl font-semibold tracking-tight text-slate-950 sm:text-3xl">
-            {ownerName}
-          </h1>
-          <div className="mt-3 flex flex-wrap items-center gap-x-5 gap-y-2 text-xs text-slate-600">
+      <PageHeader
+        eyebrow={`${ownerRole} PORTAL`}
+        title={ownerName}
+        subtitle={
+          <div className="mt-1 flex flex-wrap items-center gap-x-5 gap-y-2 text-xs text-[var(--color-ink-muted)]">
             <span className="inline-flex items-center gap-1.5">
               <Mail className="h-3.5 w-3.5 text-slate-400" aria-hidden="true" />
               <span>{ownerEmail}</span>
@@ -50,15 +45,16 @@ export const OwnerDashboardPage: React.FC = () => {
               </span>
             )}
           </div>
-        </div>
-
-        <Link to="/owner/complaints">
-          <Button variant="primary" size="md" className="gap-2">
-            <ShieldAlert className="h-4 w-4" aria-hidden="true" />
-            <span>Manage Complaints</span>
-          </Button>
-        </Link>
-      </header>
+        }
+        actions={
+          <Link to="/owner/complaints">
+            <Button variant="primary" size="md" className="gap-2">
+              <ShieldAlert className="h-4 w-4" aria-hidden="true" />
+              <span>Manage Complaints</span>
+            </Button>
+          </Link>
+        }
+      />
 
       {/* Owner Operations Grid */}
       <section aria-label="Owner operations">

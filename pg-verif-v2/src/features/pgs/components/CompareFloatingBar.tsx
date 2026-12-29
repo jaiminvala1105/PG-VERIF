@@ -3,12 +3,12 @@ import { Link } from 'react-router-dom';
 import { ArrowLeftRight, X, ArrowRight, AlertCircle } from 'lucide-react';
 import { Button } from '@/components/ui';
 import { usePGComparison } from '../usePGComparison';
-import { useVerifiedPGs } from '../usePGs';
+import { usePGsByIds } from '../usePGs';
 
 export const CompareFloatingBar: React.FC = () => {
   const { compareIds, removePGFromCompare, clearAllCompare, limitWarning, clearWarning, maxCompare } =
     usePGComparison();
-  const { data: allPGs = [] } = useVerifiedPGs({
+  const { data: comparedPGs = [] } = usePGsByIds(compareIds, {
     enabled: compareIds.length > 0,
   });
 
@@ -16,18 +16,13 @@ export const CompareFloatingBar: React.FC = () => {
     return null;
   }
 
-  // Resolve lightweight metadata for selected PGs
-  const comparedPGs = compareIds
-    .map((id) => allPGs.find((p) => p.id === id))
-    .filter(Boolean);
-
   return (
     <div
-      className="fixed bottom-4 left-1/2 -translate-x-1/2 z-40 w-[95%] max-w-2xl animate-in fade-in slide-in-from-bottom-4 duration-200"
+      className="fixed bottom-4 left-1/2 z-40 w-[95%] max-w-2xl -translate-x-1/2 duration-200"
       role="region"
       aria-label="Property comparison tray"
     >
-      <div className="rounded-2xl border border-slate-200/90 bg-white/95 p-3.5 shadow-2xl backdrop-blur-md">
+      <div className="rounded-lg border border-slate-200 bg-[var(--color-paper-raised)] p-3.5 shadow-[var(--shadow-elevated)]">
         {limitWarning && (
           <div
             className="mb-2.5 flex items-center justify-between rounded-lg bg-amber-50 px-3 py-1.5 text-xs text-amber-800 border border-amber-200"

@@ -1,0 +1,45 @@
+rules_version = '2';
+
+service firebase.storage {
+  match /b/{bucket}/o {
+
+    // Helper functions
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isOwner(userId) {
+      return isSignedIn() && request.auth.uid == userId;
+    }
+
+    function isAdmin() {
+      return isSignedIn()
+        && firestore.exists(/databases/(default)/documents/users/$(request.auth.uid))
+        && firestore.get(/databases/(default)/documents/users/$(request.auth.uid)).data.role == 'admin';
+    }
+
+    function isValidImage() {
+      return request.resource.contentType.matches('image/(jpeg|png|webp|gif)')
+        && request.resource.size > 0
+        && request.resource.size <= 5 * 1024 * 1024;
+    }
+
+    // Roommate profile photos: /roommateProfiles/{userId}/{fileName}
+    match /roommateProfiles/{userId}/{fileName} {
+      // Public read access to display roommate cards across the platform
+      allow read: if true;
+
+      // Only authenticated users can upload/update photos in their own directory
+      // Strict constraints: UID match, allowed image MIME type, and size <= 5MB
+      allow create, update: if isOwner(userId) && isValidImage();
+
+      // Only the profile owner or an administrator can delete photos
+      allow delete: if isOwner(userId) || isAdmin();
+    }
+
+    // Deny all other access by default
+    match /{allPaths=**} {
+      allow read, write: if false;
+    }
+  }
+}

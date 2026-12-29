@@ -65,3 +65,8 @@
 .font-display {
   font-family: var(--font-display);
 }
+
+.img-framed {
+  outline: 1px solid rgb(24 22 19 / 0.1);
+  outline-offset: -1px;
+}

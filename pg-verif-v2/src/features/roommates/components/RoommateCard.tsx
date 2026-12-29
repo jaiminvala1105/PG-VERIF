@@ -58,7 +58,7 @@ export const RoommateCard: React.FC<RoommateCardProps> = ({
   const badgeStyle = getScoreBadge(compatibilityScore);
 
   return (
-    <div className="flex flex-col justify-between rounded-2xl border border-slate-200 bg-white p-5 shadow-xs hover:border-slate-300 hover:shadow-sm transition-all">
+    <div className="flex flex-col justify-between rounded-lg border border-slate-200 bg-[var(--color-paper-raised)] p-5 transition-colors duration-150 hover:border-slate-300">
       <div className="space-y-4">
         {/* Header with Avatar, Name, and Match Score */}
         <div className="flex items-start justify-between gap-3">
@@ -71,7 +71,7 @@ export const RoommateCard: React.FC<RoommateCardProps> = ({
                 height={48}
                 loading="lazy"
                 decoding="async"
-                className="h-12 w-12 rounded-full object-cover border border-slate-200"
+                className="img-framed h-12 w-12 rounded-full object-cover"
                 onError={(e) => {
                   (e.target as HTMLImageElement).style.display = 'none';
                 }}

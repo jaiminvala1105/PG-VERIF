@@ -46,7 +46,7 @@ export const OwnerPGCard: React.FC<OwnerPGCardProps> = ({ pg, onEdit }) => {
     pg.gender === 'male' ? 'Boys PG' : pg.gender === 'female' ? 'Girls PG' : 'Unisex / Co-ed';
 
   return (
-    <div className="overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-xs hover:border-slate-300 hover:shadow-sm transition-all flex flex-col justify-between">
+    <div className="flex flex-col justify-between overflow-hidden rounded-lg border border-slate-200 bg-[var(--color-paper-raised)] transition-colors duration-150 hover:border-slate-300">
       <div>
         {/* Card Header Image / Cover */}
         <div className="relative h-44 w-full bg-slate-100 overflow-hidden">
@@ -57,7 +57,7 @@ export const OwnerPGCard: React.FC<OwnerPGCardProps> = ({ pg, onEdit }) => {
             height={176}
             loading="lazy"
             decoding="async"
-            className="h-full w-full object-cover"
+            className="img-framed h-full w-full object-cover"
           />
           <div className="absolute top-3 left-3 flex flex-wrap gap-1.5">
             {renderStatusBadge(pg.status)}

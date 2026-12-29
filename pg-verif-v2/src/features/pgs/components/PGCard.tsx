@@ -62,7 +62,7 @@ export const PGCard: React.FC<PGCardProps> = ({
           height={400}
           loading="lazy"
           decoding="async"
-          className="h-full w-full object-cover transition-transform duration-300 group-hover:scale-105"
+          className="img-framed h-full w-full object-cover transition-transform duration-300 group-hover:scale-105"
         />
         <div className="absolute top-3 left-3 flex flex-wrap gap-1.5">
           <Badge variant="secondary" size="sm" className="bg-white/90 backdrop-blur-xs font-semibold">

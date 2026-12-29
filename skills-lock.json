@@ -1,0 +1,25 @@
+{
+  "skills": {
+    "charles-polish": {
+      "commit": "d204a3529b50df59976db48dfa0001f54c71da83",
+      "computedHash": "0473ded8a6782b59fdbd6df0f116705dd206486bd3027b900938afd80549bb5c",
+      "skillPath": "skills/design/charles-polish/SKILL.md",
+      "source": "LemonFace0309/charles-skills",
+      "sourceType": "github"
+    },
+    "charles-unslop": {
+      "commit": "d204a3529b50df59976db48dfa0001f54c71da83",
+      "computedHash": "571b35ff26fd5a2cbc0afaf9949630b57cc0e5d3e711ffaa3e55d2bb88e86f48",
+      "skillPath": "skills/design/charles-unslop/SKILL.md",
+      "source": "LemonFace0309/charles-skills",
+      "sourceType": "github"
+    },
+    "sentry-fix-issues": {
+      "computedHash": "3300baba4dd3d4542e24102e35474696bef515f950cf9e3b8203b8c744ad5665",
+      "skillPath": "skills/sentry-fix-issues/SKILL.md",
+      "source": "getsentry/sentry-agent-skills",
+      "sourceType": "github"
+    }
+  },
+  "version": 2
+}

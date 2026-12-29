@@ -8,7 +8,7 @@ import {
   RefreshCw,
   AlertCircle,
 } from 'lucide-react';
-import { Button, Skeleton } from '@/components/ui';
+import { Button, Skeleton, PageHeader, StatCard } from '@/components/ui';
 import { useAuth } from '@/features/auth';
 import { useAdminDashboardStats } from '../useAdmin';
 
@@ -63,91 +63,80 @@ export const AdminDashboardPage: React.FC = () => {
 
   return (
     <div className="mx-auto max-w-7xl space-y-10 px-4 py-8 sm:px-6 lg:px-8">
-      <header className="flex flex-col gap-4 border-b border-slate-200 pb-6 sm:flex-row sm:items-end sm:justify-between">
-        <div>
-          <p className="text-xs font-semibold uppercase tracking-[0.12em] text-[var(--color-seal)]">
-            ADMINISTRATION
-          </p>
-          <h1 className="mt-1.5 text-balance text-2xl font-semibold tracking-tight text-slate-950 sm:text-3xl">
-            Platform Oversight
-          </h1>
-          <p className="mt-1.5 text-xs text-slate-600 sm:text-sm">
-            Signed in as <span className="font-medium text-slate-900">{adminName}</span>
-          </p>
-        </div>
-
-        <div className="flex flex-wrap items-center gap-2">
-          <Link to="/admin/pgs">
-            <Button variant="primary" size="sm" className="gap-1.5 text-xs">
-              <Building className="h-3.5 w-3.5" aria-hidden="true" />
-              <span>Moderate PGs</span>
-            </Button>
-          </Link>
-          <Link to="/admin/users">
-            <Button variant="outline" size="sm" className="gap-1.5 text-xs">
-              <Users className="h-3.5 w-3.5" aria-hidden="true" />
-              <span>Manage Users</span>
-            </Button>
-          </Link>
-          <Link to="/admin/complaints">
-            <Button variant="outline" size="sm" className="gap-1.5 text-xs">
-              <ShieldAlert className="h-3.5 w-3.5" aria-hidden="true" />
-              <span>Resolve Complaints</span>
-            </Button>
-          </Link>
-        </div>
-      </header>
+      <PageHeader
+        eyebrow="Administration"
+        title="Platform Oversight"
+        subtitle={
+          <>
+            Signed in as <span className="font-medium text-[var(--color-ink)]">{adminName}</span>
+          </>
+        }
+        actions={
+          <>
+            <Link to="/admin/pgs">
+              <Button variant="primary" size="sm" className="gap-1.5 text-xs">
+                <Building className="h-3.5 w-3.5" aria-hidden="true" />
+                <span>Moderate PGs</span>
+              </Button>
+            </Link>
+            <Link to="/admin/users">
+              <Button variant="outline" size="sm" className="gap-1.5 text-xs">
+                <Users className="h-3.5 w-3.5" aria-hidden="true" />
+                <span>Manage Users</span>
+              </Button>
+            </Link>
+            <Link to="/admin/complaints">
+              <Button variant="outline" size="sm" className="gap-1.5 text-xs">
+                <ShieldAlert className="h-3.5 w-3.5" aria-hidden="true" />
+                <span>Resolve Complaints</span>
+              </Button>
+            </Link>
+          </>
+        }
+      />
 
       {/* Number-led metrics */}
       <section aria-label="Platform summary statistics">
-        <h2 className="mb-3 text-xs font-semibold uppercase tracking-wider text-slate-500">
+        <h2 className="mb-3 text-xs font-semibold uppercase tracking-wider text-[var(--color-ink-muted)]">
           Platform Summary
         </h2>
 
         <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
-          <div className="rounded-lg border border-slate-200 bg-white p-5">
-            <p className="text-xs font-medium text-slate-500">Total Accounts</p>
-            <p className="mt-2 font-mono text-3xl font-semibold text-slate-950 tabular-nums">
-              {allAccountsCount}
-            </p>
-            <p className="mt-3 border-t border-slate-100 pt-2 text-[11px] text-slate-500">
-              {stats.totalUsers} Users · {stats.totalOwners} Owners · {stats.totalAdmins} Admins
-            </p>
-          </div>
-
-          <div className="rounded-lg border border-slate-200 bg-white p-5">
-            <p className="text-xs font-medium text-slate-500">Accommodations</p>
-            <p className="mt-2 font-mono text-3xl font-semibold text-slate-950 tabular-nums">
-              {stats.totalPGs}
-            </p>
-            <p className="mt-3 border-t border-slate-100 pt-2 text-[11px] text-slate-500">
-              <span className="font-medium text-emerald-700">{stats.verifiedPGs} Verified</span> ·{' '}
-              <span className="font-medium text-amber-700">{stats.pendingPGs} Pending</span>
-            </p>
-          </div>
-
-          <div className="rounded-lg border border-slate-200 bg-white p-5">
-            <p className="text-xs font-medium text-slate-500">Tenant Tickets</p>
-            <p className="mt-2 font-mono text-3xl font-semibold text-slate-950 tabular-nums">
-              {stats.totalComplaints}
-            </p>
-            <p className="mt-3 border-t border-slate-100 pt-2 text-[11px] text-slate-500">
-              <span className="font-medium text-rose-700">{stats.activeComplaints} Active</span> ·{' '}
-              <span>{stats.totalComplaints - stats.activeComplaints} Closed</span>
-            </p>
-          </div>
-
-          <div className="rounded-lg border border-amber-200 bg-amber-50/40 p-5">
-            <p className="text-xs font-medium text-amber-900">Moderation Queue</p>
-            <p className="mt-2 font-mono text-3xl font-semibold text-amber-950 tabular-nums">
-              {stats.pendingPGs}
-            </p>
-            <p className="mt-3 border-t border-amber-200/60 pt-2 text-[11px] text-amber-800">
-              {stats.pendingPGs === 0
+          <StatCard
+            label="Total Accounts"
+            value={allAccountsCount}
+            footer={`${stats.totalUsers} Users · ${stats.totalOwners} Owners · ${stats.totalAdmins} Admins`}
+          />
+          <StatCard
+            label="Accommodations"
+            value={stats.totalPGs}
+            footer={
+              <>
+                <span className="font-medium text-emerald-700">{stats.verifiedPGs} Verified</span> ·{' '}
+                <span className="font-medium text-amber-700">{stats.pendingPGs} Pending</span>
+              </>
+            }
+          />
+          <StatCard
+            label="Tenant Tickets"
+            value={stats.totalComplaints}
+            footer={
+              <>
+                <span className="font-medium text-rose-700">{stats.activeComplaints} Active</span> ·{' '}
+                <span>{stats.totalComplaints - stats.activeComplaints} Closed</span>
+              </>
+            }
+          />
+          <StatCard
+            label="Moderation Queue"
+            value={stats.pendingPGs}
+            tone="warning"
+            footer={
+              stats.pendingPGs === 0
                 ? 'All submissions reviewed'
-                : `${stats.pendingPGs} listings awaiting review`}
-            </p>
-          </div>
+                : `${stats.pendingPGs} listings awaiting review`
+            }
+          />
         </div>
       </section>
 

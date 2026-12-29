@@ -1,0 +1,15 @@
+{
+  "short_name": "PG-VERIF",
+  "name": "PG-VERIF - Verified PG Accommodation Platform",
+  "icons": [
+    {
+      "src": "/favicon.svg",
+      "type": "image/svg+xml",
+      "sizes": "any"
+    }
+  ],
+  "start_url": "/",
+  "background_color": "#ffffff",
+  "theme_color": "#4f46e5",
+  "display": "standalone"
+}
