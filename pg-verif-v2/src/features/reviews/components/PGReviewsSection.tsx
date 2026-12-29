@@ -17,7 +17,7 @@ const ReviewItem: React.FC<{ review: Review }> = ({ review }) => {
   });
 
   return (
-    <article className="space-y-3 rounded-xl border border-slate-200 bg-white p-5 shadow-xs">
+    <article className="space-y-3 rounded-xl border border-[var(--color-rule)] bg-[var(--color-paper-raised)] p-5 shadow-xs">
       <div className="flex items-start justify-between gap-3">
         <div className="flex items-center gap-3">
           {review.userAvatar ? (
@@ -28,16 +28,16 @@ const ReviewItem: React.FC<{ review: Review }> = ({ review }) => {
               height={36}
               loading="lazy"
               decoding="async"
-              className="h-9 w-9 rounded-full object-cover border border-slate-200"
+              className="h-9 w-9 rounded-full object-cover border border-[var(--color-rule)]"
             />
           ) : (
-            <div className="flex h-9 w-9 items-center justify-center rounded-full bg-indigo-50 font-bold text-xs text-indigo-700 border border-indigo-100">
+            <div className="flex h-9 w-9 items-center justify-center rounded-full bg-[var(--color-seal-tint)] font-bold text-xs text-[var(--color-seal-hover)] border border-[var(--color-seal)]/20">
               {review.userName.charAt(0).toUpperCase()}
             </div>
           )}
           <div>
             <div className="flex items-center gap-2">
-              <h4 className="text-xs font-bold text-slate-900">{review.userName}</h4>
+              <h4 className="text-xs font-bold text-[var(--color-ink)]">{review.userName}</h4>
               {review.verifiedTenant && (
                 <Badge variant="success" size="sm">
                   <ShieldCheck className="h-3 w-3 text-emerald-600" aria-hidden="true" />
@@ -45,7 +45,7 @@ const ReviewItem: React.FC<{ review: Review }> = ({ review }) => {
                 </Badge>
               )}
             </div>
-            <time className="text-[11px] text-slate-400" dateTime={review.createdAt}>
+            <time className="text-[11px] text-[var(--color-ink-muted)]" dateTime={review.createdAt}>
               {formattedDate}
             </time>
           </div>
@@ -59,23 +59,23 @@ const ReviewItem: React.FC<{ review: Review }> = ({ review }) => {
       </div>
 
       {/* Category Ratings Breakdown */}
-      <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 rounded-lg bg-slate-50 p-2.5 text-[11px] text-slate-600 border border-slate-100">
+      <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 rounded-lg bg-[var(--color-paper-sunken)] p-2.5 text-[11px] text-[var(--color-ink-muted)] border border-[var(--color-rule)]">
         <div>
-          Cleanliness: <strong className="text-slate-900">{review.rating.cleanliness}/5</strong>
+          Cleanliness: <strong className="text-[var(--color-ink)]">{review.rating.cleanliness}/5</strong>
         </div>
         <div>
-          Safety: <strong className="text-slate-900">{review.rating.safety}/5</strong>
+          Safety: <strong className="text-[var(--color-ink)]">{review.rating.safety}/5</strong>
         </div>
         <div>
-          Food: <strong className="text-slate-900">{review.rating.foodQuality}/5</strong>
+          Food: <strong className="text-[var(--color-ink)]">{review.rating.foodQuality}/5</strong>
         </div>
         <div>
-          Value: <strong className="text-slate-900">{review.rating.valueForMoney}/5</strong>
+          Value: <strong className="text-[var(--color-ink)]">{review.rating.valueForMoney}/5</strong>
         </div>
       </div>
 
       {/* Comment */}
-      <p className="text-xs leading-relaxed text-slate-700 whitespace-pre-line">{review.comment}</p>
+      <p className="text-xs leading-relaxed text-[var(--color-ink)] whitespace-pre-line">{review.comment}</p>
 
       {/* Pros & Cons */}
       {(review.pros.length > 0 || review.cons.length > 0) && (
@@ -86,7 +86,7 @@ const ReviewItem: React.FC<{ review: Review }> = ({ review }) => {
                 <ThumbsUp className="h-3 w-3" aria-hidden="true" />
                 <span>Pros</span>
               </span>
-              <ul className="list-disc list-inside space-y-0.5 text-slate-600 text-[11px]">
+              <ul className="list-disc list-inside space-y-0.5 text-[var(--color-ink-muted)] text-[11px]">
                 {review.pros.map((p, idx) => (
                   <li key={idx}>{p}</li>
                 ))}
@@ -99,7 +99,7 @@ const ReviewItem: React.FC<{ review: Review }> = ({ review }) => {
                 <ThumbsDown className="h-3 w-3" aria-hidden="true" />
                 <span>Cons</span>
               </span>
-              <ul className="list-disc list-inside space-y-0.5 text-slate-600 text-[11px]">
+              <ul className="list-disc list-inside space-y-0.5 text-[var(--color-ink-muted)] text-[11px]">
                 {review.cons.map((c, idx) => (
                   <li key={idx}>{c}</li>
                 ))}
@@ -131,18 +131,18 @@ export const PGReviewsSection: React.FC<PGReviewsSectionProps> = ({ pgId }) => {
   const existingReviewUserIds = reviews.map((r) => r.userId);
 
   return (
-    <section className="space-y-6 rounded-2xl border border-slate-200 bg-white p-6 shadow-xs" aria-label="Tenant Reviews">
-      <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 border-b border-slate-100 pb-4">
+    <section className="space-y-6 rounded-2xl border border-[var(--color-rule)] bg-[var(--color-paper-raised)] p-6 shadow-xs" aria-label="Tenant Reviews">
+      <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 border-b border-[var(--color-rule)] pb-4">
         <div>
-          <h2 className="text-lg font-bold text-slate-900">Resident Reviews</h2>
-          <p className="text-xs text-slate-500">
+          <h2 className="text-lg font-bold text-[var(--color-ink)]">Resident Reviews</h2>
+          <p className="text-xs text-[var(--color-ink-muted)]">
             Authentic feedback from verified residents and tenants
           </p>
         </div>
 
         {overallAvg && (
           <div className="flex items-center gap-2">
-            <span className="text-3xl font-extrabold text-slate-900">{overallAvg}</span>
+            <span className="text-3xl font-extrabold text-[var(--color-ink)]">{overallAvg}</span>
             <div>
               <div className="flex items-center text-amber-500">
                 {[1, 2, 3, 4, 5].map((s) => (
@@ -154,7 +154,7 @@ export const PGReviewsSection: React.FC<PGReviewsSectionProps> = ({ pgId }) => {
                   />
                 ))}
               </div>
-              <span className="text-[11px] text-slate-500">
+              <span className="text-[11px] text-[var(--color-ink-muted)]">
                 {totalReviews} verified {totalReviews === 1 ? 'review' : 'reviews'}
               </span>
             </div>
@@ -164,11 +164,11 @@ export const PGReviewsSection: React.FC<PGReviewsSectionProps> = ({ pgId }) => {
 
       {/* Ratings Distribution Bar */}
       {totalReviews > 0 && (
-        <div className="grid grid-cols-1 sm:grid-cols-2 gap-6 rounded-xl bg-slate-50 p-4 border border-slate-100">
+        <div className="grid grid-cols-1 sm:grid-cols-2 gap-6 rounded-xl bg-[var(--color-paper-sunken)] p-4 border border-[var(--color-rule)]">
           <div className="space-y-1.5">
-            <span className="text-xs font-semibold text-slate-700">Rating Distribution</span>
+            <span className="text-xs font-semibold text-[var(--color-ink)]">Rating Distribution</span>
             {distribution.map(({ star, count, percentage }) => (
-              <div key={star} className="flex items-center gap-2 text-[11px] text-slate-600">
+              <div key={star} className="flex items-center gap-2 text-[11px] text-[var(--color-ink-muted)]">
                 <span className="w-12">{star} Stars</span>
                 <div className="h-2 flex-1 rounded-full bg-slate-200 overflow-hidden">
                   <div
@@ -176,36 +176,36 @@ export const PGReviewsSection: React.FC<PGReviewsSectionProps> = ({ pgId }) => {
                     style={{ width: `${percentage}%` }}
                   />
                 </div>
-                <span className="w-6 text-right font-medium text-slate-500">{count}</span>
+                <span className="w-6 text-right font-medium text-[var(--color-ink-muted)]">{count}</span>
               </div>
             ))}
           </div>
 
           {/* Average Subcategory Metrics */}
           <div className="space-y-2">
-            <span className="text-xs font-semibold text-slate-700">Category Averages</span>
+            <span className="text-xs font-semibold text-[var(--color-ink)]">Category Averages</span>
             <div className="grid grid-cols-2 gap-2 text-xs">
-              <div className="rounded-lg bg-white p-2.5 border border-slate-200/80">
-                <span className="text-slate-500 text-[11px]">Cleanliness</span>
-                <div className="font-bold text-slate-900 mt-0.5">
+              <div className="rounded-lg bg-[var(--color-paper-raised)] p-2.5 border border-[var(--color-rule)]/80">
+                <span className="text-[var(--color-ink-muted)] text-[11px]">Cleanliness</span>
+                <div className="font-bold text-[var(--color-ink)] mt-0.5">
                   {(reviews.reduce((acc, r) => acc + r.rating.cleanliness, 0) / totalReviews).toFixed(1)} / 5
                 </div>
               </div>
-              <div className="rounded-lg bg-white p-2.5 border border-slate-200/80">
-                <span className="text-slate-500 text-[11px]">Safety</span>
-                <div className="font-bold text-slate-900 mt-0.5">
+              <div className="rounded-lg bg-[var(--color-paper-raised)] p-2.5 border border-[var(--color-rule)]/80">
+                <span className="text-[var(--color-ink-muted)] text-[11px]">Safety</span>
+                <div className="font-bold text-[var(--color-ink)] mt-0.5">
                   {(reviews.reduce((acc, r) => acc + r.rating.safety, 0) / totalReviews).toFixed(1)} / 5
                 </div>
               </div>
-              <div className="rounded-lg bg-white p-2.5 border border-slate-200/80">
-                <span className="text-slate-500 text-[11px]">Food Quality</span>
-                <div className="font-bold text-slate-900 mt-0.5">
+              <div className="rounded-lg bg-[var(--color-paper-raised)] p-2.5 border border-[var(--color-rule)]/80">
+                <span className="text-[var(--color-ink-muted)] text-[11px]">Food Quality</span>
+                <div className="font-bold text-[var(--color-ink)] mt-0.5">
                   {(reviews.reduce((acc, r) => acc + r.rating.foodQuality, 0) / totalReviews).toFixed(1)} / 5
                 </div>
               </div>
-              <div className="rounded-lg bg-white p-2.5 border border-slate-200/80">
-                <span className="text-slate-500 text-[11px]">Value for Money</span>
-                <div className="font-bold text-slate-900 mt-0.5">
+              <div className="rounded-lg bg-[var(--color-paper-raised)] p-2.5 border border-[var(--color-rule)]/80">
+                <span className="text-[var(--color-ink-muted)] text-[11px]">Value for Money</span>
+                <div className="font-bold text-[var(--color-ink)] mt-0.5">
                   {(reviews.reduce((acc, r) => acc + r.rating.valueForMoney, 0) / totalReviews).toFixed(1)} / 5
                 </div>
               </div>
@@ -219,14 +219,14 @@ export const PGReviewsSection: React.FC<PGReviewsSectionProps> = ({ pgId }) => {
 
       {/* Reviews List */}
       <div className="space-y-4 pt-2">
-        <h3 className="text-sm font-bold text-slate-900">
+        <h3 className="text-sm font-bold text-[var(--color-ink)]">
           All Reviews ({totalReviews})
         </h3>
 
         {isLoading && (
           <div className="space-y-3">
             {[1, 2].map((i) => (
-              <div key={i} className="rounded-xl border border-slate-200 p-4 space-y-3">
+              <div key={i} className="rounded-xl border border-[var(--color-rule)] p-4 space-y-3">
                 <div className="flex gap-3">
                   <Skeleton className="h-9 w-9 rounded-full" />
                   <div className="space-y-1.5 flex-1">
@@ -247,9 +247,9 @@ export const PGReviewsSection: React.FC<PGReviewsSectionProps> = ({ pgId }) => {
         )}
 
         {!isLoading && !isError && reviews.length === 0 && (
-          <div className="rounded-xl border border-dashed border-slate-200 p-8 text-center text-xs text-slate-500">
-            <MessageSquare className="mx-auto h-6 w-6 text-slate-400 mb-2" aria-hidden="true" />
-            <p className="font-medium text-slate-700">No reviews yet</p>
+          <div className="rounded-xl border border-dashed border-[var(--color-rule)] p-8 text-center text-xs text-[var(--color-ink-muted)]">
+            <MessageSquare className="mx-auto h-6 w-6 text-[var(--color-ink-muted)] mb-2" aria-hidden="true" />
+            <p className="font-medium text-[var(--color-ink)]">No reviews yet</p>
             <p className="mt-1">Be the first resident to leave a review for this property.</p>
           </div>
         )}

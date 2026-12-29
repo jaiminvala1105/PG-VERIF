@@ -19,17 +19,17 @@ export const ComplaintStatusWorkflow: React.FC<ComplaintStatusWorkflowProps> = (
     <div className="w-full py-2">
       <div className="flex items-center justify-between relative">
         {/* Background track line */}
-        <div className="absolute top-1/2 left-0 right-0 h-0.5 -translate-y-1/2 bg-slate-200 z-0" />
+        <div className="absolute top-1/2 left-0 right-0 h-0.5 -translate-y-1/2 bg-[var(--color-rule)] z-0" />
 
         {COMPLAINT_WORKFLOW_STEPS.map((step, idx) => {
           const isCompleted = currentStepIndex > idx;
           const isCurrent = currentStepIndex === idx;
 
-          let circleClass = 'bg-white border-2 border-slate-300 text-slate-400';
+          let circleClass = 'bg-[var(--color-paper-raised)] border-2 border-[var(--color-rule-strong)] text-[var(--color-ink-muted)]';
           if (isCompleted) {
             circleClass = 'bg-emerald-600 border-2 border-emerald-600 text-white';
           } else if (isCurrent) {
-            circleClass = 'bg-indigo-600 border-2 border-indigo-600 text-white ring-4 ring-indigo-50';
+            circleClass = 'bg-[var(--color-seal)] border-2 border-[var(--color-seal)] text-[var(--color-paper)] ring-4 ring-[var(--color-seal-tint)]';
           }
 
           return (
@@ -46,10 +46,10 @@ export const ComplaintStatusWorkflow: React.FC<ComplaintStatusWorkflowProps> = (
               <span
                 className={`mt-1.5 text-[10px] sm:text-[11px] font-semibold tracking-tight text-center ${
                   isCurrent
-                    ? 'text-indigo-600'
+                    ? 'text-[var(--color-seal)]'
                     : isCompleted
                     ? 'text-emerald-700'
-                    : 'text-slate-400'
+                    : 'text-[var(--color-ink-muted)]'
                 }`}
               >
                 {step.label}
@@ -94,8 +94,8 @@ export const ComplaintSLABadge: React.FC<ComplaintSLABadgeProps> = ({
   }
 
   return (
-    <div className="inline-flex items-center gap-1.5 text-xs font-medium text-slate-700 bg-slate-50 px-2.5 py-1 rounded-md border border-slate-200">
-      <Clock className="h-3.5 w-3.5 text-indigo-600 shrink-0" />
+    <div className="inline-flex items-center gap-1.5 text-xs font-medium text-[var(--color-ink)] bg-[var(--color-paper-sunken)] px-2.5 py-1 rounded-md border border-[var(--color-rule)]">
+      <Clock className="h-3.5 w-3.5 text-[var(--color-seal)] shrink-0" />
       <span>{sla.displayText}</span>
     </div>
   );
@@ -111,7 +111,7 @@ export const ComplaintStatusBadge: React.FC<{ status: ComplaintStatus }> = ({ st
       );
     case 'in-review':
       return (
-        <Badge variant="secondary" size="sm" className="bg-indigo-50 text-indigo-700 border-indigo-200">
+        <Badge variant="secondary" size="sm" className="bg-[var(--color-seal-tint)] text-[var(--color-seal-hover)] border-[var(--color-seal)]/30">
           In Review
         </Badge>
       );
@@ -154,7 +154,7 @@ export const ComplaintSeverityBadge: React.FC<{ severity: ComplaintSeverity }> =
       );
     case 'low':
       return (
-        <span className="text-[11px] font-medium text-slate-600 bg-slate-100 px-2 py-0.5 rounded-full border border-slate-200 capitalize">
+        <span className="text-[11px] font-medium text-[var(--color-ink-muted)] bg-[var(--color-paper-sunken)] px-2 py-0.5 rounded-full border border-[var(--color-rule)] capitalize">
           Low
         </span>
       );

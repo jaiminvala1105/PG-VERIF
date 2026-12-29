@@ -19,8 +19,18 @@ const FOOTER_COLUMNS: FooterColumn[] = [
     links: [
       { label: 'Home', to: '/' },
       { label: 'Browse PGs', to: '/explore' },
+      { label: 'PGs by City', to: '/pgs' },
       { label: 'Compare PGs', to: '/compare-pgs' },
       { label: 'Find Roommates', to: '/find-roommates' },
+    ],
+  },
+  {
+    heading: 'Popular Cities',
+    links: [
+      { label: 'PGs in Bangalore', to: '/pgs/bangalore' },
+      { label: 'PGs in Pune', to: '/pgs/pune' },
+      { label: 'PGs in Hyderabad', to: '/pgs/hyderabad' },
+      { label: 'PGs in Delhi', to: '/pgs/delhi' },
     ],
   },
   {
@@ -53,9 +63,9 @@ export const Footer: React.FC = () => {
   const year = new Date().getFullYear();
 
   return (
-    <footer className="border-t border-slate-200 bg-[var(--color-paper-raised)] text-[var(--color-ink-muted)]">
+    <footer className="border-t border-[var(--color-rule)] bg-[var(--color-paper-raised)] text-[var(--color-ink-muted)]">
       <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8">
-        <div className="grid grid-cols-2 gap-8 md:grid-cols-4 md:gap-0 md:divide-x md:divide-slate-200">
+        <div className="grid grid-cols-2 gap-8 md:grid-cols-5 md:gap-0 md:divide-x md:divide-[var(--color-rule)]">
           {FOOTER_COLUMNS.map((col, idx) => (
             <div
               key={col.heading}
@@ -89,7 +99,7 @@ export const Footer: React.FC = () => {
           ))}
         </div>
 
-        <div className="mt-10 flex flex-col items-start justify-between gap-4 border-t border-slate-200 pt-6 text-xs text-[var(--color-ink-muted)] sm:flex-row sm:items-center">
+        <div className="mt-10 flex flex-col items-start justify-between gap-4 border-t border-[var(--color-rule)] pt-6 text-xs text-[var(--color-ink-muted)] sm:flex-row sm:items-center">
           <Link
             to="/"
             className="inline-flex items-center gap-2 font-semibold tracking-tight text-[var(--color-ink)]"

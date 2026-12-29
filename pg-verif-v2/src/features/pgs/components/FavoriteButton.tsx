@@ -89,17 +89,21 @@ export const FavoriteButton: React.FC<FavoriteButtonProps> = ({
     <button
       type="button"
       onClick={handleToggle}
+      disabled={isMutating}
+      aria-busy={isMutating}
       aria-label={isFavorite ? 'Remove from saved accommodations' : 'Save accommodation to favorites'}
       aria-pressed={isFavorite}
-      className={`inline-flex items-center justify-center rounded-full font-semibold transition-all cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-indigo-600 ${
+      className={`group inline-flex items-center justify-center rounded-full font-semibold transition-all duration-150 active:scale-95 motion-reduce:active:scale-100 cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-seal)] ${
         isFavorite
-          ? 'bg-rose-50 text-rose-600 hover:bg-rose-100 border border-rose-200 shadow-xs'
-          : 'bg-white/90 text-slate-600 hover:bg-white hover:text-slate-900 border border-slate-200/80 backdrop-blur-xs shadow-xs'
+          ? 'bg-[var(--color-crimson-tint)] text-[var(--color-crimson)] hover:bg-rose-100 border border-[var(--color-crimson)]/25 shadow-xs'
+          : 'bg-[var(--color-paper-raised)]/92 text-[var(--color-ink-muted)] hover:bg-[var(--color-paper-raised)] hover:text-[var(--color-ink)] border border-[var(--color-rule)] backdrop-blur-xs shadow-xs'
       } ${buttonPaddings[size]} ${className}`}
     >
       <Heart
-        className={`${iconSizes[size]} transition-transform ${
-          isFavorite ? 'fill-rose-500 text-rose-500 scale-110' : 'text-slate-500 hover:scale-110'
+        className={`${iconSizes[size]} transition-transform duration-200 ease-[cubic-bezier(0.25,1,0.5,1)] ${
+          isFavorite
+            ? 'animate-heart-pop fill-[var(--color-crimson)] text-[var(--color-crimson)]'
+            : 'text-[var(--color-ink-muted)] group-hover:scale-110 group-hover:text-[var(--color-crimson)]'
         }`}
         aria-hidden="true"
       />

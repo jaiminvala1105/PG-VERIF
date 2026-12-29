@@ -140,10 +140,10 @@ export const OwnerLeadsPage: React.FC = () => {
         <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-2xl bg-rose-50 text-rose-600">
           <AlertCircle className="h-6 w-6" />
         </div>
-        <h2 className="mt-4 text-lg font-bold text-slate-900">
+        <h2 className="mt-4 text-lg font-bold text-[var(--color-ink)]">
           Failed to load tenant inquiries
         </h2>
-        <p className="mt-1 text-xs text-slate-500">
+        <p className="mt-1 text-xs text-[var(--color-ink-muted)]">
           {error instanceof Error ? error.message : 'Please check your connection and retry.'}
         </p>
         <div className="mt-6">
@@ -159,25 +159,25 @@ export const OwnerLeadsPage: React.FC = () => {
   return (
     <div className="mx-auto max-w-7xl px-4 py-8 sm:px-6 lg:px-8 space-y-8">
       {/* Page Header */}
-      <div className="border-b border-slate-200 pb-5">
+      <div className="border-b border-[var(--color-rule)] pb-5">
         <div className="flex items-center gap-2">
-          <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-indigo-50 text-indigo-600">
+          <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-[var(--color-seal-tint)] text-[var(--color-seal)]">
             <Users className="h-4 w-4" />
           </span>
-          <h1 className="text-2xl font-bold tracking-tight text-slate-900 sm:text-3xl">
+          <h1 className="text-2xl font-bold tracking-tight text-[var(--color-ink)] sm:text-3xl">
             Tenant Leads & Visit Inquiries
           </h1>
         </div>
-        <p className="mt-1 text-xs sm:text-sm text-slate-500">
+        <p className="mt-1 text-xs sm:text-sm text-[var(--color-ink-muted)]">
           Review visit requests from prospective residents, confirm appointments, and connect on WhatsApp.
         </p>
       </div>
 
       {/* Metrics Row */}
       <div className="grid grid-cols-2 sm:grid-cols-4 gap-4">
-        <div className="rounded-xl border border-slate-200 bg-white p-4 shadow-xs">
-          <span className="text-xs font-medium text-slate-500">Total Leads</span>
-          <p className="mt-1 text-2xl font-bold text-slate-900">{totalLeads}</p>
+        <div className="rounded-xl border border-[var(--color-rule)] bg-[var(--color-paper-raised)] p-4 shadow-xs">
+          <span className="text-xs font-medium text-[var(--color-ink-muted)]">Total Leads</span>
+          <p className="mt-1 text-2xl font-bold text-[var(--color-ink)]">{totalLeads}</p>
         </div>
         <div className="rounded-xl border border-amber-100 bg-amber-50/50 p-4 shadow-xs">
           <span className="text-xs font-medium text-amber-800 flex items-center gap-1.5">
@@ -193,12 +193,12 @@ export const OwnerLeadsPage: React.FC = () => {
           </span>
           <p className="mt-1 text-2xl font-bold text-emerald-900">{confirmedLeads}</p>
         </div>
-        <div className="rounded-xl border border-slate-200 bg-slate-50 p-4 shadow-xs">
-          <span className="text-xs font-medium text-slate-500 flex items-center gap-1.5">
-            <XCircle className="h-3.5 w-3.5 text-slate-400" />
+        <div className="rounded-xl border border-[var(--color-rule)] bg-[var(--color-paper-sunken)] p-4 shadow-xs">
+          <span className="text-xs font-medium text-[var(--color-ink-muted)] flex items-center gap-1.5">
+            <XCircle className="h-3.5 w-3.5 text-[var(--color-ink-muted)]" />
             <span>Cancelled</span>
           </span>
-          <p className="mt-1 text-2xl font-bold text-slate-700">{cancelledLeads}</p>
+          <p className="mt-1 text-2xl font-bold text-[var(--color-ink)]">{cancelledLeads}</p>
         </div>
       </div>
 
@@ -210,26 +210,26 @@ export const OwnerLeadsPage: React.FC = () => {
       )}
 
       {/* Filters & Search */}
-      <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 rounded-xl bg-white p-3 border border-slate-200">
+      <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 rounded-xl bg-[var(--color-paper-raised)] p-3 border border-[var(--color-rule)]">
         <div className="relative flex-1">
-          <Search className="absolute left-3 top-2.5 h-4 w-4 text-slate-400" />
+          <Search className="absolute left-3 top-2.5 h-4 w-4 text-[var(--color-ink-muted)]" />
           <input
             type="text"
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
             placeholder="Search by tenant name, phone, or PG name..."
-            className="w-full rounded-lg border-0 bg-transparent pl-9 pr-3 py-1.5 text-xs text-slate-900 placeholder:text-slate-400 focus:outline-none focus:ring-0"
+            className="w-full rounded-lg border-0 bg-transparent pl-9 pr-3 py-1.5 text-xs text-[var(--color-ink)] placeholder:text-[var(--color-ink-muted)] focus:outline-none focus:ring-0"
           />
         </div>
 
-        <div className="flex flex-wrap items-center gap-2 border-t sm:border-t-0 sm:border-l border-slate-100 pt-2 sm:pt-0 sm:pl-3">
-          <div className="flex items-center gap-1.5 text-xs text-slate-500">
+        <div className="flex flex-wrap items-center gap-2 border-t sm:border-t-0 sm:border-l border-[var(--color-rule)] pt-2 sm:pt-0 sm:pl-3">
+          <div className="flex items-center gap-1.5 text-xs text-[var(--color-ink-muted)]">
             <Filter className="h-3 w-3" />
             <span>Property:</span>
             <select
               value={pgFilter}
               onChange={(e) => setPgFilter(e.target.value)}
-              className="rounded-lg border border-slate-200 bg-white px-2 py-1 text-xs text-slate-700 focus:outline-none focus:ring-2 focus:ring-indigo-100 focus:border-indigo-600"
+              className="rounded-lg border border-[var(--color-rule)] bg-[var(--color-paper-raised)] px-2 py-1 text-xs text-[var(--color-ink)] focus:outline-none focus:ring-2 focus:ring-indigo-100 focus:border-[var(--color-seal)]"
             >
               <option value="all">All Properties</option>
               {uniquePGNames.map((name) => (
@@ -240,12 +240,12 @@ export const OwnerLeadsPage: React.FC = () => {
             </select>
           </div>
 
-          <div className="flex items-center gap-1.5 text-xs text-slate-500">
+          <div className="flex items-center gap-1.5 text-xs text-[var(--color-ink-muted)]">
             <span>Status:</span>
             <select
               value={statusFilter}
               onChange={(e) => setStatusFilter(e.target.value as 'all' | LeadStatus)}
-              className="rounded-lg border border-slate-200 bg-white px-2 py-1 text-xs text-slate-700 focus:outline-none focus:ring-2 focus:ring-indigo-100 focus:border-indigo-600"
+              className="rounded-lg border border-[var(--color-rule)] bg-[var(--color-paper-raised)] px-2 py-1 text-xs text-[var(--color-ink)] focus:outline-none focus:ring-2 focus:ring-indigo-100 focus:border-[var(--color-seal)]"
             >
               <option value="all">All Statuses ({totalLeads})</option>
               <option value="pending">Pending ({pendingLeads})</option>
@@ -258,14 +258,14 @@ export const OwnerLeadsPage: React.FC = () => {
 
       {/* Leads List */}
       {filteredLeads.length === 0 ? (
-        <div className="rounded-2xl border border-dashed border-slate-200 bg-white p-12 text-center">
-          <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-2xl bg-indigo-50 text-indigo-600">
+        <div className="rounded-2xl border border-dashed border-[var(--color-rule)] bg-[var(--color-paper-raised)] p-12 text-center">
+          <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-2xl bg-[var(--color-seal-tint)] text-[var(--color-seal)]">
             <Users className="h-7 w-7" />
           </div>
-          <h3 className="mt-4 text-base font-bold text-slate-900">
+          <h3 className="mt-4 text-base font-bold text-[var(--color-ink)]">
             {leads.length === 0 ? 'No visit inquiries yet' : 'No inquiries match your filters'}
           </h3>
-          <p className="mx-auto mt-1 max-w-sm text-xs text-slate-500">
+          <p className="mx-auto mt-1 max-w-sm text-xs text-[var(--color-ink-muted)]">
             {leads.length === 0
               ? 'Prospective residents looking at your PG accommodations will appear here when they request a visit or callback.'
               : 'Try clearing your search query or reset the property/status filters.'}
@@ -301,19 +301,19 @@ export const OwnerLeadsPage: React.FC = () => {
             return (
               <div
                 key={lead.id}
-                className="overflow-hidden rounded-2xl border border-slate-200 bg-white p-5 sm:p-6 shadow-xs hover:border-slate-300 transition-all space-y-4"
+                className="overflow-hidden rounded-2xl border border-[var(--color-rule)] bg-[var(--color-paper-raised)] p-5 sm:p-6 shadow-xs hover:border-[var(--color-rule-strong)] transition-all space-y-4"
               >
                 {/* Header row: PG Name, Status, Date */}
-                <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 border-b border-slate-100 pb-3">
+                <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 border-b border-[var(--color-rule)] pb-3">
                   <div className="flex items-center gap-2">
-                    <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-indigo-50 text-indigo-600 shrink-0">
+                    <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-[var(--color-seal-tint)] text-[var(--color-seal)] shrink-0">
                       <Building2 className="h-4 w-4" />
                     </span>
                     <div>
-                      <h3 className="text-sm font-bold text-slate-900">
+                      <h3 className="text-sm font-bold text-[var(--color-ink)]">
                         {lead.pgName}
                       </h3>
-                      <span className="text-[11px] text-slate-400">
+                      <span className="text-[11px] text-[var(--color-ink-muted)]">
                         Received on{' '}
                         {new Date(lead.createdAt).toLocaleDateString('en-IN', {
                           day: 'numeric',
@@ -330,54 +330,54 @@ export const OwnerLeadsPage: React.FC = () => {
                 {/* Details Grid */}
                 <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 text-xs">
                   {/* Tenant Identity */}
-                  <div className="rounded-xl bg-slate-50 p-3.5 border border-slate-100 space-y-1.5">
-                    <span className="text-[11px] font-semibold text-slate-500 uppercase tracking-wider block">
+                  <div className="rounded-xl bg-[var(--color-paper-sunken)] p-3.5 border border-[var(--color-rule)] space-y-1.5">
+                    <span className="text-[11px] font-semibold text-[var(--color-ink-muted)] uppercase tracking-wider block">
                       Prospective Tenant
                     </span>
-                    <p className="text-sm font-bold text-slate-900">
+                    <p className="text-sm font-bold text-[var(--color-ink)]">
                       {lead.userName}
                     </p>
-                    <div className="flex items-center gap-1.5 text-slate-600">
-                      <Phone className="h-3.5 w-3.5 text-slate-400" />
+                    <div className="flex items-center gap-1.5 text-[var(--color-ink-muted)]">
+                      <Phone className="h-3.5 w-3.5 text-[var(--color-ink-muted)]" />
                       <span>{lead.userPhone}</span>
                     </div>
                     {lead.userEmail && (
-                      <div className="flex items-center gap-1.5 text-slate-600 truncate">
-                        <Mail className="h-3.5 w-3.5 text-slate-400" />
+                      <div className="flex items-center gap-1.5 text-[var(--color-ink-muted)] truncate">
+                        <Mail className="h-3.5 w-3.5 text-[var(--color-ink-muted)]" />
                         <span className="truncate">{lead.userEmail}</span>
                       </div>
                     )}
                   </div>
 
                   {/* Scheduled Visit Slot */}
-                  <div className="rounded-xl bg-slate-50 p-3.5 border border-slate-100 space-y-1.5">
-                    <span className="text-[11px] font-semibold text-slate-500 uppercase tracking-wider block">
+                  <div className="rounded-xl bg-[var(--color-paper-sunken)] p-3.5 border border-[var(--color-rule)] space-y-1.5">
+                    <span className="text-[11px] font-semibold text-[var(--color-ink-muted)] uppercase tracking-wider block">
                       Scheduled Visit Window
                     </span>
-                    <div className="flex items-center gap-2 text-slate-800 font-semibold">
-                      <Calendar className="h-4 w-4 text-indigo-600" />
+                    <div className="flex items-center gap-2 text-[var(--color-ink)] font-semibold">
+                      <Calendar className="h-4 w-4 text-[var(--color-seal)]" />
                       <span>{lead.visitDate || 'Date not specified'}</span>
                     </div>
-                    <div className="flex items-center gap-2 text-slate-600">
-                      <Clock className="h-4 w-4 text-slate-400" />
+                    <div className="flex items-center gap-2 text-[var(--color-ink-muted)]">
+                      <Clock className="h-4 w-4 text-[var(--color-ink-muted)]" />
                       <span>{lead.visitTime || 'Time not specified'}</span>
                     </div>
                   </div>
 
                   {/* Tenant Notes */}
-                  <div className="rounded-xl bg-slate-50 p-3.5 border border-slate-100 space-y-1.5 sm:col-span-2 lg:col-span-1">
-                    <span className="text-[11px] font-semibold text-slate-500 uppercase tracking-wider flex items-center gap-1">
+                  <div className="rounded-xl bg-[var(--color-paper-sunken)] p-3.5 border border-[var(--color-rule)] space-y-1.5 sm:col-span-2 lg:col-span-1">
+                    <span className="text-[11px] font-semibold text-[var(--color-ink-muted)] uppercase tracking-wider flex items-center gap-1">
                       <FileText className="h-3 w-3" />
                       <span>Inquiry Notes</span>
                     </span>
-                    <p className="text-slate-600 italic leading-relaxed line-clamp-3">
+                    <p className="text-[var(--color-ink-muted)] italic leading-relaxed line-clamp-3">
                       {lead.notes ? `"${lead.notes}"` : 'No additional notes provided by tenant.'}
                     </p>
                   </div>
                 </div>
 
                 {/* Actions Row */}
-                <div className="pt-2 border-t border-slate-100 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+                <div className="pt-2 border-t border-[var(--color-rule)] flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
                   {/* WhatsApp Action */}
                   <div>
                     <a
@@ -436,7 +436,7 @@ export const OwnerLeadsPage: React.FC = () => {
                         size="sm"
                         disabled={isMutating}
                         onClick={() => handleStatusChange(lead.id, 'cancelled')}
-                        className="gap-1.5 text-xs border-slate-300 text-slate-700 hover:bg-slate-50"
+                        className="gap-1.5 text-xs border-[var(--color-rule-strong)] text-[var(--color-ink)] hover:bg-[var(--color-paper-sunken)]"
                       >
                         {isMutating ? (
                           <Loader2 className="h-3.5 w-3.5 animate-spin" />
@@ -448,7 +448,7 @@ export const OwnerLeadsPage: React.FC = () => {
                     )}
 
                     {lead.status === 'cancelled' && (
-                      <span className="text-xs text-slate-400 font-medium">
+                      <span className="text-xs text-[var(--color-ink-muted)] font-medium">
                         Appointment Cancelled
                       </span>
                     )}

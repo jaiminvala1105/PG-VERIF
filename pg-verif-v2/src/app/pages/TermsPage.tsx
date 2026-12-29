@@ -14,7 +14,7 @@ export const TermsPage: React.FC = () => {
         Effective date: December 2026
       </p>
 
-      <div className="mt-8 space-y-6 border-t border-slate-200 pt-8 text-pretty text-sm leading-7 text-[var(--color-ink-muted)]">
+      <div className="mt-8 space-y-6 border-t border-[var(--color-rule)] pt-8 text-pretty text-sm leading-7 text-[var(--color-ink-muted)]">
         <section>
           <h2 className="text-base font-semibold text-[var(--color-ink)]">1. Platform Purpose</h2>
           <p className="mt-2">
@@ -51,7 +51,7 @@ export const TermsPage: React.FC = () => {
         </section>
       </div>
 
-      <div className="mt-10 border-t border-slate-200 pt-6 text-xs">
+      <div className="mt-10 border-t border-[var(--color-rule)] pt-6 text-xs">
         <Link to="/privacy" className="font-semibold text-[var(--color-seal)] hover:underline">
           Read Privacy Policy
         </Link>

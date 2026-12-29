@@ -18,7 +18,7 @@ export interface RoommateCardProps {
   hasCurrentUserProfile: boolean;
 }
 
-export const RoommateCard: React.FC<RoommateCardProps> = ({
+export const RoommateCard: React.FC<RoommateCardProps> = React.memo(({
   candidate,
   scoreBreakdown,
   hasCurrentUserProfile,
@@ -36,8 +36,8 @@ export const RoommateCard: React.FC<RoommateCardProps> = ({
     }
     if (score >= 60) {
       return {
-        bg: 'bg-indigo-50 border-indigo-200 text-indigo-800',
-        bar: 'bg-indigo-500',
+        bg: 'bg-[var(--color-seal-tint)] border-[var(--color-seal)]/30 text-[var(--color-seal-hover)]',
+        bar: 'bg-[var(--color-seal-tint)]0',
         label: 'Good Match',
       };
     }
@@ -49,7 +49,7 @@ export const RoommateCard: React.FC<RoommateCardProps> = ({
       };
     }
     return {
-      bg: 'bg-slate-50 border-slate-200 text-slate-700',
+      bg: 'bg-[var(--color-paper-sunken)] border-[var(--color-rule)] text-[var(--color-ink)]',
       bar: 'bg-slate-400',
       label: 'Low Match',
     };
@@ -58,7 +58,7 @@ export const RoommateCard: React.FC<RoommateCardProps> = ({
   const badgeStyle = getScoreBadge(compatibilityScore);
 
   return (
-    <div className="flex flex-col justify-between rounded-lg border border-slate-200 bg-[var(--color-paper-raised)] p-5 transition-colors duration-150 hover:border-slate-300">
+    <div className="card-vis flex flex-col justify-between rounded-lg border border-[var(--color-rule)] bg-[var(--color-paper-raised)] p-5 transition-colors duration-150 hover:border-[var(--color-rule-strong)]">
       <div className="space-y-4">
         {/* Header with Avatar, Name, and Match Score */}
         <div className="flex items-start justify-between gap-3">
@@ -77,15 +77,15 @@ export const RoommateCard: React.FC<RoommateCardProps> = ({
                 }}
               />
             ) : (
-              <div className="flex h-12 w-12 items-center justify-center rounded-full bg-indigo-100 text-indigo-600 font-bold text-base">
+              <div className="flex h-12 w-12 items-center justify-center rounded-full bg-[var(--color-seal-tint)] text-[var(--color-seal)] font-bold text-base">
                 {candidate.name.charAt(0).toUpperCase() || <UserIcon className="h-6 w-6" />}
               </div>
             )}
             <div>
-              <h3 className="font-bold text-base text-slate-900 line-clamp-1">
+              <h3 className="font-semibold text-base text-[var(--color-ink)] line-clamp-1">
                 {candidate.name}
               </h3>
-              <p className="text-xs text-slate-500 capitalize">
+              <p className="text-xs text-[var(--color-ink-muted)] capitalize">
                 {candidate.age} yrs • {candidate.gender}
               </p>
             </div>
@@ -98,8 +98,8 @@ export const RoommateCard: React.FC<RoommateCardProps> = ({
               aria-label={`Compatibility: ${compatibilityScore} percent`}
             >
               <div className="flex items-center gap-1">
-                <Sparkles className="h-3.5 w-3.5 text-indigo-600" />
-                <span className="text-sm font-extrabold">{compatibilityScore}%</span>
+                <Sparkles className="h-3.5 w-3.5 text-[var(--color-seal)]" />
+                <span className="text-sm font-semibold tabular-nums">{compatibilityScore}%</span>
               </div>
               <span className="text-[10px] font-semibold tracking-wide uppercase">
                 {badgeStyle.label}
@@ -114,25 +114,25 @@ export const RoommateCard: React.FC<RoommateCardProps> = ({
 
         {/* Occupation */}
         {candidate.occupation && (
-          <div className="flex items-center gap-1.5 text-xs text-slate-600 font-medium">
-            <Briefcase className="h-3.5 w-3.5 text-slate-400 shrink-0" />
+          <div className="flex items-center gap-1.5 text-xs text-[var(--color-ink-muted)] font-medium">
+            <Briefcase className="h-3.5 w-3.5 text-[var(--color-ink-muted)] shrink-0" />
             <span className="truncate">{candidate.occupation}</span>
           </div>
         )}
 
         {/* Bio */}
         {candidate.bio && (
-          <p className="text-xs text-slate-600 line-clamp-2 leading-relaxed italic">
+          <p className="text-xs text-[var(--color-ink-muted)] line-clamp-2 leading-relaxed italic">
             "{candidate.bio}"
           </p>
         )}
 
         {/* Budget & Locations */}
-        <div className="rounded-xl bg-slate-50 p-3 space-y-2 text-xs">
+        <div className="rounded-xl bg-[var(--color-paper-sunken)] p-3 space-y-2 text-xs">
           <div className="flex items-center justify-between">
-            <span className="text-slate-500">Monthly Budget</span>
-            <div className="font-bold text-slate-900 flex items-center gap-0.5">
-              <IndianRupee className="h-3 w-3 text-slate-500" />
+            <span className="text-[var(--color-ink-muted)]">Monthly Budget</span>
+            <div className="font-bold text-[var(--color-ink)] flex items-center gap-0.5">
+              <IndianRupee className="h-3 w-3 text-[var(--color-ink-muted)]" />
               <span>
                 {candidate.budget.min.toLocaleString('en-IN')} - {candidate.budget.max.toLocaleString('en-IN')}
               </span>
@@ -140,8 +140,8 @@ export const RoommateCard: React.FC<RoommateCardProps> = ({
           </div>
 
           {candidate.preferredLocations && candidate.preferredLocations.length > 0 && (
-            <div className="flex items-start gap-1 text-slate-600">
-              <MapPin className="h-3.5 w-3.5 text-slate-400 shrink-0 mt-0.5" />
+            <div className="flex items-start gap-1 text-[var(--color-ink-muted)]">
+              <MapPin className="h-3.5 w-3.5 text-[var(--color-ink-muted)] shrink-0 mt-0.5" />
               <span className="line-clamp-1">{candidate.preferredLocations.join(', ')}</span>
             </div>
           )}
@@ -149,15 +149,15 @@ export const RoommateCard: React.FC<RoommateCardProps> = ({
 
         {/* Lifestyle Summary */}
         <div className="space-y-1.5">
-          <span className="text-[11px] font-bold text-slate-500 uppercase tracking-wider">
+          <span className="text-[11px] font-bold text-[var(--color-ink-muted)] uppercase tracking-wider">
             Lifestyle
           </span>
-          <div className="grid grid-cols-2 gap-1.5 text-xs text-slate-700">
+          <div className="grid grid-cols-2 gap-1.5 text-xs text-[var(--color-ink)]">
             <div className="flex items-center gap-1.5">
               {candidate.lifestyle.vegetarian ? (
                 <Check className="h-3.5 w-3.5 text-emerald-600 shrink-0" />
               ) : (
-                <XIcon className="h-3.5 w-3.5 text-slate-300 shrink-0" />
+                <XIcon className="h-3.5 w-3.5 text-stone-300 shrink-0" />
               )}
               <span>Vegetarian</span>
             </div>
@@ -165,7 +165,7 @@ export const RoommateCard: React.FC<RoommateCardProps> = ({
               {candidate.lifestyle.smoker ? (
                 <Check className="h-3.5 w-3.5 text-amber-600 shrink-0" />
               ) : (
-                <XIcon className="h-3.5 w-3.5 text-slate-300 shrink-0" />
+                <XIcon className="h-3.5 w-3.5 text-stone-300 shrink-0" />
               )}
               <span>Smoker friendly</span>
             </div>
@@ -173,15 +173,15 @@ export const RoommateCard: React.FC<RoommateCardProps> = ({
               {candidate.lifestyle.petOwner ? (
                 <Check className="h-3.5 w-3.5 text-emerald-600 shrink-0" />
               ) : (
-                <XIcon className="h-3.5 w-3.5 text-slate-300 shrink-0" />
+                <XIcon className="h-3.5 w-3.5 text-stone-300 shrink-0" />
               )}
               <span>Pet owner/friendly</span>
             </div>
             <div className="flex items-center gap-1.5">
               {candidate.lifestyle.nightOwl ? (
-                <Check className="h-3.5 w-3.5 text-indigo-600 shrink-0" />
+                <Check className="h-3.5 w-3.5 text-[var(--color-seal)] shrink-0" />
               ) : (
-                <XIcon className="h-3.5 w-3.5 text-slate-300 shrink-0" />
+                <XIcon className="h-3.5 w-3.5 text-stone-300 shrink-0" />
               )}
               <span>Night owl</span>
             </div>
@@ -191,20 +191,20 @@ export const RoommateCard: React.FC<RoommateCardProps> = ({
         {/* Interests */}
         {candidate.interests && candidate.interests.length > 0 && (
           <div className="space-y-1.5">
-            <span className="text-[11px] font-bold text-slate-500 uppercase tracking-wider">
+            <span className="text-[11px] font-bold text-[var(--color-ink-muted)] uppercase tracking-wider">
               Interests
             </span>
             <div className="flex flex-wrap gap-1">
               {candidate.interests.slice(0, 4).map((interest) => (
                 <span
                   key={interest}
-                  className="rounded-md bg-slate-100 px-2 py-0.5 text-[11px] font-medium text-slate-600"
+                  className="rounded-md bg-[var(--color-paper-sunken)] px-2 py-0.5 text-[11px] font-medium text-[var(--color-ink-muted)]"
                 >
                   {interest}
                 </span>
               ))}
               {candidate.interests.length > 4 && (
-                <span className="rounded-md bg-slate-100 px-1.5 py-0.5 text-[11px] text-slate-400">
+                <span className="rounded-md bg-[var(--color-paper-sunken)] px-1.5 py-0.5 text-[11px] text-[var(--color-ink-muted)]">
                   +{candidate.interests.length - 4}
                 </span>
               )}
@@ -215,7 +215,7 @@ export const RoommateCard: React.FC<RoommateCardProps> = ({
 
       {/* Score breakdown tooltip / footer */}
       {hasCurrentUserProfile && scoreBreakdown && (
-        <div className="mt-4 pt-3 border-t border-slate-100 text-[11px] text-slate-500 flex justify-between">
+        <div className="mt-4 pt-3 border-t border-[var(--color-rule)] text-[11px] text-[var(--color-ink-muted)] flex justify-between">
           <span>Budget: {scoreBreakdown.budgetScore}/30</span>
           <span>Location: {scoreBreakdown.locationScore}/20</span>
           <span>Habits: {scoreBreakdown.lifestyleScore}/30</span>
@@ -224,4 +224,6 @@ export const RoommateCard: React.FC<RoommateCardProps> = ({
       )}
     </div>
   );
-};
+});
+
+RoommateCard.displayName = 'RoommateCard';

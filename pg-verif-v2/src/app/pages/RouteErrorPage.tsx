@@ -25,10 +25,10 @@ export const RouteErrorPage: React.FC = () => {
       <div className="flex h-16 w-16 items-center justify-center rounded-2xl bg-rose-50 text-rose-600 mb-4 border border-rose-100">
         <AlertCircle className="h-8 w-8" aria-hidden="true" />
       </div>
-      <h1 className="text-2xl font-bold tracking-tight text-slate-900 sm:text-3xl">
+      <h1 className="text-2xl font-bold tracking-tight text-[var(--color-ink)] sm:text-3xl">
         {isChunkError ? 'Application Update Available' : `Error ${statusCode}`}
       </h1>
-      <p className="mt-2 max-w-md text-sm text-slate-600">
+      <p className="mt-2 max-w-md text-sm text-[var(--color-ink-muted)]">
         {isChunkError
           ? 'A new version of the platform is available. Please reload the page to apply the latest updates.'
           : errorMessage}

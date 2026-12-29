@@ -25,7 +25,7 @@ export const PortalSubNav: React.FC<PortalSubNavProps> = ({
   ariaLabel,
 }) => {
   return (
-    <div className="border-b border-slate-200 bg-[var(--color-paper-raised)]">
+    <div className="border-b border-[var(--color-rule)] bg-[var(--color-paper-raised)]">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="flex flex-col gap-3 py-3 sm:flex-row sm:items-center sm:justify-between">
           <div className="flex items-center gap-2.5">
@@ -52,8 +52,8 @@ export const PortalSubNav: React.FC<PortalSubNavProps> = ({
                 className={({ isActive }) =>
                   `inline-flex min-h-10 shrink-0 items-center gap-1.5 rounded-lg px-3 py-1.5 text-xs font-medium transition-colors duration-150 sm:text-sm ${
                     isActive
-                      ? 'bg-amber-50 text-[var(--color-seal)]'
-                      : 'text-[var(--color-ink-muted)] hover:bg-slate-100 hover:text-[var(--color-ink)]'
+                      ? 'bg-[var(--color-seal-tint)] text-[var(--color-seal)]'
+                      : 'text-[var(--color-ink-muted)] hover:bg-[var(--color-paper-sunken)] hover:text-[var(--color-ink)]'
                   }`
                 }
               >

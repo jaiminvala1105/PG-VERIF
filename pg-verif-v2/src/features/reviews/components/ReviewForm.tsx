@@ -32,7 +32,7 @@ const StarRatingInput: React.FC<{
 }> = ({ label, value, onChange, disabled }) => {
   return (
     <div className="flex items-center justify-between py-1">
-      <span className="text-xs font-medium text-slate-700">{label}</span>
+      <span className="text-xs font-medium text-[var(--color-ink)]">{label}</span>
       <div className="flex gap-1" role="radiogroup" aria-label={`Rating for ${label}`}>
         {[1, 2, 3, 4, 5].map((star) => (
           <button
@@ -40,14 +40,14 @@ const StarRatingInput: React.FC<{
             type="button"
             disabled={disabled}
             onClick={() => onChange(star)}
-            className="p-1 text-slate-300 hover:text-amber-400 focus:outline-none focus-visible:ring-1 focus-visible:ring-indigo-600 rounded cursor-pointer transition-colors"
+            className="p-1 text-stone-300 hover:text-amber-400 focus:outline-none focus-visible:ring-1 focus-visible:ring-[var(--color-seal)] rounded cursor-pointer transition-colors"
             aria-label={`${star} star${star > 1 ? 's' : ''}`}
             aria-checked={value === star}
             role="radio"
           >
             <Star
               className={`h-4 w-4 ${
-                star <= value ? 'fill-amber-400 text-amber-400' : 'text-slate-300'
+                star <= value ? 'fill-amber-400 text-amber-400' : 'text-stone-300'
               }`}
               aria-hidden="true"
             />
@@ -82,8 +82,8 @@ export const ReviewForm: React.FC<ReviewFormProps> = ({
 
   if (!isAuthenticated || !user) {
     return (
-      <div className="rounded-xl border border-slate-200 bg-slate-50 p-6 text-center text-xs text-slate-600">
-        <p className="font-medium text-slate-900">Have you stayed here?</p>
+      <div className="rounded-xl border border-[var(--color-rule)] bg-[var(--color-paper-sunken)] p-6 text-center text-xs text-[var(--color-ink-muted)]">
+        <p className="font-medium text-[var(--color-ink)]">Have you stayed here?</p>
         <p className="mt-1">Please sign in to your account to submit a review.</p>
       </div>
     );
@@ -91,8 +91,8 @@ export const ReviewForm: React.FC<ReviewFormProps> = ({
 
   if (hasReviewed) {
     return (
-      <div className="flex items-center gap-2.5 rounded-xl border border-indigo-200 bg-indigo-50/60 p-4 text-xs text-indigo-900">
-        <CheckCircle2 className="h-5 w-5 shrink-0 text-indigo-600" aria-hidden="true" />
+      <div className="flex items-center gap-2.5 rounded-xl border border-[var(--color-seal)]/30 bg-[var(--color-seal-tint)]/60 p-4 text-xs text-[var(--color-ink)]">
+        <CheckCircle2 className="h-5 w-5 shrink-0 text-[var(--color-seal)]" aria-hidden="true" />
         <p className="font-medium">
           You have already submitted a review for this property. One review is permitted per resident.
         </p>
@@ -157,8 +157,8 @@ export const ReviewForm: React.FC<ReviewFormProps> = ({
   }
 
   return (
-    <form onSubmit={handleSubmit} className="space-y-4 rounded-xl border border-slate-200 bg-white p-5 shadow-xs" noValidate>
-      <h3 className="text-sm font-bold text-slate-900">Write a Review</h3>
+    <form onSubmit={handleSubmit} className="space-y-4 rounded-xl border border-[var(--color-rule)] bg-[var(--color-paper-raised)] p-5 shadow-xs" noValidate>
+      <h3 className="text-sm font-bold text-[var(--color-ink)]">Write a Review</h3>
 
       {formError && (
         <div className="flex items-center gap-2 rounded-lg border border-rose-200 bg-rose-50 p-3 text-xs text-rose-700" role="alert">
@@ -168,7 +168,7 @@ export const ReviewForm: React.FC<ReviewFormProps> = ({
       )}
 
       {/* Category Ratings */}
-      <div className="space-y-1 rounded-lg border border-slate-100 bg-slate-50/60 p-3">
+      <div className="space-y-1 rounded-lg border border-[var(--color-rule)] bg-[var(--color-paper-sunken)]/60 p-3">
         <StarRatingInput
           label="Cleanliness"
           value={cleanliness}
@@ -197,7 +197,7 @@ export const ReviewForm: React.FC<ReviewFormProps> = ({
 
       {/* Comment */}
       <div className="space-y-1 text-left">
-        <label htmlFor="review-comment" className="block text-xs font-semibold text-slate-700">
+        <label htmlFor="review-comment" className="block text-xs font-semibold text-[var(--color-ink)]">
           Your Experience (required)
         </label>
         <textarea
@@ -207,7 +207,7 @@ export const ReviewForm: React.FC<ReviewFormProps> = ({
           onChange={(e) => setComment(e.target.value)}
           placeholder="Describe room condition, management responsiveness, food, amenities..."
           disabled={createReviewMutation.isPending}
-          className="w-full rounded-lg border border-slate-300 p-2.5 text-xs text-slate-900 placeholder:text-slate-400 focus:border-indigo-600 focus:outline-none focus:ring-1 focus:ring-indigo-600 disabled:bg-slate-50"
+          className="w-full rounded-lg border border-[var(--color-rule-strong)] p-2.5 text-xs text-[var(--color-ink)] placeholder:text-[var(--color-ink-muted)] focus:border-[var(--color-seal)] focus:outline-none focus:ring-1 focus:ring-indigo-600 disabled:bg-[var(--color-paper-sunken)]"
           required
         />
       </div>
@@ -215,7 +215,7 @@ export const ReviewForm: React.FC<ReviewFormProps> = ({
       {/* Pros & Cons */}
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
         <div className="space-y-1 text-left">
-          <label htmlFor="review-pros" className="block text-xs font-semibold text-slate-700">
+          <label htmlFor="review-pros" className="block text-xs font-semibold text-[var(--color-ink)]">
             Pros (one per line)
           </label>
           <textarea
@@ -225,12 +225,12 @@ export const ReviewForm: React.FC<ReviewFormProps> = ({
             onChange={(e) => setProsText(e.target.value)}
             placeholder="e.g. Spacious balcony, Fast WiFi"
             disabled={createReviewMutation.isPending}
-            className="w-full rounded-lg border border-slate-300 p-2 text-xs text-slate-900 placeholder:text-slate-400 focus:border-indigo-600 focus:outline-none focus:ring-1 focus:ring-indigo-600 disabled:bg-slate-50"
+            className="w-full rounded-lg border border-[var(--color-rule-strong)] p-2 text-xs text-[var(--color-ink)] placeholder:text-[var(--color-ink-muted)] focus:border-[var(--color-seal)] focus:outline-none focus:ring-1 focus:ring-indigo-600 disabled:bg-[var(--color-paper-sunken)]"
           />
         </div>
 
         <div className="space-y-1 text-left">
-          <label htmlFor="review-cons" className="block text-xs font-semibold text-slate-700">
+          <label htmlFor="review-cons" className="block text-xs font-semibold text-[var(--color-ink)]">
             Cons (one per line)
           </label>
           <textarea
@@ -240,7 +240,7 @@ export const ReviewForm: React.FC<ReviewFormProps> = ({
             onChange={(e) => setConsText(e.target.value)}
             placeholder="e.g. Occasional water pressure drops"
             disabled={createReviewMutation.isPending}
-            className="w-full rounded-lg border border-slate-300 p-2 text-xs text-slate-900 placeholder:text-slate-400 focus:border-indigo-600 focus:outline-none focus:ring-1 focus:ring-indigo-600 disabled:bg-slate-50"
+            className="w-full rounded-lg border border-[var(--color-rule-strong)] p-2 text-xs text-[var(--color-ink)] placeholder:text-[var(--color-ink-muted)] focus:border-[var(--color-seal)] focus:outline-none focus:ring-1 focus:ring-indigo-600 disabled:bg-[var(--color-paper-sunken)]"
           />
         </div>
       </div>

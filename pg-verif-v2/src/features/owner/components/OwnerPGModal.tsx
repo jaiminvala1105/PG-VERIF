@@ -181,18 +181,18 @@ const OwnerPGFormContent: React.FC<OwnerPGFormContentProps> = ({
   };
 
   return (
-    <div className="relative w-full max-w-3xl max-h-[90vh] overflow-y-auto rounded-2xl bg-white p-6 sm:p-8 shadow-xl border border-slate-200">
+    <div className="relative w-full max-w-3xl max-h-[90vh] overflow-y-auto rounded-2xl bg-[var(--color-paper-raised)] p-6 sm:p-8 shadow-xl border border-[var(--color-rule)]">
       {/* Header */}
-      <div className="flex items-center justify-between border-b border-slate-200 pb-4">
+      <div className="flex items-center justify-between border-b border-[var(--color-rule)] pb-4">
         <div className="flex items-center gap-3">
-          <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-indigo-50 text-indigo-600">
+          <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-[var(--color-seal-tint)] text-[var(--color-seal)]">
             <Building2 className="h-5 w-5" />
           </span>
           <div>
-            <h2 id="modal-title" className="text-lg font-bold text-slate-900">
+            <h2 id="modal-title" className="text-lg font-bold text-[var(--color-ink)]">
               {isEditing ? 'Edit PG Property' : 'List New PG Property'}
             </h2>
-            <p className="text-xs text-slate-500">
+            <p className="text-xs text-[var(--color-ink-muted)]">
               {isEditing
                 ? 'Update room sharing prices, amenities, and contact info.'
                 : 'Submit property details. It will start with "Pending Verification" status.'}
@@ -203,7 +203,7 @@ const OwnerPGFormContent: React.FC<OwnerPGFormContentProps> = ({
           type="button"
           onClick={onClose}
           disabled={isPending}
-          className="rounded-lg p-1.5 text-slate-400 hover:bg-slate-100 hover:text-slate-600 transition-colors"
+          className="rounded-lg p-1.5 text-[var(--color-ink-muted)] hover:bg-[var(--color-paper-sunken)] hover:text-[var(--color-ink-muted)] transition-colors"
         >
           <X className="h-5 w-5" />
         </button>
@@ -219,13 +219,13 @@ const OwnerPGFormContent: React.FC<OwnerPGFormContentProps> = ({
       <form onSubmit={handleSubmit} className="mt-6 space-y-6">
         {/* Section 1: Basic Information */}
         <div className="space-y-4">
-          <h3 className="text-xs font-bold text-slate-900 uppercase tracking-wider">
+          <h3 className="text-xs font-bold text-[var(--color-ink)] uppercase tracking-wider">
             1. Basic Property Information
           </h3>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <div>
-              <label className="block text-xs font-semibold text-slate-700 mb-1">
+              <label className="block text-xs font-semibold text-[var(--color-ink)] mb-1">
                 Property Name *
               </label>
               <input
@@ -234,20 +234,20 @@ const OwnerPGFormContent: React.FC<OwnerPGFormContentProps> = ({
                 onChange={(e) => setName(e.target.value)}
                 disabled={isPending}
                 placeholder="e.g. Royal Comfort Residency"
-                className="w-full rounded-lg border border-slate-300 px-3 py-2 text-xs focus:outline-none focus:ring-2 focus:ring-indigo-100 focus:border-indigo-600"
+                className="w-full rounded-lg border border-[var(--color-rule-strong)] px-3 py-2 text-xs focus:outline-none focus:ring-2 focus:ring-indigo-100 focus:border-[var(--color-seal)]"
               />
               {errors.name && <p className="text-xs text-rose-600 mt-1">{errors.name}</p>}
             </div>
 
             <div>
-              <label className="block text-xs font-semibold text-slate-700 mb-1">
+              <label className="block text-xs font-semibold text-[var(--color-ink)] mb-1">
                 Gender Category *
               </label>
               <select
                 value={gender}
                 onChange={(e) => setGender(e.target.value as PGGender)}
                 disabled={isPending}
-                className="w-full rounded-lg border border-slate-300 px-3 py-2 text-xs focus:outline-none focus:ring-2 focus:ring-indigo-100 focus:border-indigo-600"
+                className="w-full rounded-lg border border-[var(--color-rule-strong)] px-3 py-2 text-xs focus:outline-none focus:ring-2 focus:ring-indigo-100 focus:border-[var(--color-seal)]"
               >
                 <option value="unisex">Unisex / Co-ed</option>
                 <option value="male">Boys PG</option>
@@ -257,7 +257,7 @@ const OwnerPGFormContent: React.FC<OwnerPGFormContentProps> = ({
             </div>
 
             <div>
-              <label className="block text-xs font-semibold text-slate-700 mb-1">
+              <label className="block text-xs font-semibold text-[var(--color-ink)] mb-1">
                 City *
               </label>
               <input
@@ -266,13 +266,13 @@ const OwnerPGFormContent: React.FC<OwnerPGFormContentProps> = ({
                 onChange={(e) => setCity(e.target.value)}
                 disabled={isPending}
                 placeholder="e.g. Ahmedabad"
-                className="w-full rounded-lg border border-slate-300 px-3 py-2 text-xs focus:outline-none focus:ring-2 focus:ring-indigo-100 focus:border-indigo-600"
+                className="w-full rounded-lg border border-[var(--color-rule-strong)] px-3 py-2 text-xs focus:outline-none focus:ring-2 focus:ring-indigo-100 focus:border-[var(--color-seal)]"
               />
               {errors.city && <p className="text-xs text-rose-600 mt-1">{errors.city}</p>}
             </div>
 
             <div>
-              <label className="block text-xs font-semibold text-slate-700 mb-1">
+              <label className="block text-xs font-semibold text-[var(--color-ink)] mb-1">
                 Full Street Address *
               </label>
               <input
@@ -281,13 +281,13 @@ const OwnerPGFormContent: React.FC<OwnerPGFormContentProps> = ({
                 onChange={(e) => setAddress(e.target.value)}
                 disabled={isPending}
                 placeholder="e.g. Near University Circle, Navrangpura"
-                className="w-full rounded-lg border border-slate-300 px-3 py-2 text-xs focus:outline-none focus:ring-2 focus:ring-indigo-100 focus:border-indigo-600"
+                className="w-full rounded-lg border border-[var(--color-rule-strong)] px-3 py-2 text-xs focus:outline-none focus:ring-2 focus:ring-indigo-100 focus:border-[var(--color-seal)]"
               />
               {errors.address && <p className="text-xs text-rose-600 mt-1">{errors.address}</p>}
             </div>
 
             <div>
-              <label className="block text-xs font-semibold text-slate-700 mb-1">
+              <label className="block text-xs font-semibold text-[var(--color-ink)] mb-1">
                 Contact Phone Number *
               </label>
               <input
@@ -296,7 +296,7 @@ const OwnerPGFormContent: React.FC<OwnerPGFormContentProps> = ({
                 onChange={(e) => setContactPhone(e.target.value)}
                 disabled={isPending}
                 placeholder="e.g. 9876543210"
-                className="w-full rounded-lg border border-slate-300 px-3 py-2 text-xs focus:outline-none focus:ring-2 focus:ring-indigo-100 focus:border-indigo-600"
+                className="w-full rounded-lg border border-[var(--color-rule-strong)] px-3 py-2 text-xs focus:outline-none focus:ring-2 focus:ring-indigo-100 focus:border-[var(--color-seal)]"
               />
               {errors.contactPhone && (
                 <p className="text-xs text-rose-600 mt-1">{errors.contactPhone}</p>
@@ -304,7 +304,7 @@ const OwnerPGFormContent: React.FC<OwnerPGFormContentProps> = ({
             </div>
 
             <div>
-              <label className="block text-xs font-semibold text-slate-700 mb-1">
+              <label className="block text-xs font-semibold text-[var(--color-ink)] mb-1">
                 Contact Email Address *
               </label>
               <input
@@ -313,7 +313,7 @@ const OwnerPGFormContent: React.FC<OwnerPGFormContentProps> = ({
                 onChange={(e) => setContactEmail(e.target.value)}
                 disabled={isPending}
                 placeholder="e.g. owner@pgdomain.com"
-                className="w-full rounded-lg border border-slate-300 px-3 py-2 text-xs focus:outline-none focus:ring-2 focus:ring-indigo-100 focus:border-indigo-600"
+                className="w-full rounded-lg border border-[var(--color-rule-strong)] px-3 py-2 text-xs focus:outline-none focus:ring-2 focus:ring-indigo-100 focus:border-[var(--color-seal)]"
               />
               {errors.contactEmail && (
                 <p className="text-xs text-rose-600 mt-1">{errors.contactEmail}</p>
@@ -323,12 +323,12 @@ const OwnerPGFormContent: React.FC<OwnerPGFormContentProps> = ({
         </div>
 
         {/* Section 2: Room Pricing & Tenancy Terms */}
-        <div className="space-y-4 pt-4 border-t border-slate-100">
+        <div className="space-y-4 pt-4 border-t border-[var(--color-rule)]">
           <div className="flex items-center justify-between">
-            <h3 className="text-xs font-bold text-slate-900 uppercase tracking-wider">
+            <h3 className="text-xs font-bold text-[var(--color-ink)] uppercase tracking-wider">
               2. Room Pricing & Tenancy Structure
             </h3>
-            <span className="text-[11px] text-slate-400">At least one price required</span>
+            <span className="text-[11px] text-[var(--color-ink-muted)]">At least one price required</span>
           </div>
 
           {errors.pricing && (
@@ -339,7 +339,7 @@ const OwnerPGFormContent: React.FC<OwnerPGFormContentProps> = ({
 
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <div>
-              <label className="block text-xs font-semibold text-slate-700 mb-1">
+              <label className="block text-xs font-semibold text-[var(--color-ink)] mb-1">
                 Security Deposit (₹) *
               </label>
               <input
@@ -350,13 +350,13 @@ const OwnerPGFormContent: React.FC<OwnerPGFormContentProps> = ({
                   setDeposit(e.target.value === '' ? '' : Number(e.target.value))
                 }
                 disabled={isPending}
-                className="w-full rounded-lg border border-slate-300 px-3 py-2 text-xs focus:outline-none focus:ring-2 focus:ring-indigo-100 focus:border-indigo-600"
+                className="w-full rounded-lg border border-[var(--color-rule-strong)] px-3 py-2 text-xs focus:outline-none focus:ring-2 focus:ring-indigo-100 focus:border-[var(--color-seal)]"
               />
               {errors.deposit && <p className="text-xs text-rose-600 mt-1">{errors.deposit}</p>}
             </div>
 
             <div>
-              <label className="block text-xs font-semibold text-slate-700 mb-1">
+              <label className="block text-xs font-semibold text-[var(--color-ink)] mb-1">
                 Notice Period *
               </label>
               <input
@@ -365,7 +365,7 @@ const OwnerPGFormContent: React.FC<OwnerPGFormContentProps> = ({
                 onChange={(e) => setNoticePeriod(e.target.value)}
                 disabled={isPending}
                 placeholder="e.g. 30 Days / 1 Month"
-                className="w-full rounded-lg border border-slate-300 px-3 py-2 text-xs focus:outline-none focus:ring-2 focus:ring-indigo-100 focus:border-indigo-600"
+                className="w-full rounded-lg border border-[var(--color-rule-strong)] px-3 py-2 text-xs focus:outline-none focus:ring-2 focus:ring-indigo-100 focus:border-[var(--color-seal)]"
               />
               {errors.noticePeriod && (
                 <p className="text-xs text-rose-600 mt-1">{errors.noticePeriod}</p>
@@ -374,13 +374,13 @@ const OwnerPGFormContent: React.FC<OwnerPGFormContentProps> = ({
           </div>
 
           {/* AC Rooms Pricing (Sharing 1-4) */}
-          <div className="rounded-xl bg-slate-50 p-4 border border-slate-200/80 space-y-3">
-            <span className="text-xs font-bold text-indigo-900 block">
+          <div className="rounded-xl bg-[var(--color-paper-sunken)] p-4 border border-[var(--color-rule)]/80 space-y-3">
+            <span className="text-xs font-bold text-[var(--color-ink)] block">
               Air Conditioned (AC) Rooms — Monthly Rent per Bed (₹)
             </span>
             <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
               <div>
-                <label className="block text-[11px] font-medium text-slate-600 mb-1">
+                <label className="block text-[11px] font-medium text-[var(--color-ink-muted)] mb-1">
                   Single Sharing
                 </label>
                 <input
@@ -392,11 +392,11 @@ const OwnerPGFormContent: React.FC<OwnerPGFormContentProps> = ({
                     setAcSharing1(e.target.value === '' ? '' : Number(e.target.value))
                   }
                   disabled={isPending}
-                  className="w-full rounded-lg border border-slate-300 bg-white px-2.5 py-1.5 text-xs"
+                  className="w-full rounded-lg border border-[var(--color-rule-strong)] bg-[var(--color-paper-raised)] px-2.5 py-1.5 text-xs"
                 />
               </div>
               <div>
-                <label className="block text-[11px] font-medium text-slate-600 mb-1">
+                <label className="block text-[11px] font-medium text-[var(--color-ink-muted)] mb-1">
                   Double Sharing
                 </label>
                 <input
@@ -408,11 +408,11 @@ const OwnerPGFormContent: React.FC<OwnerPGFormContentProps> = ({
                     setAcSharing2(e.target.value === '' ? '' : Number(e.target.value))
                   }
                   disabled={isPending}
-                  className="w-full rounded-lg border border-slate-300 bg-white px-2.5 py-1.5 text-xs"
+                  className="w-full rounded-lg border border-[var(--color-rule-strong)] bg-[var(--color-paper-raised)] px-2.5 py-1.5 text-xs"
                 />
               </div>
               <div>
-                <label className="block text-[11px] font-medium text-slate-600 mb-1">
+                <label className="block text-[11px] font-medium text-[var(--color-ink-muted)] mb-1">
                   Triple Sharing
                 </label>
                 <input
@@ -424,11 +424,11 @@ const OwnerPGFormContent: React.FC<OwnerPGFormContentProps> = ({
                     setAcSharing3(e.target.value === '' ? '' : Number(e.target.value))
                   }
                   disabled={isPending}
-                  className="w-full rounded-lg border border-slate-300 bg-white px-2.5 py-1.5 text-xs"
+                  className="w-full rounded-lg border border-[var(--color-rule-strong)] bg-[var(--color-paper-raised)] px-2.5 py-1.5 text-xs"
                 />
               </div>
               <div>
-                <label className="block text-[11px] font-medium text-slate-600 mb-1">
+                <label className="block text-[11px] font-medium text-[var(--color-ink-muted)] mb-1">
                   Four Sharing
                 </label>
                 <input
@@ -440,20 +440,20 @@ const OwnerPGFormContent: React.FC<OwnerPGFormContentProps> = ({
                     setAcSharing4(e.target.value === '' ? '' : Number(e.target.value))
                   }
                   disabled={isPending}
-                  className="w-full rounded-lg border border-slate-300 bg-white px-2.5 py-1.5 text-xs"
+                  className="w-full rounded-lg border border-[var(--color-rule-strong)] bg-[var(--color-paper-raised)] px-2.5 py-1.5 text-xs"
                 />
               </div>
             </div>
           </div>
 
           {/* Non-AC Rooms Pricing (Sharing 1-4) */}
-          <div className="rounded-xl bg-slate-50 p-4 border border-slate-200/80 space-y-3">
-            <span className="text-xs font-bold text-slate-800 block">
+          <div className="rounded-xl bg-[var(--color-paper-sunken)] p-4 border border-[var(--color-rule)]/80 space-y-3">
+            <span className="text-xs font-bold text-[var(--color-ink)] block">
               Non-AC Rooms — Monthly Rent per Bed (₹)
             </span>
             <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
               <div>
-                <label className="block text-[11px] font-medium text-slate-600 mb-1">
+                <label className="block text-[11px] font-medium text-[var(--color-ink-muted)] mb-1">
                   Single Sharing
                 </label>
                 <input
@@ -465,11 +465,11 @@ const OwnerPGFormContent: React.FC<OwnerPGFormContentProps> = ({
                     setNonAcSharing1(e.target.value === '' ? '' : Number(e.target.value))
                   }
                   disabled={isPending}
-                  className="w-full rounded-lg border border-slate-300 bg-white px-2.5 py-1.5 text-xs"
+                  className="w-full rounded-lg border border-[var(--color-rule-strong)] bg-[var(--color-paper-raised)] px-2.5 py-1.5 text-xs"
                 />
               </div>
               <div>
-                <label className="block text-[11px] font-medium text-slate-600 mb-1">
+                <label className="block text-[11px] font-medium text-[var(--color-ink-muted)] mb-1">
                   Double Sharing
                 </label>
                 <input
@@ -481,11 +481,11 @@ const OwnerPGFormContent: React.FC<OwnerPGFormContentProps> = ({
                     setNonAcSharing2(e.target.value === '' ? '' : Number(e.target.value))
                   }
                   disabled={isPending}
-                  className="w-full rounded-lg border border-slate-300 bg-white px-2.5 py-1.5 text-xs"
+                  className="w-full rounded-lg border border-[var(--color-rule-strong)] bg-[var(--color-paper-raised)] px-2.5 py-1.5 text-xs"
                 />
               </div>
               <div>
-                <label className="block text-[11px] font-medium text-slate-600 mb-1">
+                <label className="block text-[11px] font-medium text-[var(--color-ink-muted)] mb-1">
                   Triple Sharing
                 </label>
                 <input
@@ -497,11 +497,11 @@ const OwnerPGFormContent: React.FC<OwnerPGFormContentProps> = ({
                     setNonAcSharing3(e.target.value === '' ? '' : Number(e.target.value))
                   }
                   disabled={isPending}
-                  className="w-full rounded-lg border border-slate-300 bg-white px-2.5 py-1.5 text-xs"
+                  className="w-full rounded-lg border border-[var(--color-rule-strong)] bg-[var(--color-paper-raised)] px-2.5 py-1.5 text-xs"
                 />
               </div>
               <div>
-                <label className="block text-[11px] font-medium text-slate-600 mb-1">
+                <label className="block text-[11px] font-medium text-[var(--color-ink-muted)] mb-1">
                   Four Sharing
                 </label>
                 <input
@@ -513,7 +513,7 @@ const OwnerPGFormContent: React.FC<OwnerPGFormContentProps> = ({
                     setNonAcSharing4(e.target.value === '' ? '' : Number(e.target.value))
                   }
                   disabled={isPending}
-                  className="w-full rounded-lg border border-slate-300 bg-white px-2.5 py-1.5 text-xs"
+                  className="w-full rounded-lg border border-[var(--color-rule-strong)] bg-[var(--color-paper-raised)] px-2.5 py-1.5 text-xs"
                 />
               </div>
             </div>
@@ -521,13 +521,13 @@ const OwnerPGFormContent: React.FC<OwnerPGFormContentProps> = ({
         </div>
 
         {/* Section 3: Amenities, Food & Rules */}
-        <div className="space-y-4 pt-4 border-t border-slate-100">
-          <h3 className="text-xs font-bold text-slate-900 uppercase tracking-wider">
+        <div className="space-y-4 pt-4 border-t border-[var(--color-rule)]">
+          <h3 className="text-xs font-bold text-[var(--color-ink)] uppercase tracking-wider">
             3. Amenities, Meals & House Rules
           </h3>
 
           <div>
-            <label className="block text-xs font-semibold text-slate-700 mb-2">
+            <label className="block text-xs font-semibold text-[var(--color-ink)] mb-2">
               Available Amenities
             </label>
             <div className="flex flex-wrap gap-2">
@@ -541,8 +541,8 @@ const OwnerPGFormContent: React.FC<OwnerPGFormContentProps> = ({
                     disabled={isPending}
                     className={`px-3 py-1.5 rounded-lg text-xs font-medium border transition-colors ${
                       isSelected
-                        ? 'bg-indigo-50 border-indigo-300 text-indigo-700 font-semibold'
-                        : 'bg-white border-slate-200 text-slate-600 hover:border-slate-300'
+                        ? 'bg-[var(--color-seal-tint)] border-indigo-300 text-[var(--color-seal-hover)] font-semibold'
+                        : 'bg-[var(--color-paper-raised)] border-[var(--color-rule)] text-[var(--color-ink-muted)] hover:border-[var(--color-rule-strong)]'
                     }`}
                   >
                     {isSelected ? '✓ ' : '+ '}
@@ -555,17 +555,17 @@ const OwnerPGFormContent: React.FC<OwnerPGFormContentProps> = ({
 
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-2">
             <div>
-              <label className="block text-xs font-semibold text-slate-700 mb-1">
+              <label className="block text-xs font-semibold text-[var(--color-ink)] mb-1">
                 Food / Meals Service
               </label>
               <div className="flex items-center gap-3">
-                <label className="flex items-center gap-1.5 text-xs text-slate-700 cursor-pointer">
+                <label className="flex items-center gap-1.5 text-xs text-[var(--color-ink)] cursor-pointer">
                   <input
                     type="checkbox"
                     checked={foodAvailable}
                     onChange={(e) => setFoodAvailable(e.target.checked)}
                     disabled={isPending}
-                    className="rounded border-slate-300 text-indigo-600 focus:ring-indigo-500"
+                    className="rounded border-[var(--color-rule-strong)] text-[var(--color-seal)] focus:ring-[var(--color-seal)]"
                   />
                   <span>Food Provided</span>
                 </label>
@@ -575,7 +575,7 @@ const OwnerPGFormContent: React.FC<OwnerPGFormContentProps> = ({
                     value={foodType}
                     onChange={(e) => setFoodType(e.target.value as 'veg' | 'non-veg' | 'both')}
                     disabled={isPending}
-                    className="rounded-lg border border-slate-300 px-2 py-1 text-xs"
+                    className="rounded-lg border border-[var(--color-rule-strong)] px-2 py-1 text-xs"
                   >
                     <option value="veg">Vegetarian</option>
                     <option value="non-veg">Non-Veg</option>
@@ -586,7 +586,7 @@ const OwnerPGFormContent: React.FC<OwnerPGFormContentProps> = ({
             </div>
 
             <div>
-              <label className="block text-xs font-semibold text-slate-700 mb-1">
+              <label className="block text-xs font-semibold text-[var(--color-ink)] mb-1">
                 House Rules (comma-separated)
               </label>
               <input
@@ -595,14 +595,14 @@ const OwnerPGFormContent: React.FC<OwnerPGFormContentProps> = ({
                 onChange={(e) => setRulesInput(e.target.value)}
                 disabled={isPending}
                 placeholder="e.g. Gate closes at 10 PM, No loud music"
-                className="w-full rounded-lg border border-slate-300 px-3 py-2 text-xs focus:outline-none focus:ring-2 focus:ring-indigo-100 focus:border-indigo-600"
+                className="w-full rounded-lg border border-[var(--color-rule-strong)] px-3 py-2 text-xs focus:outline-none focus:ring-2 focus:ring-indigo-100 focus:border-[var(--color-seal)]"
               />
             </div>
           </div>
         </div>
 
         {/* Form Actions */}
-        <div className="flex items-center justify-end gap-3 pt-6 border-t border-slate-200">
+        <div className="flex items-center justify-end gap-3 pt-6 border-t border-[var(--color-rule)]">
           <Button
             type="button"
             variant="outline"
@@ -647,7 +647,7 @@ export const OwnerPGModal: React.FC<OwnerPGModalProps> = ({
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/60 backdrop-blur-xs p-4 overflow-y-auto"
+      className="fixed inset-0 z-50 flex items-center justify-center bg-[var(--color-ink)]/60 backdrop-blur-xs p-4 overflow-y-auto"
       role="dialog"
       aria-modal="true"
       aria-labelledby="modal-title"

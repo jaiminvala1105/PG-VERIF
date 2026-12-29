@@ -11,7 +11,7 @@ export const Skeleton: React.FC<SkeletonProps> = ({
   return (
     <div
       role="status"
-      className={`animate-pulse rounded-md bg-slate-200/80 ${className}`}
+      className={`animate-pulse rounded-md bg-[var(--color-paper-sunken)] ${className}`}
       {...props}
     >
       <span className="sr-only">Loading...</span>

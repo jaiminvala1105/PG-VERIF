@@ -28,13 +28,13 @@ export const Button = forwardRef<HTMLButtonElement, ButtonProps>(
       primary:
         'bg-[var(--color-seal)] text-[var(--color-paper)] hover:bg-[var(--color-seal-hover)] active:opacity-95 focus-visible:ring-[var(--color-seal)]',
       secondary:
-        'bg-slate-800 text-white hover:bg-slate-900 active:bg-slate-950 focus-visible:ring-slate-800',
+        'bg-[var(--color-ink)] text-[var(--color-paper)] hover:opacity-90 active:opacity-95 focus-visible:ring-[var(--color-ink)]',
       outline:
-        'border border-slate-300 bg-[var(--color-paper-raised)] text-[var(--color-ink)] hover:bg-slate-50 active:bg-slate-100 focus-visible:ring-[var(--color-seal)]',
+        'border border-[var(--color-rule-strong)] bg-[var(--color-paper-raised)] text-[var(--color-ink)] hover:bg-[var(--color-paper-sunken)] active:bg-stone-200/70 focus-visible:ring-[var(--color-seal)]',
       ghost:
-        'text-[var(--color-ink-muted)] hover:bg-slate-100 hover:text-[var(--color-ink)] active:bg-slate-200 focus-visible:ring-slate-600',
+        'text-[var(--color-ink-muted)] hover:bg-[var(--color-paper-sunken)] hover:text-[var(--color-ink)] active:bg-stone-200/70 focus-visible:ring-[var(--color-ink-muted)]',
       danger:
-        'bg-rose-600 text-white hover:bg-rose-700 active:bg-rose-800 focus-visible:ring-rose-600',
+        'bg-[var(--color-crimson)] text-[var(--color-paper)] hover:opacity-90 active:opacity-95 focus-visible:ring-[var(--color-crimson)]',
     };
 
     const sizes = {

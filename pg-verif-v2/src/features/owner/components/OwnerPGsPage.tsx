@@ -89,10 +89,10 @@ export const OwnerPGsPage: React.FC = () => {
         <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-2xl bg-rose-50 text-rose-600">
           <AlertCircle className="h-6 w-6" />
         </div>
-        <h2 className="mt-4 text-lg font-bold text-slate-900">
+        <h2 className="mt-4 text-lg font-bold text-[var(--color-ink)]">
           Failed to load your properties
         </h2>
-        <p className="mt-1 text-xs text-slate-500">
+        <p className="mt-1 text-xs text-[var(--color-ink-muted)]">
           {error instanceof Error ? error.message : 'Please check your connection and retry.'}
         </p>
         <div className="mt-6">
@@ -108,17 +108,17 @@ export const OwnerPGsPage: React.FC = () => {
   return (
     <div className="mx-auto max-w-7xl px-4 py-8 sm:px-6 lg:px-8 space-y-8">
       {/* Page Header */}
-      <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 border-b border-slate-200 pb-5">
+      <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 border-b border-[var(--color-rule)] pb-5">
         <div>
           <div className="flex items-center gap-2">
-            <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-indigo-50 text-indigo-600">
+            <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-[var(--color-seal-tint)] text-[var(--color-seal)]">
               <Building className="h-4 w-4" />
             </span>
-            <h1 className="text-2xl font-bold tracking-tight text-slate-900 sm:text-3xl">
+            <h1 className="text-2xl font-bold tracking-tight text-[var(--color-ink)] sm:text-3xl">
               My PG Listings
             </h1>
           </div>
-          <p className="mt-1 text-xs sm:text-sm text-slate-500">
+          <p className="mt-1 text-xs sm:text-sm text-[var(--color-ink-muted)]">
             Manage your registered PG accommodations, room pricing, and verification status.
           </p>
         </div>
@@ -139,9 +139,9 @@ export const OwnerPGsPage: React.FC = () => {
 
       {/* Metrics Row */}
       <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
-        <div className="rounded-xl border border-slate-200 bg-white p-4 shadow-xs">
-          <span className="text-xs font-medium text-slate-500">Total Listed PGs</span>
-          <p className="mt-1 text-2xl font-bold text-slate-900">{totalCount}</p>
+        <div className="rounded-xl border border-[var(--color-rule)] bg-[var(--color-paper-raised)] p-4 shadow-xs">
+          <span className="text-xs font-medium text-[var(--color-ink-muted)]">Total Listed PGs</span>
+          <p className="mt-1 text-2xl font-bold text-[var(--color-ink)]">{totalCount}</p>
         </div>
         <div className="rounded-xl border border-emerald-100 bg-emerald-50/50 p-4 shadow-xs">
           <span className="text-xs font-medium text-emerald-800 flex items-center gap-1.5">
@@ -160,27 +160,27 @@ export const OwnerPGsPage: React.FC = () => {
       </div>
 
       {/* Filters & Search */}
-      <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 rounded-xl bg-white p-3 border border-slate-200">
+      <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 rounded-xl bg-[var(--color-paper-raised)] p-3 border border-[var(--color-rule)]">
         <div className="relative flex-1">
-          <Search className="absolute left-3 top-2.5 h-4 w-4 text-slate-400" />
+          <Search className="absolute left-3 top-2.5 h-4 w-4 text-[var(--color-ink-muted)]" />
           <input
             type="text"
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
             placeholder="Search your properties by name, city, or address..."
-            className="w-full rounded-lg border-0 bg-transparent pl-9 pr-3 py-1.5 text-xs text-slate-900 placeholder:text-slate-400 focus:outline-none focus:ring-0"
+            className="w-full rounded-lg border-0 bg-transparent pl-9 pr-3 py-1.5 text-xs text-[var(--color-ink)] placeholder:text-[var(--color-ink-muted)] focus:outline-none focus:ring-0"
           />
         </div>
 
-        <div className="flex items-center gap-2 border-t sm:border-t-0 sm:border-l border-slate-100 pt-2 sm:pt-0 sm:pl-3">
-          <span className="text-xs text-slate-400 flex items-center gap-1">
+        <div className="flex items-center gap-2 border-t sm:border-t-0 sm:border-l border-[var(--color-rule)] pt-2 sm:pt-0 sm:pl-3">
+          <span className="text-xs text-[var(--color-ink-muted)] flex items-center gap-1">
             <Filter className="h-3 w-3" />
             <span>Status:</span>
           </span>
           <select
             value={statusFilter}
             onChange={(e) => setStatusFilter(e.target.value as 'all' | PGStatus)}
-            className="rounded-lg border border-slate-200 bg-white px-2.5 py-1 text-xs text-slate-700 focus:outline-none focus:ring-2 focus:ring-indigo-100 focus:border-indigo-600"
+            className="rounded-lg border border-[var(--color-rule)] bg-[var(--color-paper-raised)] px-2.5 py-1 text-xs text-[var(--color-ink)] focus:outline-none focus:ring-2 focus:ring-indigo-100 focus:border-[var(--color-seal)]"
           >
             <option value="all">All Properties ({totalCount})</option>
             <option value="verified">Verified ({verifiedCount})</option>
@@ -192,14 +192,14 @@ export const OwnerPGsPage: React.FC = () => {
 
       {/* PG Cards Grid */}
       {filteredPGs.length === 0 ? (
-        <div className="rounded-2xl border border-dashed border-slate-200 bg-white p-12 text-center">
-          <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-2xl bg-indigo-50 text-indigo-600">
+        <div className="rounded-2xl border border-dashed border-[var(--color-rule)] bg-[var(--color-paper-raised)] p-12 text-center">
+          <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-2xl bg-[var(--color-seal-tint)] text-[var(--color-seal)]">
             <Building2 className="h-7 w-7" />
           </div>
-          <h3 className="mt-4 text-base font-bold text-slate-900">
+          <h3 className="mt-4 text-base font-bold text-[var(--color-ink)]">
             {pgs.length === 0 ? 'No PG listings found' : 'No properties match your filter'}
           </h3>
-          <p className="mx-auto mt-1 max-w-sm text-xs text-slate-500">
+          <p className="mx-auto mt-1 max-w-sm text-xs text-[var(--color-ink-muted)]">
             {pgs.length === 0
               ? 'You have not added any accommodations yet. List your first PG property to begin receiving tenant inquiries.'
               : 'Try clearing your search query or switching your status filter.'}

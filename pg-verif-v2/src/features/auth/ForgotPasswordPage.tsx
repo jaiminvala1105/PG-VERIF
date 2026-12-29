@@ -88,7 +88,7 @@ export const ForgotPasswordPage: React.FC = () => {
             <div className="text-center">
               <Link
                 to="/auth/login"
-                className="inline-flex items-center gap-1.5 text-xs font-semibold text-indigo-600 hover:text-indigo-700 hover:underline"
+                className="inline-flex items-center gap-1.5 text-xs font-semibold text-[var(--color-seal)] hover:text-[var(--color-seal-hover)] hover:underline"
               >
                 <ArrowLeft className="h-3.5 w-3.5" aria-hidden="true" />
                 <span>Return to sign in</span>
@@ -136,7 +136,7 @@ export const ForgotPasswordPage: React.FC = () => {
             <div className="text-center">
               <Link
                 to="/auth/login"
-                className="inline-flex items-center gap-1.5 text-xs font-semibold text-slate-600 hover:text-indigo-600 transition-colors"
+                className="inline-flex items-center gap-1.5 text-xs font-semibold text-[var(--color-ink-muted)] hover:text-[var(--color-seal)] transition-colors"
               >
                 <ArrowLeft className="h-3.5 w-3.5" aria-hidden="true" />
                 <span>Back to sign in</span>

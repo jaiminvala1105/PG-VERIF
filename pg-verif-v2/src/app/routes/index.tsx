@@ -25,6 +25,9 @@ const withSuspense = (Component: React.ComponentType) => (
 const ExplorePage = lazy(() =>
   import('../pages/ExplorePage').then((m) => ({ default: m.ExplorePage }))
 );
+const CityPGsPage = lazy(() =>
+  import('@/features/pgs/components/CityPGsPage').then((m) => ({ default: m.CityPGsPage }))
+);
 const PGDetailPage = lazy(() =>
   import('@/features/pgs/components/PGDetailPage').then((m) => ({ default: m.PGDetailPage }))
 );
@@ -100,6 +103,9 @@ export const router = createBrowserRouter([
     children: [
       { index: true, element: <HomePage /> },
       { path: 'explore', element: withSuspense(ExplorePage) },
+      { path: 'pgs', element: withSuspense(CityPGsPage) },
+      { path: 'pgs/:citySlug', element: withSuspense(CityPGsPage) },
+      { path: 'pgs/:citySlug/:categorySlug', element: withSuspense(CityPGsPage) },
       { path: 'explore/:id', element: withSuspense(PGDetailPage) },
       { path: 'compare-pgs', element: withSuspense(ComparePGsPage) },
       { path: 'find-roommates', element: withSuspense(FindRoommatesPage) },

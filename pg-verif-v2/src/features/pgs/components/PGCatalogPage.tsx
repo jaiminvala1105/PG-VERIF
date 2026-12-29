@@ -185,13 +185,13 @@ export const PGCatalogPage: React.FC = () => {
   // Common Filter Content for both sidebar and mobile drawer
   const filterContent = (
     <div className="space-y-6">
-      <div className="flex items-center justify-between border-b border-slate-100 pb-3">
-        <h2 className="text-sm font-bold text-slate-900">Filters</h2>
+      <div className="flex items-center justify-between border-b border-[var(--color-rule)] pb-3">
+        <h2 className="text-sm font-bold text-[var(--color-ink)]">Filters</h2>
         {hasActiveFilters && (
           <button
             type="button"
             onClick={resetFilters}
-            className="inline-flex items-center gap-1 text-xs font-medium text-indigo-600 hover:text-indigo-700 cursor-pointer"
+            className="inline-flex items-center gap-1 text-xs font-medium text-[var(--color-seal)] hover:text-[var(--color-seal-hover)] cursor-pointer"
           >
             <RotateCcw className="h-3 w-3" aria-hidden="true" />
             <span>Reset all</span>
@@ -201,7 +201,7 @@ export const PGCatalogPage: React.FC = () => {
 
       {/* Gender */}
       <fieldset className="space-y-2">
-        <legend className="block text-xs font-semibold text-slate-700">Gender</legend>
+        <legend className="block text-xs font-semibold text-[var(--color-ink)]">Gender</legend>
         <div className="grid grid-cols-3 gap-1.5">
           {(['male', 'female', 'unisex'] as const).map((gender) => (
             <button
@@ -213,8 +213,8 @@ export const PGCatalogPage: React.FC = () => {
               aria-pressed={selectedGender === gender}
               className={`rounded-lg border px-2.5 py-1.5 text-xs font-medium capitalize transition-colors cursor-pointer ${
                 selectedGender === gender
-                  ? 'border-indigo-600 bg-indigo-50 text-indigo-700 font-semibold'
-                  : 'border-slate-200 bg-white text-slate-600 hover:bg-slate-50'
+                  ? 'border-[var(--color-seal)] bg-[var(--color-seal-tint)] text-[var(--color-seal-hover)] font-semibold'
+                  : 'border-[var(--color-rule)] bg-[var(--color-paper-raised)] text-[var(--color-ink-muted)] hover:bg-[var(--color-paper-sunken)]'
               }`}
             >
               {gender === 'male' ? 'Boys' : gender === 'female' ? 'Girls' : 'Unisex'}
@@ -225,23 +225,23 @@ export const PGCatalogPage: React.FC = () => {
 
       {/* Room Type (AC / Non-AC) */}
       <fieldset className="space-y-2">
-        <legend className="block text-xs font-semibold text-slate-700">Room Type</legend>
+        <legend className="block text-xs font-semibold text-[var(--color-ink)]">Room Type</legend>
         <div className="flex flex-col gap-2">
-          <label className="flex items-center gap-2 text-xs text-slate-700 cursor-pointer select-none">
+          <label className="flex items-center gap-2 text-xs text-[var(--color-ink)] cursor-pointer select-none">
             <input
               type="checkbox"
               checked={hasAc}
               onChange={(e) => setHasAc(e.target.checked)}
-              className="rounded border-slate-300 text-indigo-600 focus:ring-indigo-500"
+              className="rounded border-[var(--color-rule-strong)] text-[var(--color-seal)] focus:ring-[var(--color-seal)]"
             />
             <span>AC Available</span>
           </label>
-          <label className="flex items-center gap-2 text-xs text-slate-700 cursor-pointer select-none">
+          <label className="flex items-center gap-2 text-xs text-[var(--color-ink)] cursor-pointer select-none">
             <input
               type="checkbox"
               checked={hasNonAc}
               onChange={(e) => setHasNonAc(e.target.checked)}
-              className="rounded border-slate-300 text-indigo-600 focus:ring-indigo-500"
+              className="rounded border-[var(--color-rule-strong)] text-[var(--color-seal)] focus:ring-[var(--color-seal)]"
             />
             <span>Non-AC Available</span>
           </label>
@@ -250,7 +250,7 @@ export const PGCatalogPage: React.FC = () => {
 
       {/* Occupancy / Sharing */}
       <fieldset className="space-y-2">
-        <legend className="block text-xs font-semibold text-slate-700">Occupancy Type</legend>
+        <legend className="block text-xs font-semibold text-[var(--color-ink)]">Occupancy Type</legend>
         <div className="grid grid-cols-2 gap-1.5">
           {[
             { type: 'sharing1', label: 'Single' },
@@ -267,8 +267,8 @@ export const PGCatalogPage: React.FC = () => {
                 aria-pressed={isSelected}
                 className={`rounded-lg border px-2.5 py-1.5 text-xs font-medium transition-colors cursor-pointer ${
                   isSelected
-                    ? 'border-indigo-600 bg-indigo-50 text-indigo-700 font-semibold'
-                    : 'border-slate-200 bg-white text-slate-600 hover:bg-slate-50'
+                    ? 'border-[var(--color-seal)] bg-[var(--color-seal-tint)] text-[var(--color-seal-hover)] font-semibold'
+                    : 'border-[var(--color-rule)] bg-[var(--color-paper-raised)] text-[var(--color-ink-muted)] hover:bg-[var(--color-paper-sunken)]'
                 }`}
               >
                 {label}
@@ -280,7 +280,7 @@ export const PGCatalogPage: React.FC = () => {
 
       {/* Price Range */}
       <div className="space-y-2">
-        <label htmlFor="min-price-filter" className="block text-xs font-semibold text-slate-700">
+        <label htmlFor="min-price-filter" className="block text-xs font-semibold text-[var(--color-ink)]">
           Monthly Budget (₹)
         </label>
         <div className="grid grid-cols-2 gap-2">
@@ -307,7 +307,7 @@ export const PGCatalogPage: React.FC = () => {
 
       {/* Amenities */}
       <fieldset className="space-y-2">
-        <legend className="block text-xs font-semibold text-slate-700">Amenities</legend>
+        <legend className="block text-xs font-semibold text-[var(--color-ink)]">Amenities</legend>
         <div className="flex flex-wrap gap-1.5">
           {POPULAR_AMENITIES.map((amenity) => {
             const isSelected = selectedAmenities.includes(amenity);
@@ -319,8 +319,8 @@ export const PGCatalogPage: React.FC = () => {
                 aria-pressed={isSelected}
                 className={`rounded-full border px-2.5 py-1 text-[11px] font-medium transition-colors cursor-pointer ${
                   isSelected
-                    ? 'border-indigo-600 bg-indigo-600 text-white font-semibold'
-                    : 'border-slate-200 bg-slate-50 text-slate-600 hover:bg-slate-100'
+                    ? 'border-[var(--color-seal)] bg-[var(--color-seal)] text-white font-semibold'
+                    : 'border-[var(--color-rule)] bg-[var(--color-paper-sunken)] text-[var(--color-ink-muted)] hover:bg-[var(--color-paper-sunken)]'
                 }`}
               >
                 {amenity}
@@ -337,10 +337,10 @@ export const PGCatalogPage: React.FC = () => {
       {/* Header & Controls Bar */}
       <div className="space-y-4">
         <div>
-          <h1 className="text-2xl font-bold tracking-tight text-slate-900 sm:text-3xl">
+          <h1 className="text-2xl font-bold tracking-tight text-[var(--color-ink)] sm:text-3xl">
             Verified Accommodations
           </h1>
-          <p className="mt-1 text-sm text-slate-500">
+          <p className="mt-1 text-sm text-[var(--color-ink-muted)]">
             Browse thoroughly audited and verified paying guest accommodations
           </p>
         </div>
@@ -369,7 +369,7 @@ export const PGCatalogPage: React.FC = () => {
               className="lg:hidden gap-1.5"
               aria-label="Open interactive map"
             >
-              <MapIcon className="h-4 w-4 text-indigo-600" aria-hidden="true" />
+              <MapIcon className="h-4 w-4 text-[var(--color-seal)]" aria-hidden="true" />
               <span>Map</span>
             </Button>
 
@@ -387,14 +387,14 @@ export const PGCatalogPage: React.FC = () => {
               <SlidersHorizontal className="h-4 w-4" aria-hidden="true" />
               <span>Filters</span>
               {hasActiveFilters && (
-                <span className="flex h-2 w-2 rounded-full bg-indigo-600" aria-hidden="true" />
+                <span className="flex h-2 w-2 rounded-full bg-[var(--color-seal)]" aria-hidden="true" />
               )}
             </Button>
 
             <div className="flex items-center gap-2">
               <label
                 htmlFor="sort-select"
-                className="text-xs font-semibold text-slate-600 whitespace-nowrap hidden sm:inline"
+                className="text-xs font-semibold text-[var(--color-ink-muted)] whitespace-nowrap hidden sm:inline"
               >
                 Sort by:
               </label>
@@ -403,7 +403,7 @@ export const PGCatalogPage: React.FC = () => {
                   id="sort-select"
                   value={sortBy}
                   onChange={(e) => setSortBy(e.target.value as PGSortOption)}
-                  className="rounded-lg border border-slate-300 bg-white py-2 pl-3 pr-8 text-xs font-medium text-slate-700 shadow-xs transition-colors focus:border-indigo-600 focus:outline-none focus:ring-1 focus:ring-indigo-600 cursor-pointer"
+                  className="rounded-lg border border-[var(--color-rule-strong)] bg-[var(--color-paper-raised)] py-2 pl-3 pr-8 text-xs font-medium text-[var(--color-ink)] shadow-xs transition-colors focus:border-[var(--color-seal)] focus:outline-none focus:ring-1 focus:ring-indigo-600 cursor-pointer"
                   aria-label="Sort listings"
                 >
                   <option value="newest">Newest Added</option>
@@ -412,7 +412,7 @@ export const PGCatalogPage: React.FC = () => {
                   <option value="rating_desc">Highest Rated</option>
                 </select>
                 <ArrowUpDown
-                  className="pointer-events-none absolute right-2.5 top-1/2 -translate-y-1/2 h-3.5 w-3.5 text-slate-400"
+                  className="pointer-events-none absolute right-2.5 top-1/2 -translate-y-1/2 h-3.5 w-3.5 text-[var(--color-ink-muted)]"
                   aria-hidden="true"
                 />
               </div>
@@ -425,7 +425,7 @@ export const PGCatalogPage: React.FC = () => {
       <div className="mt-8 grid grid-cols-1 gap-6 lg:grid-cols-12 items-start">
         {/* Desktop Filter Panel */}
         <aside
-          className="hidden lg:block lg:col-span-3 rounded-2xl border border-slate-200 bg-white p-5 shadow-xs sticky top-24"
+          className="hidden lg:block lg:col-span-3 rounded-2xl border border-[var(--color-rule)] bg-[var(--color-paper-raised)] p-5 shadow-xs sticky top-24"
           aria-label="Desktop Filter Options"
         >
           {filterContent}
@@ -443,7 +443,7 @@ export const PGCatalogPage: React.FC = () => {
               {[1, 2, 3, 4].map((i) => (
                 <div
                   key={i}
-                  className="flex flex-col overflow-hidden rounded-2xl border border-slate-200 bg-white p-4 space-y-4"
+                  className="flex flex-col overflow-hidden rounded-2xl border border-[var(--color-rule)] bg-[var(--color-paper-raised)] p-4 space-y-4"
                 >
                   <Skeleton className="aspect-16/10 w-full rounded-xl" />
                   <Skeleton className="h-5 w-3/4 rounded-md" />
@@ -467,10 +467,10 @@ export const PGCatalogPage: React.FC = () => {
               <div className="flex h-12 w-12 items-center justify-center rounded-full bg-rose-100 text-rose-600">
                 <AlertTriangle className="h-6 w-6" aria-hidden="true" />
               </div>
-              <h3 className="mt-4 text-base font-bold text-slate-900">
+              <h3 className="mt-4 text-base font-bold text-[var(--color-ink)]">
                 Failed to load accommodations
               </h3>
-              <p className="mt-1 max-w-sm text-xs text-slate-500">
+              <p className="mt-1 max-w-sm text-xs text-[var(--color-ink-muted)]">
                 {error?.message || 'An error occurred while communicating with the database.'}
               </p>
               <Button
@@ -487,14 +487,14 @@ export const PGCatalogPage: React.FC = () => {
 
           {/* Empty State */}
           {!isLoading && !isError && filteredAndSortedPGs.length === 0 && (
-            <div className="flex flex-col items-center justify-center rounded-2xl border border-dashed border-slate-300 bg-white p-12 text-center">
-              <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-indigo-50 text-indigo-600">
+            <div className="flex flex-col items-center justify-center rounded-2xl border border-dashed border-[var(--color-rule-strong)] bg-[var(--color-paper-raised)] p-12 text-center">
+              <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-[var(--color-seal-tint)] text-[var(--color-seal)]">
                 <Building2 className="h-6 w-6" aria-hidden="true" />
               </div>
-              <h3 className="mt-4 text-base font-bold text-slate-900">
+              <h3 className="mt-4 text-base font-bold text-[var(--color-ink)]">
                 No matching accommodations found
               </h3>
-              <p className="mt-1 max-w-sm text-xs text-slate-500">
+              <p className="mt-1 max-w-sm text-xs text-[var(--color-ink-muted)]">
                 {hasActiveFilters
                   ? 'Try broadening your search query or adjusting your filters.'
                   : 'There are currently no verified PG listings available in the database.'}
@@ -516,10 +516,10 @@ export const PGCatalogPage: React.FC = () => {
           {/* Cards Grid */}
           {!isLoading && !isError && filteredAndSortedPGs.length > 0 && (
             <>
-              <div className="flex items-center justify-between text-xs text-slate-500">
+              <div className="flex items-center justify-between text-xs text-[var(--color-ink-muted)]">
                 <span>
                   Showing{' '}
-                  <strong className="font-semibold text-slate-900">
+                  <strong className="font-semibold text-[var(--color-ink)]">
                     {filteredAndSortedPGs.length}
                   </strong>{' '}
                   {filteredAndSortedPGs.length === 1 ? 'accommodation' : 'accommodations'}
@@ -556,21 +556,21 @@ export const PGCatalogPage: React.FC = () => {
       {/* Accessible Mobile Filters Drawer */}
       {showMobileFilters && (
         <div
-          className="fixed inset-0 z-50 flex justify-end bg-slate-900/50 backdrop-blur-xs lg:hidden"
+          className="fixed inset-0 z-50 flex justify-end bg-[var(--color-ink)]/50 backdrop-blur-xs lg:hidden"
           role="dialog"
           aria-modal="true"
           aria-label="Filter Options Dialog"
         >
-          <div className="flex h-full w-full max-w-sm flex-col bg-white shadow-xl animate-in slide-in-from-right duration-200">
-            <div className="flex items-center justify-between border-b border-slate-200 px-5 py-4">
-              <h2 className="text-base font-bold text-slate-900">Filters</h2>
+          <div className="flex h-full w-full max-w-sm flex-col bg-[var(--color-paper-raised)] shadow-xl animate-in slide-in-from-right duration-200">
+            <div className="flex items-center justify-between border-b border-[var(--color-rule)] px-5 py-4">
+              <h2 className="text-base font-bold text-[var(--color-ink)]">Filters</h2>
               <button
                 type="button"
                 onClick={() => {
                   setShowMobileFilters(false);
                   filterToggleBtnRef.current?.focus();
                 }}
-                className="rounded-lg p-1.5 text-slate-400 hover:bg-slate-100 hover:text-slate-600 cursor-pointer"
+                className="rounded-lg p-1.5 text-[var(--color-ink-muted)] hover:bg-[var(--color-paper-sunken)] hover:text-[var(--color-ink-muted)] cursor-pointer"
                 aria-label="Close filters dialog"
               >
                 <X className="h-5 w-5" aria-hidden="true" />
@@ -579,7 +579,7 @@ export const PGCatalogPage: React.FC = () => {
             <div className="flex-1 overflow-y-auto p-5">
               {filterContent}
             </div>
-            <div className="border-t border-slate-200 p-4">
+            <div className="border-t border-[var(--color-rule)] p-4">
               <Button
                 type="button"
                 variant="primary"
@@ -600,15 +600,15 @@ export const PGCatalogPage: React.FC = () => {
       {/* Accessible Mobile Map Drawer / Modal */}
       {showMobileMap && (
         <div
-          className="fixed inset-0 z-50 flex flex-col bg-slate-900/50 backdrop-blur-xs lg:hidden"
+          className="fixed inset-0 z-50 flex flex-col bg-[var(--color-ink)]/50 backdrop-blur-xs lg:hidden"
           role="dialog"
           aria-modal="true"
           aria-label="Interactive Accommodations Map Modal"
         >
-          <div className="flex items-center justify-between bg-white px-4 py-3 border-b border-slate-200">
+          <div className="flex items-center justify-between bg-[var(--color-paper-raised)] px-4 py-3 border-b border-[var(--color-rule)]">
             <div className="flex items-center gap-2">
-              <MapIcon className="h-5 w-5 text-indigo-600" aria-hidden="true" />
-              <h2 className="text-sm font-bold text-slate-900">
+              <MapIcon className="h-5 w-5 text-[var(--color-seal)]" aria-hidden="true" />
+              <h2 className="text-sm font-bold text-[var(--color-ink)]">
                 Map ({filteredAndSortedPGs.length} PGs)
               </h2>
             </div>
@@ -619,14 +619,14 @@ export const PGCatalogPage: React.FC = () => {
                 setShowMobileMap(false);
                 mapToggleBtnRef.current?.focus();
               }}
-              className="rounded-lg p-1.5 text-slate-400 hover:bg-slate-100 hover:text-slate-600 cursor-pointer"
+              className="rounded-lg p-1.5 text-[var(--color-ink-muted)] hover:bg-[var(--color-paper-sunken)] hover:text-[var(--color-ink-muted)] cursor-pointer"
               aria-label="Close map dialog"
             >
               <X className="h-5 w-5" aria-hidden="true" />
             </button>
           </div>
 
-          <div className="flex-1 p-2 bg-slate-100">
+          <div className="flex-1 p-2 bg-[var(--color-paper-sunken)]">
             <PGMap
               pgs={filteredAndSortedPGs}
               selectedPGId={selectedPGId}

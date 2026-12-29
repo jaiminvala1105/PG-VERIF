@@ -14,9 +14,9 @@ export const PageHeader: React.FC<PageHeaderProps> = ({
   actions,
 }) => {
   return (
-    <header className="flex flex-col gap-4 border-b border-slate-200 pb-6 sm:flex-row sm:items-end sm:justify-between">
+    <header className="flex flex-col gap-4 border-b border-[var(--color-rule)] pb-6 sm:flex-row sm:items-end sm:justify-between">
       <div>
-        <p className="text-xs font-semibold uppercase tracking-[0.12em] text-[var(--color-seal)]">
+        <p className="text-xs font-medium text-[var(--color-seal)]">
           {eyebrow}
         </p>
         <h1 className="font-display mt-1.5 text-balance text-2xl font-semibold tracking-tight text-[var(--color-ink)] sm:text-3xl">

@@ -22,7 +22,7 @@ import {
   IndianRupee,
   Users,
 } from 'lucide-react';
-import { Button, Skeleton, Badge } from '@/components/ui';
+import { Button, Skeleton, Badge, Select, EmptyState } from '@/components/ui';
 import { useAuth } from '@/features/auth';
 import type { PG, PGStatus } from '@/features/pgs/types';
 import { useAdminPGs, useUpdatePGStatusByAdmin } from '../useAdmin';
@@ -161,10 +161,10 @@ export const AdminPGsPage: React.FC = () => {
         <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-2xl bg-rose-50 text-rose-600">
           <AlertCircle className="h-6 w-6" />
         </div>
-        <h2 className="mt-4 text-lg font-bold text-slate-900">
+        <h2 className="mt-4 text-lg font-bold text-[var(--color-ink)]">
           Failed to load PG listings
         </h2>
-        <p className="mt-1 text-xs text-slate-500">
+        <p className="mt-1 text-xs text-[var(--color-ink-muted)]">
           {error instanceof Error ? error.message : 'Please check your connection and retry.'}
         </p>
         <div className="mt-6">
@@ -180,7 +180,7 @@ export const AdminPGsPage: React.FC = () => {
   return (
     <div className="mx-auto max-w-7xl px-4 py-8 sm:px-6 lg:px-8 space-y-8">
       {/* Header Banner */}
-      <div className="rounded-2xl border border-slate-200 bg-white p-6 shadow-xs">
+      <div className="rounded-2xl border border-[var(--color-rule)] bg-[var(--color-paper-raised)] p-6 shadow-xs">
         <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
           <div className="flex items-center gap-3">
             <span className="flex h-12 w-12 items-center justify-center rounded-2xl bg-purple-50 text-purple-600 border border-purple-100">
@@ -188,14 +188,14 @@ export const AdminPGsPage: React.FC = () => {
             </span>
             <div>
               <div className="flex items-center gap-2">
-                <h1 className="text-xl font-bold tracking-tight text-slate-900 sm:text-2xl">
+                <h1 className="text-xl font-bold tracking-tight text-[var(--color-ink)] sm:text-2xl">
                   PG Moderation & Verification
                 </h1>
                 <Badge variant="default" size="sm">
                   Phase 7.5
                 </Badge>
               </div>
-              <p className="mt-0.5 text-xs text-slate-500">
+              <p className="mt-0.5 text-xs text-[var(--color-ink-muted)]">
                 Inspect accommodation submissions, audit pricing & amenities, and control verification status.
               </p>
             </div>
@@ -215,12 +215,12 @@ export const AdminPGsPage: React.FC = () => {
 
       {/* Metric Counters */}
       <div className="grid grid-cols-2 sm:grid-cols-4 gap-4">
-        <div className="rounded-2xl border border-slate-200 bg-white p-4 shadow-xs">
-          <div className="flex items-center justify-between text-slate-500 text-xs font-semibold">
+        <div className="rounded-2xl border border-[var(--color-rule)] bg-[var(--color-paper-raised)] p-4 shadow-xs">
+          <div className="flex items-center justify-between text-[var(--color-ink-muted)] text-xs font-semibold">
             <span>Total Listings</span>
-            <Building2 className="h-4 w-4 text-slate-400" />
+            <Building2 className="h-4 w-4 text-[var(--color-ink-muted)]" />
           </div>
-          <p className="mt-2 text-2xl font-bold text-slate-900">{totalCount}</p>
+          <p className="mt-2 text-2xl font-bold text-[var(--color-ink)]">{totalCount}</p>
         </div>
 
         <div className="rounded-2xl border border-amber-200 bg-amber-50/50 p-4 shadow-xs">
@@ -265,9 +265,9 @@ export const AdminPGsPage: React.FC = () => {
       )}
 
       {/* Search and Filters Bar */}
-      <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 rounded-2xl border border-slate-200 bg-white p-4 shadow-xs">
+      <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 rounded-2xl border border-[var(--color-rule)] bg-[var(--color-paper-raised)] p-4 shadow-xs">
         <div className="relative flex-1">
-          <Search className="absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400" />
+          <Search className="absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-[var(--color-ink-muted)]" />
           <input
             type="text"
             placeholder="Search by PG name, city, address, owner contact..."
@@ -276,51 +276,50 @@ export const AdminPGsPage: React.FC = () => {
               setSearchQuery(e.target.value);
               setCurrentPage(1);
             }}
-            className="w-full rounded-xl border border-slate-200 bg-slate-50/50 pl-10 pr-4 py-2 text-xs text-slate-800 placeholder-slate-400 focus:border-purple-500 focus:bg-white focus:outline-none focus:ring-1 focus:ring-purple-500 transition-colors"
+            className="w-full rounded-xl border border-[var(--color-rule)] bg-[var(--color-paper-sunken)]/50 pl-10 pr-4 py-2 text-xs text-[var(--color-ink)] placeholder:text-[var(--color-ink-muted)]/70 focus:border-[var(--color-seal)] focus:bg-[var(--color-paper-raised)] focus:outline-none focus:ring-1 focus:ring-[var(--color-seal)] transition-colors"
           />
         </div>
 
-        <div className="flex items-center gap-2">
-          <Filter className="h-4 w-4 text-slate-400 shrink-0" />
-          <select
+        <div className="w-full sm:w-52">
+          <Select
+            aria-label="Filter properties by status"
             value={statusFilter}
             onChange={(e) => {
               setStatusFilter(e.target.value as 'all' | PGStatus);
               setCurrentPage(1);
             }}
-            className="rounded-xl border border-slate-200 bg-white px-3 py-2 text-xs font-medium text-slate-700 focus:border-purple-500 focus:outline-none focus:ring-1 focus:ring-purple-500"
+            startIcon={<Filter className="h-3.5 w-3.5" aria-hidden="true" />}
           >
             <option value="all">All Statuses ({totalCount})</option>
             <option value="pending">Pending ({pendingCount})</option>
             <option value="verified">Verified ({verifiedCount})</option>
             <option value="rejected">Rejected ({rejectedCount})</option>
-          </select>
+          </Select>
         </div>
       </div>
 
       {/* PG Listings Grid */}
       {paginationResult.items.length === 0 ? (
-        <div className="rounded-2xl border border-dashed border-slate-300 bg-white py-16 text-center">
-          <Building2 className="mx-auto h-10 w-10 text-slate-300" />
-          <h3 className="mt-3 text-sm font-bold text-slate-900">No properties match criteria</h3>
-          <p className="mt-1 text-xs text-slate-500">
-            Try adjusting your search terms or status filter.
-          </p>
-          {(searchQuery || statusFilter !== 'all') && (
-            <Button
-              variant="outline"
-              size="sm"
-              onClick={() => {
-                setSearchQuery('');
-                setStatusFilter('all');
-                setCurrentPage(1);
-              }}
-              className="mt-4 text-xs"
-            >
-              Reset Filters
-            </Button>
-          )}
-        </div>
+        <EmptyState
+          icon={<Building2 className="h-6 w-6 text-[var(--color-ink-muted)]" aria-hidden="true" />}
+          title="No properties match criteria"
+          description="Try adjusting your search terms or status filter."
+          action={
+            (searchQuery || statusFilter !== 'all') ? (
+              <Button
+                variant="outline"
+                size="sm"
+                onClick={() => {
+                  setSearchQuery('');
+                  setStatusFilter('all');
+                  setCurrentPage(1);
+                }}
+              >
+                Reset Filters
+              </Button>
+            ) : undefined
+          }
+        />
       ) : (
         <div className="space-y-4">
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
@@ -332,48 +331,48 @@ export const AdminPGsPage: React.FC = () => {
               return (
                 <div
                   key={pg.id}
-                  className="rounded-2xl border border-slate-200 bg-white p-5 shadow-xs hover:border-slate-300 transition-all flex flex-col justify-between"
+                  className="rounded-2xl border border-[var(--color-rule)] bg-[var(--color-paper-raised)] p-5 shadow-xs hover:border-[var(--color-rule-strong)] transition-all flex flex-col justify-between"
                 >
                   <div className="space-y-4">
                     {/* Top Row: Name, Status & Gender */}
                     <div className="flex items-start justify-between gap-3">
                       <div className="space-y-1 min-w-0">
                         <div className="flex items-center gap-2">
-                          <h3 className="text-base font-bold text-slate-900 truncate">
+                          <h3 className="text-base font-bold text-[var(--color-ink)] truncate">
                             {pg.name}
                           </h3>
                         </div>
-                        <p className="flex items-center gap-1.5 text-xs text-slate-500">
-                          <MapPin className="h-3.5 w-3.5 shrink-0 text-slate-400" />
+                        <p className="flex items-center gap-1.5 text-xs text-[var(--color-ink-muted)]">
+                          <MapPin className="h-3.5 w-3.5 shrink-0 text-[var(--color-ink-muted)]" />
                           <span className="truncate">{pg.address}, {pg.city}</span>
                         </p>
                       </div>
                       <div className="flex flex-col items-end gap-1 shrink-0">
                         {renderStatusBadge(pg.status)}
-                        <span className="text-[11px] font-semibold text-slate-500">
+                        <span className="text-[11px] font-semibold text-[var(--color-ink-muted)]">
                           {formatGender(pg.gender)}
                         </span>
                       </div>
                     </div>
 
                     {/* Pricing, Deposit & Notice Details */}
-                    <div className="grid grid-cols-3 gap-2 rounded-xl bg-slate-50 p-3 text-xs border border-slate-100">
+                    <div className="grid grid-cols-3 gap-2 rounded-xl bg-[var(--color-paper-sunken)] p-3 text-xs border border-[var(--color-rule)]">
                       <div>
-                        <span className="text-[10px] text-slate-400 block font-medium">Starts At</span>
-                        <span className="font-bold text-indigo-600 flex items-center">
+                        <span className="text-[10px] text-[var(--color-ink-muted)] block font-medium">Starts At</span>
+                        <span className="font-bold text-[var(--color-seal)] flex items-center">
                           <IndianRupee className="h-3 w-3 inline" />
                           {pg.minPrice.toLocaleString('en-IN')}/mo
                         </span>
                       </div>
                       <div>
-                        <span className="text-[10px] text-slate-400 block font-medium">Deposit</span>
-                        <span className="font-semibold text-slate-700">
+                        <span className="text-[10px] text-[var(--color-ink-muted)] block font-medium">Deposit</span>
+                        <span className="font-semibold text-[var(--color-ink)]">
                           ₹{pg.deposit.toLocaleString('en-IN')}
                         </span>
                       </div>
                       <div>
-                        <span className="text-[10px] text-slate-400 block font-medium">Notice Period</span>
-                        <span className="font-semibold text-slate-700 truncate block">
+                        <span className="text-[10px] text-[var(--color-ink-muted)] block font-medium">Notice Period</span>
+                        <span className="font-semibold text-[var(--color-ink)] truncate block">
                           {pg.noticePeriod || '30 Days'}
                         </span>
                       </div>
@@ -382,7 +381,7 @@ export const AdminPGsPage: React.FC = () => {
                     {/* Amenities & Food */}
                     <div className="space-y-2 text-xs">
                       <div>
-                        <span className="text-[11px] font-semibold text-slate-500 block mb-1">
+                        <span className="text-[11px] font-semibold text-[var(--color-ink-muted)] block mb-1">
                           Amenities ({pg.amenities?.length || 0})
                         </span>
                         <div className="flex flex-wrap gap-1">
@@ -390,24 +389,24 @@ export const AdminPGsPage: React.FC = () => {
                             pg.amenities.slice(0, 5).map((amenity, idx) => (
                               <span
                                 key={idx}
-                                className="rounded-md bg-slate-100 px-2 py-0.5 text-[10px] text-slate-600 font-medium"
+                                className="rounded-md bg-[var(--color-paper-sunken)] px-2 py-0.5 text-[10px] text-[var(--color-ink-muted)] font-medium"
                               >
                                 {amenity}
                               </span>
                             ))
                           ) : (
-                            <span className="text-[11px] text-slate-400">None specified</span>
+                            <span className="text-[11px] text-[var(--color-ink-muted)]">None specified</span>
                           )}
                           {pg.amenities && pg.amenities.length > 5 && (
-                            <span className="rounded-md bg-slate-100 px-2 py-0.5 text-[10px] text-slate-400 font-medium">
+                            <span className="rounded-md bg-[var(--color-paper-sunken)] px-2 py-0.5 text-[10px] text-[var(--color-ink-muted)] font-medium">
                               +{pg.amenities.length - 5} more
                             </span>
                           )}
                         </div>
                       </div>
 
-                      <div className="flex items-center gap-1.5 text-slate-600 text-xs">
-                        <Utensils className="h-3.5 w-3.5 text-slate-400 shrink-0" />
+                      <div className="flex items-center gap-1.5 text-[var(--color-ink-muted)] text-xs">
+                        <Utensils className="h-3.5 w-3.5 text-[var(--color-ink-muted)] shrink-0" />
                         <span>
                           Food:{' '}
                           {pg.food?.available ? (
@@ -415,36 +414,36 @@ export const AdminPGsPage: React.FC = () => {
                               {pg.food.type || 'Included'}
                             </span>
                           ) : (
-                            <span className="text-slate-400">Not provided / Self-cooking</span>
+                            <span className="text-[var(--color-ink-muted)]">Not provided / Self-cooking</span>
                           )}
                         </span>
                       </div>
                     </div>
 
                     {/* Owner & Submission Metadata */}
-                    <div className="rounded-xl border border-slate-100 bg-slate-50/70 p-3 text-xs space-y-1.5">
+                    <div className="rounded-xl border border-[var(--color-rule)] bg-[var(--color-paper-sunken)]/70 p-3 text-xs space-y-1.5">
                       <div className="flex items-center justify-between">
-                        <span className="text-[11px] text-slate-400 flex items-center gap-1">
+                        <span className="text-[11px] text-[var(--color-ink-muted)] flex items-center gap-1">
                           <Users className="h-3 w-3" />
                           Owner UID
                         </span>
-                        <span className="font-mono text-[11px] text-slate-700 select-all font-semibold">
+                        <span className="font-mono text-[11px] text-[var(--color-ink)] select-all font-semibold">
                           {pg.ownerId}
                         </span>
                       </div>
 
-                      <div className="flex flex-wrap items-center justify-between gap-2 pt-1 border-t border-slate-200/60 text-[11px] text-slate-600">
+                      <div className="flex flex-wrap items-center justify-between gap-2 pt-1 border-t border-[var(--color-rule)]/60 text-[11px] text-[var(--color-ink-muted)]">
                         <span className="flex items-center gap-1">
-                          <Phone className="h-3 w-3 text-slate-400" />
+                          <Phone className="h-3 w-3 text-[var(--color-ink-muted)]" />
                           <span>{pg.contactPhone || 'No phone'}</span>
                         </span>
                         <span className="flex items-center gap-1">
-                          <Mail className="h-3 w-3 text-slate-400" />
+                          <Mail className="h-3 w-3 text-[var(--color-ink-muted)]" />
                           <span className="truncate max-w-[150px]">{pg.contactEmail || 'No email'}</span>
                         </span>
                       </div>
 
-                      <div className="flex items-center justify-between pt-1 border-t border-slate-200/60 text-[10px] text-slate-400">
+                      <div className="flex items-center justify-between pt-1 border-t border-[var(--color-rule)]/60 text-[10px] text-[var(--color-ink-muted)]">
                         <span className="flex items-center gap-1">
                           <Calendar className="h-3 w-3" />
                           Created: {formatDate(pg.createdAt)}
@@ -457,7 +456,7 @@ export const AdminPGsPage: React.FC = () => {
                   </div>
 
                   {/* Moderation Actions Bar */}
-                  <div className="mt-5 pt-4 border-t border-slate-100 flex flex-wrap items-center justify-between gap-2">
+                  <div className="mt-5 pt-4 border-t border-[var(--color-rule)] flex flex-wrap items-center justify-between gap-2">
                     <div className="flex items-center gap-2 flex-1">
                       {/* Action for pending -> verified or rejected -> verified */}
                       {pg.status !== 'verified' && (
@@ -491,7 +490,7 @@ export const AdminPGsPage: React.FC = () => {
                     {/* View public listing if verified */}
                     {pg.status === 'verified' && (
                       <Link to={`/explore/${pg.id}`} target="_blank" rel="noopener noreferrer">
-                        <Button variant="ghost" size="sm" className="gap-1 text-xs text-indigo-600">
+                        <Button variant="ghost" size="sm" className="gap-1 text-xs text-[var(--color-seal)]">
                           <ExternalLink className="h-3.5 w-3.5" />
                           <span>View Page</span>
                         </Button>
@@ -505,21 +504,21 @@ export const AdminPGsPage: React.FC = () => {
 
           {/* Pagination Controls */}
           {paginationResult.totalPages > 1 && (
-            <div className="flex items-center justify-between rounded-2xl border border-slate-200 bg-white px-4 py-3 shadow-xs">
-              <span className="text-xs text-slate-500">
+            <div className="flex items-center justify-between rounded-2xl border border-[var(--color-rule)] bg-[var(--color-paper-raised)] px-4 py-3 shadow-xs">
+              <span className="text-xs text-[var(--color-ink-muted)]">
                 Showing{' '}
-                <span className="font-semibold text-slate-700">
+                <span className="font-semibold text-[var(--color-ink)]">
                   {(paginationResult.currentPage - 1) * pageSize + 1}
                 </span>{' '}
                 to{' '}
-                <span className="font-semibold text-slate-700">
+                <span className="font-semibold text-[var(--color-ink)]">
                   {Math.min(
                     paginationResult.currentPage * pageSize,
                     paginationResult.totalItems
                   )}
                 </span>{' '}
                 of{' '}
-                <span className="font-semibold text-slate-700">
+                <span className="font-semibold text-[var(--color-ink)]">
                   {paginationResult.totalItems}
                 </span>{' '}
                 properties
@@ -537,7 +536,7 @@ export const AdminPGsPage: React.FC = () => {
                   <ChevronLeft className="h-4 w-4" />
                 </Button>
 
-                <span className="px-2 text-xs font-semibold text-slate-700">
+                <span className="px-2 text-xs font-semibold text-[var(--color-ink)]">
                   Page {paginationResult.currentPage} of {paginationResult.totalPages}
                 </span>
 
@@ -565,8 +564,8 @@ export const AdminPGsPage: React.FC = () => {
 
       {/* Confirmation Modal */}
       {targetPG && targetNewStatus && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/40 backdrop-blur-xs p-4 animate-in fade-in duration-150">
-          <div className="w-full max-w-md rounded-2xl border border-slate-200 bg-white p-6 shadow-xl space-y-4">
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-[var(--color-ink)]/40 backdrop-blur-xs p-4 animate-in fade-in duration-150">
+          <div className="w-full max-w-md rounded-2xl border border-[var(--color-rule)] bg-[var(--color-paper-raised)] p-6 shadow-xl space-y-4">
             <div className="flex items-center gap-3">
               <span
                 className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-xl ${
@@ -582,37 +581,37 @@ export const AdminPGsPage: React.FC = () => {
                 )}
               </span>
               <div>
-                <h3 className="text-base font-bold text-slate-900">
+                <h3 className="text-base font-bold text-[var(--color-ink)]">
                   {targetNewStatus === 'verified'
                     ? 'Verify Property Listing'
                     : 'Reject Property Listing'}
                 </h3>
-                <p className="text-xs text-slate-500">
+                <p className="text-xs text-[var(--color-ink-muted)]">
                   Review moderation action before confirming.
                 </p>
               </div>
             </div>
 
-            <div className="rounded-xl border border-slate-100 bg-slate-50 p-3.5 text-xs space-y-2">
+            <div className="rounded-xl border border-[var(--color-rule)] bg-[var(--color-paper-sunken)] p-3.5 text-xs space-y-2">
               <div className="flex items-center justify-between">
-                <span className="text-slate-500">Property:</span>
-                <span className="font-bold text-slate-900">{targetPG.name}</span>
+                <span className="text-[var(--color-ink-muted)]">Property:</span>
+                <span className="font-bold text-[var(--color-ink)]">{targetPG.name}</span>
               </div>
               <div className="flex items-center justify-between">
-                <span className="text-slate-500">City / Address:</span>
-                <span className="text-slate-700">{targetPG.city}</span>
+                <span className="text-[var(--color-ink-muted)]">City / Address:</span>
+                <span className="text-[var(--color-ink)]">{targetPG.city}</span>
               </div>
               <div className="flex items-center justify-between">
-                <span className="text-slate-500">Current Status:</span>
+                <span className="text-[var(--color-ink-muted)]">Current Status:</span>
                 <span>{renderStatusBadge(targetPG.status)}</span>
               </div>
               <div className="flex items-center justify-between">
-                <span className="text-slate-500">Target Status:</span>
+                <span className="text-[var(--color-ink-muted)]">Target Status:</span>
                 <span>{renderStatusBadge(targetNewStatus)}</span>
               </div>
             </div>
 
-            <div className="text-xs text-slate-500 leading-relaxed">
+            <div className="text-xs text-[var(--color-ink-muted)] leading-relaxed">
               {targetNewStatus === 'verified' ? (
                 <span>
                   This listing will be marked as <strong className="text-emerald-700">Verified</strong> and will immediately become discoverable to tenants on public explore pages.
@@ -631,7 +630,7 @@ export const AdminPGsPage: React.FC = () => {
               </div>
             )}
 
-            <div className="flex items-center justify-end gap-2 pt-2 border-t border-slate-100">
+            <div className="flex items-center justify-end gap-2 pt-2 border-t border-[var(--color-rule)]">
               <Button
                 variant="outline"
                 size="sm"

@@ -99,7 +99,7 @@ export const AdminUsersPage: React.FC = () => {
         );
       case 'owner':
         return (
-          <span className="inline-flex items-center gap-1 text-[11px] font-bold text-indigo-700 bg-indigo-50 px-2.5 py-0.5 rounded-full border border-indigo-200">
+          <span className="inline-flex items-center gap-1 text-[11px] font-bold text-[var(--color-seal-hover)] bg-[var(--color-seal-tint)] px-2.5 py-0.5 rounded-full border border-[var(--color-seal)]/30">
             <Building className="h-3 w-3" />
             <span>Property Owner</span>
           </span>
@@ -107,8 +107,8 @@ export const AdminUsersPage: React.FC = () => {
       case 'user':
       default:
         return (
-          <span className="inline-flex items-center gap-1 text-[11px] font-semibold text-slate-700 bg-slate-100 px-2.5 py-0.5 rounded-full border border-slate-200">
-            <UserIcon className="h-3 w-3 text-slate-500" />
+          <span className="inline-flex items-center gap-1 text-[11px] font-semibold text-[var(--color-ink)] bg-[var(--color-paper-sunken)] px-2.5 py-0.5 rounded-full border border-[var(--color-rule)]">
+            <UserIcon className="h-3 w-3 text-[var(--color-ink-muted)]" />
             <span>Tenant / User</span>
           </span>
         );
@@ -135,10 +135,10 @@ export const AdminUsersPage: React.FC = () => {
         <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-2xl bg-rose-50 text-rose-600">
           <AlertCircle className="h-6 w-6" />
         </div>
-        <h2 className="mt-4 text-lg font-bold text-slate-900">
+        <h2 className="mt-4 text-lg font-bold text-[var(--color-ink)]">
           Failed to load users
         </h2>
-        <p className="mt-1 text-xs text-slate-500">
+        <p className="mt-1 text-xs text-[var(--color-ink-muted)]">
           {error instanceof Error ? error.message : 'Please check your connection and retry.'}
         </p>
         <div className="mt-6">
@@ -154,16 +154,16 @@ export const AdminUsersPage: React.FC = () => {
   return (
     <div className="mx-auto max-w-7xl px-4 py-8 sm:px-6 lg:px-8 space-y-6">
       {/* Header */}
-      <div className="border-b border-slate-200 pb-5">
+      <div className="border-b border-[var(--color-rule)] pb-5">
         <div className="flex items-center gap-2">
           <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-purple-50 text-purple-600">
             <Users className="h-4 w-4" />
           </span>
-          <h1 className="text-2xl font-bold tracking-tight text-slate-900 sm:text-3xl">
+          <h1 className="text-2xl font-bold tracking-tight text-[var(--color-ink)] sm:text-3xl">
             User Directory & Roles
           </h1>
         </div>
-        <p className="mt-1 text-xs sm:text-sm text-slate-500">
+        <p className="mt-1 text-xs sm:text-sm text-[var(--color-ink-muted)]">
           View all registered accounts, verify details, and manage role transitions between regular Users and Property Owners.
         </p>
       </div>
@@ -185,9 +185,9 @@ export const AdminUsersPage: React.FC = () => {
       )}
 
       {/* Filter and Search Bar */}
-      <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 rounded-xl bg-white p-3 border border-slate-200 shadow-xs">
+      <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 rounded-xl bg-[var(--color-paper-raised)] p-3 border border-[var(--color-rule)] shadow-xs">
         <div className="relative flex-1">
-          <Search className="absolute left-3 top-2.5 h-4 w-4 text-slate-400" />
+          <Search className="absolute left-3 top-2.5 h-4 w-4 text-[var(--color-ink-muted)]" />
           <input
             type="text"
             value={searchQuery}
@@ -196,12 +196,12 @@ export const AdminUsersPage: React.FC = () => {
               setCurrentPage(1);
             }}
             placeholder="Search by name, email, phone number, or city..."
-            className="w-full rounded-lg border-0 bg-transparent pl-9 pr-3 py-1.5 text-xs text-slate-900 placeholder:text-slate-400 focus:outline-none focus:ring-0"
+            className="w-full rounded-lg border-0 bg-transparent pl-9 pr-3 py-1.5 text-xs text-[var(--color-ink)] placeholder:text-[var(--color-ink-muted)] focus:outline-none focus:ring-0"
           />
         </div>
 
-        <div className="flex items-center gap-2 border-t sm:border-t-0 sm:border-l border-slate-100 pt-2 sm:pt-0 sm:pl-3">
-          <span className="text-xs text-slate-400 flex items-center gap-1">
+        <div className="flex items-center gap-2 border-t sm:border-t-0 sm:border-l border-[var(--color-rule)] pt-2 sm:pt-0 sm:pl-3">
+          <span className="text-xs text-[var(--color-ink-muted)] flex items-center gap-1">
             <Filter className="h-3 w-3" />
             <span>Role:</span>
           </span>
@@ -211,7 +211,7 @@ export const AdminUsersPage: React.FC = () => {
               setRoleFilter(e.target.value as 'all' | UserRole);
               setCurrentPage(1);
             }}
-            className="rounded-lg border border-slate-200 bg-white px-2.5 py-1 text-xs text-slate-700 focus:outline-none focus:ring-2 focus:ring-purple-100 focus:border-purple-600"
+            className="rounded-lg border border-[var(--color-rule)] bg-[var(--color-paper-raised)] px-2.5 py-1 text-xs text-[var(--color-ink)] focus:outline-none focus:ring-2 focus:ring-purple-100 focus:border-purple-600"
           >
             <option value="all">All Roles ({users.length})</option>
             <option value="user">Users only</option>
@@ -222,11 +222,11 @@ export const AdminUsersPage: React.FC = () => {
       </div>
 
       {/* Users Table */}
-      <div className="overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-xs">
+      <div className="overflow-hidden rounded-2xl border border-[var(--color-rule)] bg-[var(--color-paper-raised)] shadow-xs">
         <div className="overflow-x-auto">
           <table className="w-full text-left border-collapse">
             <thead>
-              <tr className="border-b border-slate-200 bg-slate-50 text-[11px] font-bold uppercase tracking-wider text-slate-500">
+              <tr className="border-b border-[var(--color-rule)] bg-[var(--color-paper-sunken)] text-[11px] font-bold uppercase tracking-wider text-[var(--color-ink-muted)]">
                 <th scope="col" className="px-5 py-3.5">
                   User Details
                 </th>
@@ -244,10 +244,10 @@ export const AdminUsersPage: React.FC = () => {
                 </th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-slate-100 text-xs">
+            <tbody className="divide-y divide-[var(--color-rule)] text-xs">
               {paginationResult.items.length === 0 ? (
                 <tr>
-                  <td colSpan={5} className="px-5 py-12 text-center text-slate-400">
+                  <td colSpan={5} className="px-5 py-12 text-center text-[var(--color-ink-muted)]">
                     No users found matching your search and filter criteria.
                   </td>
                 </tr>
@@ -258,7 +258,7 @@ export const AdminUsersPage: React.FC = () => {
                   return (
                     <tr
                       key={u.uid}
-                      className="hover:bg-slate-50/70 transition-colors"
+                      className="hover:bg-[var(--color-paper-sunken)]/70 transition-colors"
                     >
                       {/* Name & Location */}
                       <td className="px-5 py-4">
@@ -267,7 +267,7 @@ export const AdminUsersPage: React.FC = () => {
                             {u.fullName?.charAt(0) || 'U'}
                           </div>
                           <div>
-                            <div className="font-bold text-slate-900 flex items-center gap-2">
+                            <div className="font-bold text-[var(--color-ink)] flex items-center gap-2">
                               <span>{u.fullName || 'Unnamed User'}</span>
                               {isSelf && (
                                 <span className="text-[10px] font-semibold text-purple-700 bg-purple-100 px-1.5 py-0.2 rounded">
@@ -275,7 +275,7 @@ export const AdminUsersPage: React.FC = () => {
                                 </span>
                               )}
                             </div>
-                            <div className="text-[11px] text-slate-400 flex items-center gap-1 mt-0.5">
+                            <div className="text-[11px] text-[var(--color-ink-muted)] flex items-center gap-1 mt-0.5">
                               {u.city ? (
                                 <>
                                   <MapPin className="h-3 w-3" />
@@ -292,12 +292,12 @@ export const AdminUsersPage: React.FC = () => {
                       {/* Contact Info */}
                       <td className="px-5 py-4">
                         <div className="space-y-0.5">
-                          <div className="flex items-center gap-1.5 text-slate-700 font-medium">
-                            <Mail className="h-3.5 w-3.5 text-slate-400 shrink-0" />
+                          <div className="flex items-center gap-1.5 text-[var(--color-ink)] font-medium">
+                            <Mail className="h-3.5 w-3.5 text-[var(--color-ink-muted)] shrink-0" />
                             <span className="truncate max-w-[200px]">{u.email}</span>
                           </div>
-                          <div className="flex items-center gap-1.5 text-slate-500 text-[11px]">
-                            <Phone className="h-3 w-3 text-slate-400 shrink-0" />
+                          <div className="flex items-center gap-1.5 text-[var(--color-ink-muted)] text-[11px]">
+                            <Phone className="h-3 w-3 text-[var(--color-ink-muted)] shrink-0" />
                             <span>{u.phoneNumber || 'Phone not set'}</span>
                           </div>
                         </div>
@@ -307,7 +307,7 @@ export const AdminUsersPage: React.FC = () => {
                       <td className="px-5 py-4">{renderRoleBadge(u.role)}</td>
 
                       {/* Created Date */}
-                      <td className="px-5 py-4 text-slate-500 text-[11px]">
+                      <td className="px-5 py-4 text-[var(--color-ink-muted)] text-[11px]">
                         {new Date(u.createdAt).toLocaleDateString('en-IN', {
                           day: 'numeric',
                           month: 'short',
@@ -318,7 +318,7 @@ export const AdminUsersPage: React.FC = () => {
                       {/* Role Actions */}
                       <td className="px-5 py-4 text-right">
                         {u.role === 'admin' ? (
-                          <span className="text-[11px] font-medium text-slate-400 italic">
+                          <span className="text-[11px] font-medium text-[var(--color-ink-muted)] italic">
                             Protected Administrator
                           </span>
                         ) : u.role === 'user' ? (
@@ -328,7 +328,7 @@ export const AdminUsersPage: React.FC = () => {
                             size="sm"
                             disabled={updateRoleMutation.isPending}
                             onClick={() => handleOpenConfirm(u, 'owner')}
-                            className="text-xs border-indigo-200 text-indigo-700 hover:bg-indigo-50"
+                            className="text-xs border-[var(--color-seal)]/30 text-[var(--color-seal-hover)] hover:bg-[var(--color-seal-tint)]"
                           >
                             <span>Promote to Owner</span>
                           </Button>
@@ -339,7 +339,7 @@ export const AdminUsersPage: React.FC = () => {
                             size="sm"
                             disabled={updateRoleMutation.isPending}
                             onClick={() => handleOpenConfirm(u, 'user')}
-                            className="text-xs border-slate-300 text-slate-700 hover:bg-slate-100"
+                            className="text-xs border-[var(--color-rule-strong)] text-[var(--color-ink)] hover:bg-[var(--color-paper-sunken)]"
                           >
                             <span>Demote to User</span>
                           </Button>
@@ -355,21 +355,21 @@ export const AdminUsersPage: React.FC = () => {
 
         {/* Pagination Bar */}
         {paginationResult.totalPages > 1 && (
-          <div className="flex items-center justify-between border-t border-slate-200 px-5 py-3 bg-white text-xs text-slate-500">
+          <div className="flex items-center justify-between border-t border-[var(--color-rule)] px-5 py-3 bg-[var(--color-paper-raised)] text-xs text-[var(--color-ink-muted)]">
             <div>
               Showing{' '}
-              <span className="font-semibold text-slate-900">
+              <span className="font-semibold text-[var(--color-ink)]">
                 {(paginationResult.currentPage - 1) * pageSize + 1}
               </span>{' '}
               to{' '}
-              <span className="font-semibold text-slate-900">
+              <span className="font-semibold text-[var(--color-ink)]">
                 {Math.min(
                   paginationResult.currentPage * pageSize,
                   paginationResult.totalItems
                 )}
               </span>{' '}
               of{' '}
-              <span className="font-semibold text-slate-900">
+              <span className="font-semibold text-[var(--color-ink)]">
                 {paginationResult.totalItems}
               </span>{' '}
               users
@@ -387,7 +387,7 @@ export const AdminUsersPage: React.FC = () => {
                 <span>Previous</span>
               </Button>
 
-              <span className="font-medium text-slate-700">
+              <span className="font-medium text-[var(--color-ink)]">
                 Page {paginationResult.currentPage} of {paginationResult.totalPages}
               </span>
 
@@ -413,20 +413,20 @@ export const AdminUsersPage: React.FC = () => {
       {/* Role Change Confirmation Modal */}
       {targetUser && targetNewRole && (
         <div
-          className="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/60 backdrop-blur-xs p-4"
+          className="fixed inset-0 z-50 flex items-center justify-center bg-[var(--color-ink)]/60 backdrop-blur-xs p-4"
           role="dialog"
           aria-modal="true"
         >
-          <div className="w-full max-w-md rounded-2xl bg-white p-6 shadow-xl border border-slate-200 space-y-4">
+          <div className="w-full max-w-md rounded-2xl bg-[var(--color-paper-raised)] p-6 shadow-xl border border-[var(--color-rule)] space-y-4">
             <div className="flex items-center gap-3">
               <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-purple-50 text-purple-600">
                 <Shield className="h-5 w-5" />
               </span>
               <div>
-                <h3 className="text-base font-bold text-slate-900">
+                <h3 className="text-base font-bold text-[var(--color-ink)]">
                   Confirm User Role Update
                 </h3>
-                <span className="text-xs text-slate-500">Security Access Modification</span>
+                <span className="text-xs text-[var(--color-ink-muted)]">Security Access Modification</span>
               </div>
             </div>
 
@@ -437,13 +437,13 @@ export const AdminUsersPage: React.FC = () => {
               </div>
             )}
 
-            <p className="text-xs text-slate-600 leading-relaxed">
+            <p className="text-xs text-[var(--color-ink-muted)] leading-relaxed">
               Are you sure you want to change the role of{' '}
-              <strong className="text-slate-900">
+              <strong className="text-[var(--color-ink)]">
                 {targetUser.fullName || targetUser.email}
               </strong>{' '}
               from{' '}
-              <span className="font-semibold text-slate-700 uppercase">
+              <span className="font-semibold text-[var(--color-ink)] uppercase">
                 {targetUser.role}
               </span>{' '}
               to{' '}
@@ -453,11 +453,11 @@ export const AdminUsersPage: React.FC = () => {
               ?
             </p>
 
-            <div className="rounded-xl bg-slate-50 p-3 text-[11px] text-slate-500 border border-slate-100">
+            <div className="rounded-xl bg-[var(--color-paper-sunken)] p-3 text-[11px] text-[var(--color-ink-muted)] border border-[var(--color-rule)]">
               Identity fields (UID, email, and authentication credentials) will remain strictly immutable.
             </div>
 
-            <div className="flex items-center justify-end gap-2 pt-2 border-t border-slate-100">
+            <div className="flex items-center justify-end gap-2 pt-2 border-t border-[var(--color-rule)]">
               <Button
                 type="button"
                 variant="outline"

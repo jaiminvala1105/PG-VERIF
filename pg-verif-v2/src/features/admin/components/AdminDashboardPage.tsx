@@ -43,10 +43,10 @@ export const AdminDashboardPage: React.FC = () => {
         <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-lg border border-rose-200 bg-rose-50 text-rose-600">
           <AlertCircle className="h-6 w-6" aria-hidden="true" />
         </div>
-        <h2 className="mt-4 text-lg font-semibold text-slate-900">
+        <h2 className="mt-4 text-lg font-semibold text-[var(--color-ink)]">
           Failed to load platform statistics
         </h2>
-        <p className="mt-1 text-xs text-slate-500">
+        <p className="mt-1 text-xs text-[var(--color-ink-muted)]">
           {error instanceof Error ? error.message : 'Please check your connection and retry.'}
         </p>
         <div className="mt-6">
@@ -142,30 +142,30 @@ export const AdminDashboardPage: React.FC = () => {
 
       {/* Administrative Modules */}
       <section aria-label="Administrative modules">
-        <h2 className="mb-3 text-xs font-semibold uppercase tracking-wider text-slate-500">
+        <h2 className="mb-3 text-xs font-semibold uppercase tracking-wider text-[var(--color-ink-muted)]">
           Modules
         </h2>
 
         <div className="grid grid-cols-1 gap-5 md:grid-cols-3">
           <Link
             to="/admin/pgs"
-            className="group flex flex-col justify-between rounded-lg border border-slate-200 bg-white p-6 transition-colors hover:border-indigo-300"
+            className="group flex flex-col justify-between rounded-lg border border-[var(--color-rule)] bg-[var(--color-paper-raised)] p-6 transition-colors hover:border-[var(--color-seal)]/40"
           >
             <div>
               <div className="flex items-center justify-between">
-                <Building className="h-5 w-5 text-indigo-600" aria-hidden="true" />
+                <Building className="h-5 w-5 text-[var(--color-seal)]" aria-hidden="true" />
                 <span className="font-mono text-xs font-medium text-amber-800">
                   {stats.pendingPGs} pending
                 </span>
               </div>
-              <h3 className="mt-4 text-base font-semibold text-slate-900 group-hover:text-indigo-600">
+              <h3 className="mt-4 text-base font-semibold text-[var(--color-ink)] group-hover:text-[var(--color-seal)]">
                 PG Moderation
               </h3>
-              <p className="mt-1.5 text-pretty text-xs leading-relaxed text-slate-600">
+              <p className="mt-1.5 text-pretty text-xs leading-relaxed text-[var(--color-ink-muted)]">
                 Inspect submitted amenities and pricing, and approve or reject listings.
               </p>
             </div>
-            <div className="mt-6 flex items-center justify-between border-t border-slate-100 pt-3 text-xs font-medium text-slate-700 group-hover:text-indigo-600">
+            <div className="mt-6 flex items-center justify-between border-t border-[var(--color-rule)] pt-3 text-xs font-medium text-[var(--color-ink)] group-hover:text-[var(--color-seal)]">
               <span>Open Moderation Queue</span>
               <ArrowRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-0.5" aria-hidden="true" />
             </div>
@@ -173,23 +173,23 @@ export const AdminDashboardPage: React.FC = () => {
 
           <Link
             to="/admin/users"
-            className="group flex flex-col justify-between rounded-lg border border-slate-200 bg-white p-6 transition-colors hover:border-indigo-300"
+            className="group flex flex-col justify-between rounded-lg border border-[var(--color-rule)] bg-[var(--color-paper-raised)] p-6 transition-colors hover:border-[var(--color-seal)]/40"
           >
             <div>
               <div className="flex items-center justify-between">
-                <Users className="h-5 w-5 text-indigo-600" aria-hidden="true" />
-                <span className="font-mono text-xs font-medium text-slate-500">
+                <Users className="h-5 w-5 text-[var(--color-seal)]" aria-hidden="true" />
+                <span className="font-mono text-xs font-medium text-[var(--color-ink-muted)]">
                   {allAccountsCount} accounts
                 </span>
               </div>
-              <h3 className="mt-4 text-base font-semibold text-slate-900 group-hover:text-indigo-600">
+              <h3 className="mt-4 text-base font-semibold text-[var(--color-ink)] group-hover:text-[var(--color-seal)]">
                 User &amp; Role Directory
               </h3>
-              <p className="mt-1.5 text-pretty text-xs leading-relaxed text-slate-600">
+              <p className="mt-1.5 text-pretty text-xs leading-relaxed text-[var(--color-ink-muted)]">
                 Filter accounts by role and manage transitions between User and Owner access.
               </p>
             </div>
-            <div className="mt-6 flex items-center justify-between border-t border-slate-100 pt-3 text-xs font-medium text-slate-700 group-hover:text-indigo-600">
+            <div className="mt-6 flex items-center justify-between border-t border-[var(--color-rule)] pt-3 text-xs font-medium text-[var(--color-ink)] group-hover:text-[var(--color-seal)]">
               <span>Open User Directory</span>
               <ArrowRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-0.5" aria-hidden="true" />
             </div>
@@ -197,23 +197,23 @@ export const AdminDashboardPage: React.FC = () => {
 
           <Link
             to="/admin/complaints"
-            className="group flex flex-col justify-between rounded-lg border border-slate-200 bg-white p-6 transition-colors hover:border-indigo-300"
+            className="group flex flex-col justify-between rounded-lg border border-[var(--color-rule)] bg-[var(--color-paper-raised)] p-6 transition-colors hover:border-[var(--color-seal)]/40"
           >
             <div>
               <div className="flex items-center justify-between">
-                <ShieldAlert className="h-5 w-5 text-indigo-600" aria-hidden="true" />
+                <ShieldAlert className="h-5 w-5 text-[var(--color-seal)]" aria-hidden="true" />
                 <span className="font-mono text-xs font-medium text-rose-700">
                   {stats.activeComplaints} active
                 </span>
               </div>
-              <h3 className="mt-4 text-base font-semibold text-slate-900 group-hover:text-indigo-600">
+              <h3 className="mt-4 text-base font-semibold text-[var(--color-ink)] group-hover:text-[var(--color-seal)]">
                 Dispute Resolution
               </h3>
-              <p className="mt-1.5 text-pretty text-xs leading-relaxed text-slate-600">
+              <p className="mt-1.5 text-pretty text-xs leading-relaxed text-[var(--color-ink-muted)]">
                 Inspect SLA deadlines, review resolution timelines, and close resolved tickets.
               </p>
             </div>
-            <div className="mt-6 flex items-center justify-between border-t border-slate-100 pt-3 text-xs font-medium text-slate-700 group-hover:text-indigo-600">
+            <div className="mt-6 flex items-center justify-between border-t border-[var(--color-rule)] pt-3 text-xs font-medium text-[var(--color-ink)] group-hover:text-[var(--color-seal)]">
               <span>Open Resolution Center</span>
               <ArrowRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-0.5" aria-hidden="true" />
             </div>

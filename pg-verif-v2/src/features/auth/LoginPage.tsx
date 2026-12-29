@@ -85,13 +85,13 @@ export const LoginPage: React.FC = () => {
             <div className="flex items-center justify-between">
               <label
                 htmlFor="login-password"
-                className="block text-xs font-semibold tracking-wide text-slate-700 select-none"
+                className="block text-xs font-semibold tracking-wide text-[var(--color-ink)] select-none"
               >
                 Password
               </label>
               <Link
                 to="/auth/forgot-password"
-                className="text-xs font-medium text-indigo-600 hover:text-indigo-700 hover:underline"
+                className="text-xs font-medium text-[var(--color-seal)] hover:text-[var(--color-seal-hover)] hover:underline"
               >
                 Forgot password?
               </Link>
@@ -111,7 +111,7 @@ export const LoginPage: React.FC = () => {
                   type="button"
                   onClick={() => setShowPassword((prev) => !prev)}
                   tabIndex={-1}
-                  className="cursor-pointer rounded p-1 text-slate-400 hover:text-slate-600 focus:text-slate-600 focus:outline-none"
+                  className="cursor-pointer rounded p-1 text-[var(--color-ink-muted)] hover:text-[var(--color-ink-muted)] focus:text-[var(--color-ink-muted)] focus:outline-none"
                   aria-label={showPassword ? 'Hide password' : 'Show password'}
                 >
                   {showPassword ? (
@@ -138,10 +138,10 @@ export const LoginPage: React.FC = () => {
 
         <div className="relative">
           <div className="absolute inset-0 flex items-center" aria-hidden="true">
-            <div className="w-full border-t border-slate-200" />
+            <div className="w-full border-t border-[var(--color-rule)]" />
           </div>
           <div className="relative flex justify-center text-xs uppercase tracking-wider">
-            <span className="bg-[var(--color-paper)] px-3 font-medium text-slate-400">Or continue with</span>
+            <span className="bg-[var(--color-paper)] px-3 font-medium text-[var(--color-ink-muted)]">Or continue with</span>
           </div>
         </div>
 
@@ -152,7 +152,7 @@ export const LoginPage: React.FC = () => {
           onClick={handleGoogleSignIn}
           isLoading={isGoogleLoading}
           disabled={isLoading}
-          className="w-full gap-2.5 bg-white"
+          className="w-full gap-2.5 bg-[var(--color-paper-raised)]"
         >
           <svg className="h-4 w-4 shrink-0" viewBox="0 0 24 24" aria-hidden="true">
             <path
@@ -175,11 +175,11 @@ export const LoginPage: React.FC = () => {
           <span>Sign in with Google</span>
         </Button>
 
-        <p className="text-xs text-slate-500">
+        <p className="text-xs text-[var(--color-ink-muted)]">
           Don&apos;t have an account?{' '}
           <Link
             to="/auth/sign-up"
-            className="font-semibold text-indigo-600 hover:text-indigo-700 hover:underline"
+            className="font-semibold text-[var(--color-seal)] hover:text-[var(--color-seal-hover)] hover:underline"
           >
             Create account
           </Link>

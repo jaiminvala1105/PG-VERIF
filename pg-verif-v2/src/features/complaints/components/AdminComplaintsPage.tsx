@@ -193,12 +193,12 @@ export const AdminComplaintsPage: React.FC = () => {
   if (isLoading) {
     return (
       <div className="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8 space-y-4">
-        <div className="h-8 w-64 bg-slate-200 animate-pulse rounded-lg" />
-        <div className="h-14 w-full bg-slate-100 animate-pulse rounded-xl" />
+        <div className="h-8 w-64 bg-[var(--color-paper-sunken)] animate-pulse rounded-lg" />
+        <div className="h-14 w-full bg-[var(--color-paper-sunken)] animate-pulse rounded-xl" />
         {[1, 2, 3].map((i) => (
           <div
             key={i}
-            className="h-44 rounded-2xl bg-slate-100 animate-pulse border border-slate-200"
+            className="h-44 rounded-2xl bg-[var(--color-paper-sunken)] animate-pulse border border-[var(--color-rule)]"
           />
         ))}
       </div>
@@ -209,10 +209,10 @@ export const AdminComplaintsPage: React.FC = () => {
     return (
       <div className="mx-auto max-w-md px-4 py-16 text-center">
         <AlertCircle className="mx-auto h-10 w-10 text-rose-500" />
-        <h2 className="mt-3 text-lg font-bold text-slate-900">
+        <h2 className="mt-3 text-lg font-bold text-[var(--color-ink)]">
           Failed to load complaints
         </h2>
-        <p className="mt-1 text-xs text-slate-500">
+        <p className="mt-1 text-xs text-[var(--color-ink-muted)]">
           {error instanceof Error ? error.message : 'Please check your connection and refresh.'}
         </p>
       </div>
@@ -222,23 +222,23 @@ export const AdminComplaintsPage: React.FC = () => {
   return (
     <div className="mx-auto max-w-7xl px-4 py-8 sm:px-6 lg:px-8 space-y-6">
       {/* Header */}
-      <div className="border-b border-slate-200 pb-5">
+      <div className="border-b border-[var(--color-rule)] pb-5">
         <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
           <div>
             <div className="inline-flex items-center gap-2 text-xs font-semibold text-purple-700 bg-purple-50 px-2.5 py-1 rounded-full mb-2">
               <ShieldCheck className="h-3.5 w-3.5" />
               <span>Admin Operations</span>
             </div>
-            <h1 className="text-2xl font-bold tracking-tight text-slate-900 sm:text-3xl">
+            <h1 className="text-2xl font-bold tracking-tight text-[var(--color-ink)] sm:text-3xl">
               Complaint Management
             </h1>
-            <p className="mt-1 text-sm text-slate-500">
+            <p className="mt-1 text-sm text-[var(--color-ink-muted)]">
               Oversee platform tickets across all accommodations, enforce SLAs, and moderate resolutions.
             </p>
           </div>
 
           <div className="flex items-center gap-2">
-            <span className="text-xs font-semibold text-slate-700 bg-slate-100 px-3 py-1.5 rounded-lg border border-slate-200">
+            <span className="text-xs font-semibold text-[var(--color-ink)] bg-[var(--color-paper-sunken)] px-3 py-1.5 rounded-lg border border-[var(--color-rule)]">
               Total: <strong>{complaints.length}</strong> tickets
             </span>
           </div>
@@ -246,23 +246,23 @@ export const AdminComplaintsPage: React.FC = () => {
       </div>
 
       {/* Filter and Search Bar */}
-      <div className="rounded-2xl border border-slate-200 bg-white p-4 shadow-xs space-y-4">
+      <div className="rounded-2xl border border-[var(--color-rule)] bg-[var(--color-paper-raised)] p-4 shadow-xs space-y-4">
         <div className="grid grid-cols-1 md:grid-cols-3 gap-3">
           {/* Search */}
           <div className="relative">
-            <Search className="absolute left-3 top-2.5 h-4 w-4 text-slate-400" />
+            <Search className="absolute left-3 top-2.5 h-4 w-4 text-[var(--color-ink-muted)]" />
             <input
               type="text"
               value={searchTerm}
               onChange={(e) => setSearchTerm(e.target.value)}
               placeholder="Search ticket ID, PG name, title, tenant..."
-              className="block w-full rounded-xl border border-slate-200 bg-slate-50/50 pl-9 pr-3 py-2 text-xs text-slate-900 placeholder:text-slate-400 focus:border-purple-600 focus:bg-white focus:outline-none focus:ring-1 focus:ring-purple-600"
+              className="block w-full rounded-xl border border-[var(--color-rule)] bg-[var(--color-paper-sunken)]/50 pl-9 pr-3 py-2 text-xs text-[var(--color-ink)] placeholder:text-[var(--color-ink-muted)] focus:border-purple-600 focus:bg-[var(--color-paper-raised)] focus:outline-none focus:ring-1 focus:ring-purple-600"
             />
             {searchTerm && (
               <button
                 type="button"
                 onClick={() => setSearchTerm('')}
-                className="absolute right-2.5 top-2.5 text-slate-400 hover:text-slate-600"
+                className="absolute right-2.5 top-2.5 text-[var(--color-ink-muted)] hover:text-[var(--color-ink-muted)]"
               >
                 <XCircle className="h-4 w-4" />
               </button>
@@ -271,11 +271,11 @@ export const AdminComplaintsPage: React.FC = () => {
 
           {/* Status Filter */}
           <div className="flex items-center gap-2">
-            <Filter className="h-4 w-4 text-slate-400 shrink-0" />
+            <Filter className="h-4 w-4 text-[var(--color-ink-muted)] shrink-0" />
             <select
               value={statusFilter}
               onChange={(e) => setStatusFilter(e.target.value as 'all' | ComplaintStatus)}
-              className="block w-full rounded-xl border border-slate-200 bg-slate-50/50 px-3 py-2 text-xs text-slate-700 focus:border-purple-600 focus:bg-white focus:outline-none focus:ring-1 focus:ring-purple-600"
+              className="block w-full rounded-xl border border-[var(--color-rule)] bg-[var(--color-paper-sunken)]/50 px-3 py-2 text-xs text-[var(--color-ink)] focus:border-purple-600 focus:bg-[var(--color-paper-raised)] focus:outline-none focus:ring-1 focus:ring-purple-600"
             >
               <option value="all">All Statuses ({counts.all})</option>
               <option value="pending">Pending ({counts.pending})</option>
@@ -290,7 +290,7 @@ export const AdminComplaintsPage: React.FC = () => {
             <select
               value={severityFilter}
               onChange={(e) => setSeverityFilter(e.target.value as 'all' | ComplaintSeverity)}
-              className="block w-full rounded-xl border border-slate-200 bg-slate-50/50 px-3 py-2 text-xs text-slate-700 focus:border-purple-600 focus:bg-white focus:outline-none focus:ring-1 focus:ring-purple-600"
+              className="block w-full rounded-xl border border-[var(--color-rule)] bg-[var(--color-paper-sunken)]/50 px-3 py-2 text-xs text-[var(--color-ink)] focus:border-purple-600 focus:bg-[var(--color-paper-raised)] focus:outline-none focus:ring-1 focus:ring-purple-600"
             >
               <option value="all">All Severities</option>
               <option value="critical">Critical</option>
@@ -302,7 +302,7 @@ export const AdminComplaintsPage: React.FC = () => {
         </div>
 
         {/* Quick status tabs */}
-        <div className="flex flex-wrap items-center gap-2 pt-2 border-t border-slate-100">
+        <div className="flex flex-wrap items-center gap-2 pt-2 border-t border-[var(--color-rule)]">
           {(
             [
               { key: 'all', label: 'All' },
@@ -318,8 +318,8 @@ export const AdminComplaintsPage: React.FC = () => {
               onClick={() => setStatusFilter(tab.key)}
               className={`rounded-lg px-2.5 py-1 text-xs font-semibold transition-colors cursor-pointer ${
                 statusFilter === tab.key
-                  ? 'bg-purple-600 text-white'
-                  : 'bg-slate-100 text-slate-600 hover:bg-slate-200'
+                  ? 'bg-[var(--color-seal)] text-[var(--color-paper)]'
+                  : 'bg-[var(--color-paper-sunken)] text-[var(--color-ink-muted)] hover:bg-stone-200/70'
               }`}
             >
               {tab.label} ({counts[tab.key]})
@@ -344,11 +344,11 @@ export const AdminComplaintsPage: React.FC = () => {
       {/* Complaints List */}
       {filteredComplaints.length === 0 ? (
         <div className="mx-auto max-w-md px-4 py-16 text-center">
-          <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-2xl bg-slate-100 text-slate-500">
+          <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-2xl bg-[var(--color-paper-sunken)] text-[var(--color-ink-muted)]">
             <CheckCircle2 className="h-6 w-6" />
           </div>
-          <h3 className="mt-4 text-lg font-bold text-slate-900">No complaints found</h3>
-          <p className="mt-1 text-xs text-slate-500">
+          <h3 className="mt-4 text-lg font-bold text-[var(--color-ink)]">No complaints found</h3>
+          <p className="mt-1 text-xs text-[var(--color-ink-muted)]">
             {complaints.length === 0
               ? 'There are currently no complaints lodged on the platform.'
               : 'No complaints match your search or filter criteria.'}
@@ -364,7 +364,7 @@ export const AdminComplaintsPage: React.FC = () => {
             return (
               <div
                 key={complaint.id}
-                className="overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-xs hover:border-slate-300 transition-all"
+                className="overflow-hidden rounded-2xl border border-[var(--color-rule)] bg-[var(--color-paper-raised)] shadow-xs hover:border-[var(--color-rule-strong)] transition-all"
               >
                 {/* Header Row */}
                 <div className="p-5">
@@ -383,7 +383,7 @@ export const AdminComplaintsPage: React.FC = () => {
                         severity={complaint.severity}
                         status={complaint.status}
                       />
-                      <div className="flex items-center gap-1.5 text-xs text-slate-400">
+                      <div className="flex items-center gap-1.5 text-xs text-[var(--color-ink-muted)]">
                         <Calendar className="h-3.5 w-3.5" />
                         <span>
                           {new Date(complaint.submittedAt).toLocaleDateString('en-IN', {
@@ -403,26 +403,26 @@ export const AdminComplaintsPage: React.FC = () => {
 
                   {/* Body Content */}
                   <div className="mt-4">
-                    <h3 className="text-base font-bold text-slate-900">
+                    <h3 className="text-base font-bold text-[var(--color-ink)]">
                       {complaint.title}
                     </h3>
 
-                    <div className="mt-1 flex flex-wrap items-center gap-3 text-xs text-slate-500">
-                      <div className="flex items-center gap-1.5 font-medium text-slate-700">
-                        <Building className="h-3.5 w-3.5 text-slate-400" />
+                    <div className="mt-1 flex flex-wrap items-center gap-3 text-xs text-[var(--color-ink-muted)]">
+                      <div className="flex items-center gap-1.5 font-medium text-[var(--color-ink)]">
+                        <Building className="h-3.5 w-3.5 text-[var(--color-ink-muted)]" />
                         <span>{complaint.pgName}</span>
                       </div>
-                      <span className="text-slate-300">•</span>
-                      <div className="flex items-center gap-1.5 text-slate-600">
-                        <UserIcon className="h-3.5 w-3.5 text-slate-400" />
+                      <span className="text-stone-300">•</span>
+                      <div className="flex items-center gap-1.5 text-[var(--color-ink-muted)]">
+                        <UserIcon className="h-3.5 w-3.5 text-[var(--color-ink-muted)]" />
                         <span>
                           Tenant: {complaint.userName}
                           {complaint.userEmail ? ` (${complaint.userEmail})` : ''}
                         </span>
                       </div>
-                      <span className="text-slate-300">•</span>
+                      <span className="text-stone-300">•</span>
                       <span className="capitalize">Category: {complaint.category}</span>
-                      <span className="text-slate-300">•</span>
+                      <span className="text-stone-300">•</span>
                       <span>
                         Updated {new Date(complaint.updatedAt).toLocaleDateString('en-IN', {
                           day: 'numeric',
@@ -431,7 +431,7 @@ export const AdminComplaintsPage: React.FC = () => {
                       </span>
                     </div>
 
-                    <p className="mt-2.5 text-xs text-slate-600 leading-relaxed">
+                    <p className="mt-2.5 text-xs text-[var(--color-ink-muted)] leading-relaxed">
                       {complaint.description}
                     </p>
                   </div>
@@ -443,7 +443,7 @@ export const AdminComplaintsPage: React.FC = () => {
                         <MessageSquare className="h-4 w-4 shrink-0 text-amber-700 mt-0.5" />
                         <div>
                           <strong className="block font-semibold">Admin Internal Notes:</strong>
-                          <span className="mt-0.5 block text-slate-800">{complaint.adminNotes}</span>
+                          <span className="mt-0.5 block text-[var(--color-ink)]">{complaint.adminNotes}</span>
                         </div>
                       </div>
                       <button
@@ -459,15 +459,15 @@ export const AdminComplaintsPage: React.FC = () => {
 
                   {/* Standalone Admin Notes Editor */}
                   {isEditingNotes && (
-                    <div className="mt-3 rounded-xl bg-slate-50 p-3.5 border border-slate-200 space-y-2.5 animate-in fade-in">
+                    <div className="mt-3 rounded-xl bg-[var(--color-paper-sunken)] p-3.5 border border-[var(--color-rule)] space-y-2.5 animate-in fade-in">
                       <div className="flex items-center justify-between">
                         <label
                           htmlFor={`adminNotes-${complaint.id}`}
-                          className="block text-xs font-bold text-slate-700"
+                          className="block text-xs font-bold text-[var(--color-ink)]"
                         >
                           Edit Admin Internal Notes
                         </label>
-                        <span className="text-[11px] text-slate-400">
+                        <span className="text-[11px] text-[var(--color-ink-muted)]">
                           Visible only to platform staff
                         </span>
                       </div>
@@ -480,7 +480,7 @@ export const AdminComplaintsPage: React.FC = () => {
                         value={standaloneAdminNotes}
                         onChange={(e) => setStandaloneAdminNotes(e.target.value)}
                         placeholder="Add internal resolution instructions or owner coordination logs..."
-                        className="block w-full rounded-lg border border-slate-300 bg-white p-2.5 text-xs text-slate-900 focus:outline-none focus:ring-2 focus:ring-purple-100 focus:border-purple-600"
+                        className="block w-full rounded-lg border border-[var(--color-rule-strong)] bg-[var(--color-paper-raised)] p-2.5 text-xs text-[var(--color-ink)] focus:outline-none focus:ring-2 focus:ring-purple-100 focus:border-purple-600"
                       />
                       <div className="flex justify-end gap-2">
                         <Button
@@ -507,7 +507,7 @@ export const AdminComplaintsPage: React.FC = () => {
                   )}
 
                   {/* Actions & Timeline Controls */}
-                  <div className="mt-5 pt-3 border-t border-slate-100 flex flex-wrap items-center justify-between gap-3">
+                  <div className="mt-5 pt-3 border-t border-[var(--color-rule)] flex flex-wrap items-center justify-between gap-3">
                     <div className="flex items-center gap-3">
                       <button
                         type="button"
@@ -529,7 +529,7 @@ export const AdminComplaintsPage: React.FC = () => {
                         <button
                           type="button"
                           onClick={() => openEditNotes(complaint)}
-                          className="inline-flex items-center gap-1 text-xs text-slate-500 hover:text-slate-800 cursor-pointer"
+                          className="inline-flex items-center gap-1 text-xs text-[var(--color-ink-muted)] hover:text-[var(--color-ink)] cursor-pointer"
                         >
                           <Edit3 className="h-3 w-3" />
                           <span>Add Admin Notes</span>
@@ -572,7 +572,7 @@ export const AdminComplaintsPage: React.FC = () => {
                             variant="outline"
                             size="sm"
                             onClick={() => startStatusTransition(complaint, 'closed')}
-                            className="inline-flex items-center gap-1 text-xs border-slate-300 text-slate-700 hover:bg-slate-100"
+                            className="inline-flex items-center gap-1 text-xs border-[var(--color-rule-strong)] text-[var(--color-ink)] hover:bg-[var(--color-paper-sunken)]"
                           >
                             <XCircle className="h-3.5 w-3.5" />
                             <span>Close Ticket</span>
@@ -580,7 +580,7 @@ export const AdminComplaintsPage: React.FC = () => {
                         )}
 
                         {complaint.status === 'closed' && (
-                          <span className="text-xs font-semibold text-slate-500 bg-slate-100 px-3 py-1 rounded-full border border-slate-200">
+                          <span className="text-xs font-semibold text-[var(--color-ink-muted)] bg-[var(--color-paper-sunken)] px-3 py-1 rounded-full border border-[var(--color-rule)]">
                             Ticket Closed & Archived
                           </span>
                         )}
@@ -598,7 +598,7 @@ export const AdminComplaintsPage: React.FC = () => {
                             {actionNextStatus}
                           </span>
                         </span>
-                        <span className="text-[11px] text-slate-500">
+                        <span className="text-[11px] text-[var(--color-ink-muted)]">
                           Timeline entry will be signed with role: <strong>admin</strong>
                         </span>
                       </div>
@@ -612,7 +612,7 @@ export const AdminComplaintsPage: React.FC = () => {
                       <div>
                         <label
                           htmlFor={`actionNote-${complaint.id}`}
-                          className="block text-xs font-semibold text-slate-700 mb-1"
+                          className="block text-xs font-semibold text-[var(--color-ink)] mb-1"
                         >
                           Timeline Resolution Note *
                         </label>
@@ -623,14 +623,14 @@ export const AdminComplaintsPage: React.FC = () => {
                           onChange={(e) => setActionNote(e.target.value)}
                           disabled={updateMutation.isPending}
                           placeholder="e.g. Verified with property owner and tenant that issue was resolved."
-                          className="block w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-xs text-slate-900 focus:outline-none focus:ring-2 focus:ring-purple-100 focus:border-purple-600"
+                          className="block w-full rounded-lg border border-[var(--color-rule-strong)] bg-[var(--color-paper-raised)] px-3 py-2 text-xs text-[var(--color-ink)] focus:outline-none focus:ring-2 focus:ring-purple-100 focus:border-purple-600"
                         />
                       </div>
 
                       <div>
                         <label
                           htmlFor={`actionAdminNotes-${complaint.id}`}
-                          className="block text-xs font-semibold text-slate-700 mb-1"
+                          className="block text-xs font-semibold text-[var(--color-ink)] mb-1"
                         >
                           Admin Internal Notes (Optional)
                         </label>
@@ -641,7 +641,7 @@ export const AdminComplaintsPage: React.FC = () => {
                           onChange={(e) => setAdminNotesInput(e.target.value)}
                           disabled={updateMutation.isPending}
                           placeholder="Internal admin comments..."
-                          className="block w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-xs text-slate-900 focus:outline-none focus:ring-2 focus:ring-purple-100 focus:border-purple-600"
+                          className="block w-full rounded-lg border border-[var(--color-rule-strong)] bg-[var(--color-paper-raised)] px-3 py-2 text-xs text-[var(--color-ink)] focus:outline-none focus:ring-2 focus:ring-purple-100 focus:border-purple-600"
                         />
                       </div>
 
@@ -680,14 +680,14 @@ export const AdminComplaintsPage: React.FC = () => {
 
                 {/* Expanded Timeline View */}
                 {isExpanded && (
-                  <div className="border-t border-slate-100 bg-slate-50/70 p-5 space-y-4 animate-in slide-in-from-top-2">
-                    <h4 className="text-xs font-bold text-slate-700 uppercase tracking-wider flex items-center gap-1.5">
-                      <Clock className="h-3.5 w-3.5 text-slate-400" />
+                  <div className="border-t border-[var(--color-rule)] bg-[var(--color-paper-sunken)]/70 p-5 space-y-4 animate-in slide-in-from-top-2">
+                    <h4 className="text-xs font-bold text-[var(--color-ink)] uppercase tracking-wider flex items-center gap-1.5">
+                      <Clock className="h-3.5 w-3.5 text-[var(--color-ink-muted)]" />
                       <span>Resolution Timeline (Chronological)</span>
                     </h4>
 
                     {complaint.resolutionTimeline && complaint.resolutionTimeline.length > 0 ? (
-                      <ol className="relative border-l border-slate-200 ml-3 space-y-4">
+                      <ol className="relative border-l border-[var(--color-rule)] ml-3 space-y-4">
                         {[...complaint.resolutionTimeline]
                           .sort(
                             (a, b) =>
@@ -698,7 +698,7 @@ export const AdminComplaintsPage: React.FC = () => {
                               <div className="absolute -left-1.5 mt-1.5 h-3 w-3 rounded-full border-2 border-white bg-purple-600 shadow-xs" />
                               <div className="flex flex-wrap items-center gap-2">
                                 <ComplaintStatusBadge status={entry.status} />
-                                <span className="text-[11px] text-slate-400">
+                                <span className="text-[11px] text-[var(--color-ink-muted)]">
                                   {new Date(entry.timestamp).toLocaleString('en-IN', {
                                     day: 'numeric',
                                     month: 'short',
@@ -709,19 +709,19 @@ export const AdminComplaintsPage: React.FC = () => {
                                 <span
                                   className={`rounded px-1.5 py-0.2 text-[10px] font-semibold uppercase ${
                                     entry.authorRole === 'admin'
-                                      ? 'bg-purple-100 text-purple-800 border border-purple-200'
-                                      : 'bg-slate-200 text-slate-700'
+                                      ? 'bg-[var(--color-seal-tint)] text-[var(--color-seal-hover)] border border-[var(--color-seal)]/25'
+                                      : 'bg-[var(--color-paper-sunken)] text-[var(--color-ink)]'
                                   }`}
                                 >
                                   {entry.authorRole}
                                 </span>
                               </div>
-                              <p className="mt-1 text-xs text-slate-700">{entry.note}</p>
+                              <p className="mt-1 text-xs text-[var(--color-ink)]">{entry.note}</p>
                             </li>
                           ))}
                       </ol>
                     ) : (
-                      <p className="text-xs text-slate-500 italic">No timeline logs recorded.</p>
+                      <p className="text-xs text-[var(--color-ink-muted)] italic">No timeline logs recorded.</p>
                     )}
                   </div>
                 )}

@@ -148,7 +148,7 @@ export const SignupPage: React.FC = () => {
                 type="button"
                 onClick={() => setShowPassword((prev) => !prev)}
                 tabIndex={-1}
-                className="rounded p-1 text-slate-400 hover:text-slate-600 focus:outline-none focus:text-slate-600 cursor-pointer"
+                className="rounded p-1 text-[var(--color-ink-muted)] hover:text-[var(--color-ink-muted)] focus:outline-none focus:text-[var(--color-ink-muted)] cursor-pointer"
                 aria-label={showPassword ? 'Hide password' : 'Show password'}
               >
                 {showPassword ? (
@@ -177,7 +177,7 @@ export const SignupPage: React.FC = () => {
                 type="button"
                 onClick={() => setShowConfirmPassword((prev) => !prev)}
                 tabIndex={-1}
-                className="rounded p-1 text-slate-400 hover:text-slate-600 focus:outline-none focus:text-slate-600 cursor-pointer"
+                className="rounded p-1 text-[var(--color-ink-muted)] hover:text-[var(--color-ink-muted)] focus:outline-none focus:text-[var(--color-ink-muted)] cursor-pointer"
                 aria-label={showConfirmPassword ? 'Hide password confirmation' : 'Show password confirmation'}
               >
                 {showConfirmPassword ? (
@@ -200,11 +200,11 @@ export const SignupPage: React.FC = () => {
           </Button>
         </form>
 
-        <p className="text-center text-xs text-slate-500">
+        <p className="text-center text-xs text-[var(--color-ink-muted)]">
           Already have an account?{' '}
           <Link
             to="/auth/login"
-            className="font-semibold text-indigo-600 hover:text-indigo-700 hover:underline"
+            className="font-semibold text-[var(--color-seal)] hover:text-[var(--color-seal-hover)] hover:underline"
           >
             Sign in
           </Link>

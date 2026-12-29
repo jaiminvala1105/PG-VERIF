@@ -82,10 +82,10 @@ const createCustomMarker = (isHighlighted: boolean, isSelected: boolean, price: 
   const formattedPrice = price >= 1000 ? `₹${Math.round(price / 1000)}k` : `₹${price}`;
 
   const bgClass = isSelected
-    ? 'bg-indigo-700 text-white ring-4 ring-indigo-300 scale-110 z-50'
+    ? 'bg-[var(--color-seal)] text-[var(--color-paper)] ring-4 ring-[var(--color-seal)]/30 scale-110 z-50'
     : isHighlighted
-    ? 'bg-indigo-600 text-white ring-2 ring-indigo-200 scale-105 z-40'
-    : 'bg-white text-slate-900 border border-slate-300 shadow-md hover:scale-105';
+    ? 'bg-[var(--color-ink)] text-[var(--color-paper)] ring-2 ring-[var(--color-seal)]/40 scale-105 z-40'
+    : 'bg-[var(--color-paper-raised)] text-[var(--color-ink)] border border-[var(--color-rule-strong)] shadow-md hover:scale-105';
 
   const html = `
     <div class="flex items-center justify-center font-bold px-2 py-1 rounded-full text-xs transition-transform duration-200 cursor-pointer ${bgClass}" style="white-space: nowrap;">
@@ -132,7 +132,7 @@ export const PGMap: React.FC<PGMapProps> = ({
 
   return (
     <div
-      className={`relative h-full w-full overflow-hidden rounded-2xl border border-slate-200 bg-slate-100 ${className}`}
+      className={`relative h-full w-full overflow-hidden rounded-2xl border border-[var(--color-rule)] bg-[var(--color-paper-sunken)] ${className}`}
       aria-label="Interactive Accommodations Map"
     >
       <MapContainer
@@ -176,19 +176,19 @@ export const PGMap: React.FC<PGMapProps> = ({
                       className="h-24 w-full rounded-lg object-cover"
                     />
                   )}
-                  <h4 className="text-xs font-bold text-slate-900 line-clamp-1">{pg.name}</h4>
-                  <p className="text-[11px] text-slate-500 line-clamp-1">
+                  <h4 className="text-xs font-bold text-[var(--color-ink)] line-clamp-1">{pg.name}</h4>
+                  <p className="text-[11px] text-[var(--color-ink-muted)] line-clamp-1">
                     {pg.address ? `${pg.address}, ` : ''}
                     {pg.city}
                   </p>
-                  <div className="flex items-center justify-between pt-1 border-t border-slate-100">
-                    <span className="text-xs font-bold text-indigo-600">
+                  <div className="flex items-center justify-between pt-1 border-t border-[var(--color-rule)]">
+                    <span className="text-xs font-bold text-[var(--color-seal)]">
                       ₹{minPrice.toLocaleString('en-IN')}/mo
                     </span>
                     <button
                       type="button"
                       onClick={() => onSelectPG?.(pg.id)}
-                      className="text-[11px] font-semibold text-slate-700 hover:text-indigo-600 cursor-pointer"
+                      className="text-[11px] font-semibold text-[var(--color-ink-muted)] hover:text-[var(--color-seal)] cursor-pointer"
                     >
                       View Card
                     </button>

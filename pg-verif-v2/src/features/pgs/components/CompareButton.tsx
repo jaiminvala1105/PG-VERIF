@@ -40,13 +40,18 @@ export const CompareButton: React.FC<CompareButtonProps> = ({
       onClick={handleClick}
       aria-label={active ? 'Remove from comparison' : 'Add to property comparison'}
       aria-pressed={active}
-      className={`inline-flex items-center justify-center rounded-full font-semibold transition-all cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-indigo-600 ${
+      className={`group inline-flex items-center justify-center rounded-full font-semibold transition-all duration-150 active:scale-95 motion-reduce:active:scale-100 cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-seal)] ${
         active
-          ? 'bg-indigo-600 text-white shadow-xs hover:bg-indigo-700'
-          : 'bg-white/90 text-slate-600 hover:bg-white hover:text-slate-900 border border-slate-200/80 backdrop-blur-xs shadow-xs'
+          ? 'bg-[var(--color-seal)] text-[var(--color-paper)] shadow-xs hover:bg-[var(--color-seal-hover)]'
+          : 'bg-[var(--color-paper-raised)]/92 text-[var(--color-ink-muted)] hover:bg-[var(--color-paper-raised)] hover:text-[var(--color-ink)] border border-[var(--color-rule)] backdrop-blur-xs shadow-xs'
       } ${buttonPaddings[size]} ${className}`}
     >
-      <ArrowLeftRight className={iconSizes[size]} aria-hidden="true" />
+      <ArrowLeftRight
+        className={`${iconSizes[size]} transition-transform duration-200 ease-[cubic-bezier(0.25,1,0.5,1)] ${
+          active ? 'rotate-180' : 'group-hover:scale-110'
+        } motion-reduce:transform-none`}
+        aria-hidden="true"
+      />
       {showText && <span>{active ? 'Comparing' : 'Compare'}</span>}
     </button>
   );
